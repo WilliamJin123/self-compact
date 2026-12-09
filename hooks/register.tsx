@@ -266,9 +266,7 @@ export const register: Register = (on, options) => {
       const o = ops(summary);
       const a = apply(ledger, o.ops, said);
       kept = a.ledger;
-      // core tags (tools-used lists) are not the summary's words
-      const rest = o.rest.replace(/<system-reminder>[\s\S]*?<\/system-reminder>\n?/g, "").trim();
-      return [render(kept), rest, ...a.notes].filter(Boolean).join("\n");
+      return [render(kept), o.rest, ...a.notes].filter(Boolean).join("\n");
     };
     const keep = async (s: ReturnType<typeof shape>) => {
       if (!s) return done;
