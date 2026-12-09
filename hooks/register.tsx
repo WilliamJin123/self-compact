@@ -153,7 +153,7 @@ let reminded = "";
 
 export const register: Register = (on, options) => {
   const num = (v: unknown, d: number) => (typeof v === "number" && v >= 0 ? v : d);
-  const hard = num(options?.hardGateTokens, 210_000);
+  const hard = num(options?.hardGateTokens, 300_000);
   const floor = num(options?.floorTokens, 100_000);
   const remind = remindRule(options?.remindAfter);
 

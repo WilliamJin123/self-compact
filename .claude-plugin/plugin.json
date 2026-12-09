@@ -1,6 +1,6 @@
 {
   "name": "self-compact",
-  "version": "0.88.0",
+  "version": "0.89.0",
   "description": "Each compaction leaves one recap: a ledger of the user's own words that still matter (asks, rules, decisions) carried by code, the open task, the finished work and earlier folds, plus a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
   "types": "./types/index.d.ts",
   "userConfig": {
@@ -8,7 +8,7 @@
       "type": "number",
       "title": "Hard gate (tokens)",
       "description": "Between turns, compact once the context holds this many tokens. 0 turns the gate off. Set engine autocompact above it, as the mid-turn backstop.",
-      "default": 210000
+      "default": 300000
     },
     "floorTokens": {
       "type": "number",
