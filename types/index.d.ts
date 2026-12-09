@@ -7,6 +7,6 @@ export type Ledger = { next: number; entries: Entry[] };
 
 declare module "claude-code" {
   interface PluginState {
-    compaction: { recap: Recap; ledger: Ledger };
+    "self-compact": { recap: Recap; ledger: Ledger };
   }
 }

@@ -30,7 +30,7 @@ test("a fold starts only at a clean end: the model's call for this turn, else th
   expect(decide({ turn: "t2", reason: "answer", tokens: undefined, gate: 300 })).toBeUndefined();
 });
 
-const NAME = "mcp__compaction__CompactWhenDone";
+const NAME = "mcp__self-compact__CompactWhenDone";
 const end = (turnId: string, reason: "answer" | "aborted" = "answer") =>
   ({ answer: "", durationMs: 1, isAborted: reason === "aborted", turnId, reason }) as never;
 const tick = () => new Promise((r) => setTimeout(r, 20));

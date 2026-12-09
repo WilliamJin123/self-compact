@@ -69,9 +69,9 @@ export const told = (asked?: string, prior?: string, ledger?: string) =>
   (prior ? `\n\nThe earlier recap, from the system prompt (not in the messages):\n${prior}` : "");
 
 // The recap: one string, kept with the transcript (a resume or fork brings it back), read by prompt.compose.
-const RECAP = { plugin: "compaction", key: "recap" } as const;
-const LEDGER = { plugin: "compaction", key: "ledger" } as const;
-export const SECTION = "compaction:recap";
+const RECAP = { plugin: "self-compact", key: "recap" } as const;
+const LEDGER = { plugin: "self-compact", key: "ledger" } as const;
+export const SECTION = "self-compact:recap";
 
 // One fold, planned: the earlier parts, what the engine wrote, what is folded now, what stays word for word.
 // undefined: the result has a shape this mod does not know; the engine's result stands.
@@ -182,7 +182,7 @@ export const register: Register = (on, options) => {
   on("tool.check", async (_$, e, next) => {
     const r = await next(e);
     if (registered === undefined || e.tool !== registered || r.decision === "deny") return r;
-    return { decision: "allow" as const, reason: "compaction allows its own tool" };
+    return { decision: "allow" as const, reason: "self-compact allows its own tool" };
   });
   on("tool.run", async ($, e, next) => {
     if (registered === undefined || e.tool !== registered) return next(e);

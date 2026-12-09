@@ -1,6 +1,6 @@
-# compaction
+# self-compact
 
-A Claude Code plugin that makes compaction lose less, and picks a better time to do it.
+A Claude Code plugin that lets the model compact itself when its work is done, and keeps your rules word for word through every compaction.
 
 Default compaction writes a summary of the whole session. The next compaction summarizes that summary, so over many folds your words turn into paraphrase. It also fires in the middle of a task.
 
@@ -14,13 +14,13 @@ This plugin changes both:
 At the Claude Code prompt:
 
 ```
-/plugin install compaction --marketplace WilliamJin123/compaction
+/plugin install self-compact --marketplace WilliamJin123/self-compact
 ```
 
 Answer `y` to add the marketplace, then pick a scope. From a shell:
 
 ```sh
-claude plugin install compaction --marketplace WilliamJin123/compaction
+claude plugin install self-compact --marketplace WilliamJin123/self-compact
 ```
 
 No build step, no dependencies, no permission rule to add.
@@ -102,7 +102,7 @@ It is a few hundred lines of hooks, with no model calls of its own:
 
 A file that cannot be written never stops a compaction; the recap then names no file.
 
-To stop the model from calling the tool, add a deny rule: `mcp__compaction__CompactWhenDone`.
+To stop the model from calling the tool, add a deny rule: `mcp__self-compact__CompactWhenDone`.
 
 ## Develop
 

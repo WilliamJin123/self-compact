@@ -1,5 +1,5 @@
 {
-  "name": "compaction",
+  "name": "self-compact",
   "version": "0.88.0",
   "description": "Each compaction leaves one recap: a ledger of the user's own words that still matter (asks, rules, decisions) carried by code, the open task, the finished work and earlier folds, plus a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
   "types": "./types/index.d.ts",
@@ -27,6 +27,6 @@
     "name": "William Jin",
     "url": "https://github.com/WilliamJin123"
   },
-  "repository": "https://github.com/WilliamJin123/compaction",
+  "repository": "https://github.com/WilliamJin123/self-compact",
   "license": "MIT"
 }

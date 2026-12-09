@@ -45,7 +45,7 @@ test("a fold sends its recap as the last system prompt section, and no message h
 
   const after = await $.prompt.compose(compose([]));
   const last = after.sections.at(-1);
-  expect(last?.id).toBe("compaction:recap");
+  expect(last?.id).toBe("self-compact:recap");
   expect(last?.scope).toBe("session");
   expect(last?.text).toMatch(/^\[Recap of this session before this point/);
   expect(last?.text).toMatch(/RULES:\n- keep it short\nNOW:\nwork on X\nDONE:\n- did Y/);

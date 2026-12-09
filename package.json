@@ -1,10 +1,10 @@
 {
-  "name": "@william_jin/compaction",
+  "name": "@william_jin/self-compact",
   "version": "0.88.0",
   "description": "A Claude Code plugin: compaction keeps your rules word for word, folds when the work is done, and saves the folded text to a file the model can grep.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WilliamJin123/compaction.git"
+    "url": "git+https://github.com/WilliamJin123/self-compact.git"
   },
   "license": "MIT",
   "files": [
