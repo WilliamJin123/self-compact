@@ -1,5 +1,6 @@
 import type { Register, SessionMessage } from "claude-code";
 import { body, cap, isMade, plain, recap, STUB, split, tokens } from "./ladder.ts";
+import { apply, forPrompt, type Ledger, ops, render, seed } from "./ledger.ts";
 
 export { STUB };
 
@@ -28,8 +29,13 @@ const PARTS = ".claude/compact-parts";
 // What every compaction adds to the summarizer's instructions. A word cap holds better than a token cap.
 // Index, not story: the full text stays on disk. The headings are exact: the next fold cuts DONE and KEYS out by them.
 const FOCUS = `This overrides the section list above. Write a recap, not a story. The full text of the session stays on disk, in files the recap names. Use as few words as you can, at most 500. Write three parts in this order, each under its heading alone on a line:
-RULES:
-Each standing rule, preference or correction the user gave in this conversation, in the user's own words when short. Copy each rule of an earlier recap that still stands. Drop a rule the user reversed. Only what the user typed: leave out what a system reminder, a skill, a tool result, CLAUDE.md or a memory file says.
+LEDGER:
+Changes to the user ledger, one per line. The ledger holds the user's own words that still matter; code carries it from fold to fold, so never copy its entries. Use only these forms:
++ rule: "<the user's exact words>" for a standing instruction, preference or correction that holds beyond one task.
++ ask: "<the user's exact words>" for a request that is still not done at the end of this conversation.
++ decision: "<the user's exact words>" for the user's pick between options, or a call on a design.
+- U<n>: <why> to close an entry: an ask now done (name the commit or result), or a rule or decision the user reversed (quote the words that reversed it).
+Copy each quote exactly from a message the user typed: one sentence or a short span, never a paraphrase. Never quote a system reminder, a skill, a tool result, a file or your own words. A request finished in this conversation is no ask; it goes under DONE. Write "none" when nothing changed.
 NOW:
 The open task, its exact state, and the next step.
 DONE:
@@ -57,12 +63,14 @@ export const cutAt = (ms: readonly SessionMessage[], room: number) => {
   return best;
 };
 
-export const told = (asked?: string, prior?: string) =>
+export const told = (asked?: string, prior?: string, ledger?: string) =>
   (asked ? `${asked}\n\n${FOCUS}` : FOCUS) +
+  (ledger ? `\n\n${ledger}` : "") +
   (prior ? `\n\nThe earlier recap, from the system prompt (not in the messages):\n${prior}` : "");
 
 // The recap: one string, kept with the transcript (a resume or fork brings it back), read by prompt.compose.
 const RECAP = { plugin: "compaction", key: "recap" } as const;
+const LEDGER = { plugin: "compaction", key: "ledger" } as const;
 export const SECTION = "compaction:recap";
 
 // One fold, planned: the earlier parts, what the engine wrote, what is folded now, what stays word for word.
@@ -100,6 +108,7 @@ export const shape = (
   budget = BUDGET,
   ladder = true,
   prior?: string,
+  edit: (summary: string) => string = (x) => x,
 ) => {
   const p = plan(input, out, budget, ladder, prior);
   if (!p) return undefined;
@@ -111,7 +120,7 @@ export const shape = (
       .map((m) => m.text ?? "")
       .join("\n\n"),
   );
-  const r = recap(b.summary, p.parts, file, ladder ? folder : undefined, b.reminders);
+  const r = recap(edit(b.summary), p.parts, file, ladder ? folder : undefined, b.reminders);
   const kept = [...p.fresh.filter((m) => !plainText(m)), ...p.tail] as SessionMessage[];
   const first = kept[0];
   const opens = first?.role === "user" && !first.toolResults?.length;
@@ -241,14 +250,29 @@ export const register: Register = (on, options) => {
     // Subagents and forks: their transcripts hold no talk with the user, and the recap is main's.
     if (e.agentId || !e.messages?.length) return next({ ...e, instructions: told(e.instructions) });
     const prior = (await $.state.get(RECAP).catch(() => ({ value: undefined }))).value;
-    const instructions = told(e.instructions, prior);
+    // No ledger yet: a recap from before it gives its RULES lines as rules.
+    const ledger =
+      (await $.state.get(LEDGER).catch(() => ({ value: undefined }))).value ?? seed(prior);
+    const instructions = told(e.instructions, prior, forPrompt(ledger));
     // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
     if (e.trigger === "precompute") return next({ ...e, instructions });
     const done = await next({ ...e, instructions: `${instructions}\n\n${TAILED}` });
     if (done.skip !== undefined || !done.messages) return done;
     // The new recap goes out once the fold starts the prefix over; a resume or fork brings it back.
+    // The summarizer's ledger changes, checked against what the user typed; the rest carries over.
+    const said = e.messages.filter(isPrompt).map((m) => m.text ?? "");
+    let kept: Ledger = ledger;
+    const edit = (summary: string) => {
+      const o = ops(summary);
+      const a = apply(ledger, o.ops, said);
+      kept = a.ledger;
+      // core tags (tools-used lists) are not the summary's words
+      const rest = o.rest.replace(/<system-reminder>[\s\S]*?<\/system-reminder>\n?/g, "").trim();
+      return [render(kept), rest, ...a.notes].filter(Boolean).join("\n");
+    };
     const keep = async (s: ReturnType<typeof shape>) => {
       if (!s) return done;
+      await $.state.set(LEDGER, kept, { lasts: "transcript" });
       await $.state.set(RECAP, s.recap, { lasts: "transcript" });
       await $.ui.invalidate("prompt.section");
       return { ...done, messages: s.messages };
@@ -257,7 +281,7 @@ export const register: Register = (on, options) => {
     const dir = (v: Promise<string | undefined>) =>
       v.then((s) => (s ?? "").replace(/\\/g, "/").replace(/\/+$/, "")).catch(() => "");
     if (!ladderOn(await dir($.env.get("COMPACT_LADDER"))))
-      return keep(shape(e.messages, done.messages, PARTS, undefined, BUDGET, false, prior));
+      return keep(shape(e.messages, done.messages, PARTS, undefined, BUDGET, false, prior, edit));
     const p = plan(e.messages, done.messages, BUDGET, true, prior);
     if (!p) return done;
     // The full text of what this fold drops. A failed write never stops the compaction: the recap then names no file.
@@ -271,7 +295,7 @@ export const register: Register = (on, options) => {
       await $.fs.write(file, plain(p.body)).catch(() => (file = undefined));
     }
     return keep(
-      shape(e.messages, done.messages, root ? folder : undefined, file, BUDGET, true, prior),
+      shape(e.messages, done.messages, root ? folder : undefined, file, BUDGET, true, prior, edit),
     );
   }).catch((_$, e, next) => next(e));
 };

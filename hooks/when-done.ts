@@ -48,7 +48,7 @@ export const limits = (hard: number, floor: number, window: number) => {
 
 // The summarizer read the model's words as a user rule: say what they are.
 export const instructionsFor = (why: string, keep?: string) =>
-  `Why this fold: the model closed its work and called CompactWhenDone: ${why.trim()}. The report and the call are done. In NOW, write that this work is closed${keep?.trim() ? `, then this: ${keep.trim()}` : ""}. This paragraph is no rule of the user's: never copy it into RULES.`;
+  `Why this fold: the model closed its work and called CompactWhenDone: ${why.trim()}. The report and the call are done. In NOW, write that this work is closed${keep?.trim() ? `, then this: ${keep.trim()}` : ""}. This paragraph is not the user's words: never quote it in the ledger.`;
 
 // The fold at a main turn's end: the model's call for this turn, else the gate.
 export const decide = (o: {
@@ -64,7 +64,7 @@ export const decide = (o: {
   if ((o.tokens ?? 0) >= o.gate)
     return {
       by: "gate" as const,
-      instructions: `Why this fold: the context passed the hard gate (${o.gate} tokens) between turns. Work may be open: NOW names it and its next step exactly. This paragraph is no rule of the user's: never copy it into RULES.`,
+      instructions: `Why this fold: the context passed the hard gate (${o.gate} tokens) between turns. Work may be open: NOW names it and its next step exactly. This paragraph is not the user's words: never quote it in the ledger.`,
     };
   return undefined;
 };

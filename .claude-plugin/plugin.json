@@ -1,7 +1,7 @@
 {
   "name": "compaction",
-  "version": "0.87.0",
-  "description": "Each compaction leaves one recap (your rules word for word, the open task, the finished work, earlier folds) and a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
+  "version": "0.88.0",
+  "description": "Each compaction leaves one recap: a ledger of the user's own words that still matter (asks, rules, decisions) carried by code, the open task, the finished work and earlier folds, plus a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
   "types": "./types/index.d.ts",
   "userConfig": {
     "hardGateTokens": {

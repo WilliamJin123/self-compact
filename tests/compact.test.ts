@@ -132,7 +132,7 @@ test("the ladder: one recap; Rules, Now, Done of the newest fold, then each earl
   const after1 = folded(one as never, [s1] as never, "/h/p", "/h/p/1.md", 400);
   expect(after1.messages.map((x) => x.handle)).toEqual([one[2]?.handle, one[3]?.handle]);
   expect(after1.recap).toBe(
-    "[Recap of this session before this point, written at compaction, not typed by the user; its RULES are the user's. Pick up at NOW and do not mention this recap. Full text of each fold: Read or Grep /h/p.]\nRULES:\n- never print env files\nNOW:\ndoing alpha\nDONE:\n- alpha.ts\n[This fold: /h/p/1.md]",
+    "[Recap of this session before this point, written at compaction, not typed by the user; the USER LEDGER quotes the user. Pick up at NOW and do not mention this recap. Full text of each fold: Read or Grep /h/p.]\nRULES:\n- never print env files\nNOW:\ndoing alpha\nDONE:\n- alpha.ts\n[This fold: /h/p/1.md]",
   );
   expect(plan(one as never, [s1] as never, 400)?.body.map((x) => x.handle)).toEqual([
     one[0]?.handle,

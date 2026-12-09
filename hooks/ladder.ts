@@ -76,7 +76,7 @@ const WRAPPER =
 export const body = (text: string) => {
   const reminders = (text.match(/<system-reminder>[\s\S]*?<\/system-reminder>/g) ?? []).join("\n");
   const plainText = text.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "");
-  const starts = ["RULES", "NOW", "DONE"]
+  const starts = ["LEDGER", "RULES", "NOW", "DONE"]
     .map((h) => heading(h).exec(plainText)?.index)
     .filter((i): i is number => i !== undefined);
   let summary: string;
@@ -169,7 +169,7 @@ export const recap = (
 ): Msg => {
   const where = folder ? ` Full text of each fold: Read or Grep ${folder}.` : "";
   const lines = [
-    `${HEAD}, written at compaction, not typed by the user; its RULES are the user's. Pick up at NOW and do not mention this recap.${where}]`,
+    `${HEAD}, written at compaction, not typed by the user; the USER LEDGER quotes the user. Pick up at NOW and do not mention this recap.${where}]`,
     // before the summary: parse reads DONE up to the fold line
     ...(reminders ? [reminders] : []),
     summary,

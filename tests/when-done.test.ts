@@ -15,7 +15,7 @@ test("a fold starts only at a clean end: the model's call for this turn, else th
     instructions: instructionsFor("#12 closed", " the next is #13 "),
   };
   expect(pending.instructions).toBe(
-    "Why this fold: the model closed its work and called CompactWhenDone: #12 closed. The report and the call are done. In NOW, write that this work is closed, then this: the next is #13. This paragraph is no rule of the user's: never copy it into RULES.",
+    "Why this fold: the model closed its work and called CompactWhenDone: #12 closed. The report and the call are done. In NOW, write that this work is closed, then this: the next is #13. This paragraph is not the user's words: never quote it in the ledger.",
   );
   expect(instructionsFor("x")).toMatch(/In NOW, write that this work is closed\. This/);
   expect(decide({ pending, turn: "t1", reason: "answer", tokens: 10, gate: 300 })?.by).toBe("done");

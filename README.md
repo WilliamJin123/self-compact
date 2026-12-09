@@ -2,11 +2,11 @@
 
 A Claude Code plugin that makes compaction lose less, and picks a better time to do it.
 
-Default compaction writes a summary of the whole session. The next compaction summarizes that summary. Your rules turn into paraphrase, then vanish. It also fires in the middle of a task.
+Default compaction writes a summary of the whole session. The next compaction summarizes that summary, so over many folds your words turn into paraphrase. It also fires in the middle of a task.
 
 This plugin changes both:
 
-- **What a fold keeps.** One recap: your rules word for word, the open task, the finished work. The full folded text goes to a file the model can Read or Grep.
+- **What a fold keeps.** One recap: a ledger of your own words that still matter (open asks, rules, decisions), the open task and the finished work. The full folded text goes to a file the model can Read or Grep.
 - **When it folds.** The model compacts itself when its work is done, between tasks, not mid-edit.
 
 ## Install
@@ -28,9 +28,14 @@ No build step, no dependencies, no permission rule to add.
 ## What a recap looks like
 
 ```
-RULES:
-- "never push without running the tests"
-- "use pnpm, not npm"
+USER LEDGER (the user's own words, carried by code: an ask stays until done, a rule until the user reverses it):
+Asks:
+- [U4] "Later I want an export to CSV command"
+Rules:
+- [U1] "use pnpm, never npm"
+- [U3] "run node --test before every commit"
+Decisions:
+- [U5] "Store dates as ISO strings, not timestamps"
 NOW:
 - Fixing the flaky login test. Next: run it 3 times under load.
 DONE:
@@ -42,7 +47,7 @@ DONE:
 - 9f8e7d6: login page, dark mode
 ```
 
-- `RULES`: each standing rule you typed, in your words. A rule you reversed drops out.
+- `USER LEDGER`: what you said that still holds, word for word. An ask stays until it is done, a rule until you reverse it, a decision until you make another.
 - `NOW`: the open task and its next step.
 - `DONE`: the work of this fold, with commits and paths, and the file that holds its full text.
 - Earlier folds keep their `DONE` lines word for word. No summary is summarized again.
@@ -56,11 +61,28 @@ The recap sits at the end of the system prompt, not in a message, so it survives
 - **Hard gate.** A turn that ends at 210k tokens or more folds. Never mid-turn, never after an aborted turn.
 - **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings.
 
+## The user ledger
+
+A summarizer asked to copy your rules forward at every fold will skip one sooner or later, and then it is gone for good.
+
+Here the summarizer never copies the ledger. It sends only changes:
+
+```
+LEDGER:
++ rule: "use pnpm, never npm"
++ ask: "Later I want an export to CSV command"
+- U2: the user said "Drop the 20 line limit"
+```
+
+Code applies them and carries every other entry forward. An added quote must appear in a message you typed, so a system reminder, a tool result or the model's own words cannot become a rule. A closed entry leaves the ledger with a line in that fold's DONE. Over 3k tokens the oldest decisions drop first, then the oldest asks; rules never drop by age.
+
+A session from before the ledger moves its recap's rules into the ledger at its next fold.
+
 ## How it works
 
-It is about 550 lines of hooks, no model calls of its own:
+It is a few hundred lines of hooks, with no model calls of its own:
 
-- `session.compact` adds the recap rules to the summarizer's instructions, then reshapes its output: the recap, the earlier folds and the verbatim tail.
+- `session.compact` adds the recap format and the ledger to the summarizer's instructions, then reshapes its output: the recap, the earlier folds and the verbatim tail.
 - `prompt.compose` puts the recap at the end of the system prompt, after the cache boundary.
 - `turn.complete` is the one place a fold starts, so a fold can never trigger another.
 - After a fold, Claude Code attaches again each file read before it. The plugin swaps each for one line that names the file. Files you @-mentioned keep their text.
