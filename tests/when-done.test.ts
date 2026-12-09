@@ -1,0 +1,221 @@
+import { expect, test } from "claude-code/testing";
+import { DESCRIPTION, decide, instructionsFor, limits } from "../hooks/when-done.ts";
+
+test("the gate holds under a small window; the floor never passes the gate", () => {
+  expect(limits(300_000, 150_000, 1_000_000)).toEqual({ gate: 300_000, floor: 150_000 });
+  expect(limits(300_000, 150_000, 200_000)).toEqual({ gate: 180_000, floor: 150_000 });
+  expect(limits(100_000, 150_000, 1_000_000)).toEqual({ gate: 100_000, floor: 100_000 });
+  expect(limits(0, 150_000, 1_000_000).gate).toBe(Number.POSITIVE_INFINITY);
+  expect(DESCRIPTION.length).toBeLessThan(4096);
+});
+
+test("a fold starts only at a clean end: the model's call for this turn, else the gate", () => {
+  const pending = {
+    turn: "t1",
+    instructions: instructionsFor("#12 closed", " the next is #13 "),
+  };
+  expect(pending.instructions).toBe(
+    "Why this fold: the model closed its work and called CompactWhenDone: #12 closed. The report and the call are done. In NOW, write that this work is closed, then this: the next is #13. This paragraph is no rule of the user's: never copy it into RULES.",
+  );
+  expect(instructionsFor("x")).toMatch(/In NOW, write that this work is closed\. This/);
+  expect(decide({ pending, turn: "t1", reason: "answer", tokens: 10, gate: 300 })?.by).toBe("done");
+  // an interrupt or an error drops the call, and the gate waits for a clean end
+  expect(
+    decide({ pending, turn: "t1", reason: "aborted", tokens: 999, gate: 300 }),
+  ).toBeUndefined();
+  expect(decide({ pending, turn: "t1", reason: "error", tokens: 999, gate: 300 })).toBeUndefined();
+  // a call from another turn is stale
+  expect(decide({ pending, turn: "t2", reason: "answer", tokens: 10, gate: 300 })).toBeUndefined();
+  expect(decide({ turn: "t2", reason: "answer", tokens: 300, gate: 300 })?.by).toBe("gate");
+  expect(decide({ turn: "t2", reason: "answer", tokens: undefined, gate: 300 })).toBeUndefined();
+});
+
+const NAME = "mcp__compaction__CompactWhenDone";
+const end = (turnId: string, reason: "answer" | "aborted" = "answer") =>
+  ({ answer: "", durationMs: 1, isAborted: reason === "aborted", turnId, reason }) as never;
+const tick = () => new Promise((r) => setTimeout(r, 20));
+
+// The kit's bottom: a fixed context fill, a tool name, compactions and status lines recorded.
+// A stand-in for a call on $ answers { value }; a raised event answers its own result.
+// biome-ignore lint/suspicious/noExplicitAny: the kit's on, loosely
+const engine = (on: any, fill: { tokens: number }) => {
+  const folds: (string | undefined)[] = [];
+  const status: (string | undefined)[] = [];
+  on("session.usage", () => ({
+    value: { startedAt: 0, context: { tokens: fill.tokens, window: 1_000_000 }, rateLimits: [] },
+  }));
+  on("tool.register", () => ({ value: { tool: NAME } }));
+  on("session.compact", (_$: unknown, e: { instructions?: string }) => {
+    folds.push(e.instructions);
+    return { skip: "kit" };
+  });
+  on("ui.status", (_$: unknown, e: { text?: string }) => {
+    status.push(e.text);
+    return { value: undefined };
+  });
+  on("session.start", (_$: unknown, e: { cwd: string }) => ({ cwd: e.cwd }));
+  on("turn.start", (_$: unknown, e: { turnId: string }) => ({ turnId: e.turnId }));
+  on("turn.complete", () => ({ text: "" }));
+  return { folds, status };
+};
+
+test(
+  "CompactWhenDone folds as its turn ends, with the model's words first",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000 } },
+  async ($, on) => {
+    const fill = { tokens: 200_000 };
+    const { folds, status } = engine(on, fill);
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    const r = await $.tool.run({
+      tool: NAME,
+      tool_use_id: "u1",
+      why: "#12 closed",
+      keep: "#13 next",
+    } as never);
+    expect(r).toEqual({ result: "Compaction set: it runs as this turn ends.", isEnd: true });
+    expect(status).toContain("compact pending");
+    expect(folds).toHaveLength(0);
+    await $.turn.complete(end("t1"));
+    await tick();
+    expect(folds).toHaveLength(1);
+    expect(folds[0]).toMatch(
+      /^Why this fold: the model closed its work and called CompactWhenDone: #12 closed\..*then this: #13 next\./,
+    );
+    // the same reading at the next end: under the gate, no fold
+    await $.turn.start({ text: "more", turnId: "t2" } as never);
+    await $.turn.complete(end("t2"));
+    await tick();
+    expect(folds).toHaveLength(1);
+  },
+);
+
+test(
+  "CompactWhenDone refuses under the floor and in a subagent",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000 } },
+  async ($, on) => {
+    const fill = { tokens: 60_000 };
+    const { folds } = engine(on, fill);
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    const r = (await $.tool.run({ tool: NAME, tool_use_id: "u1", why: "x" } as never)) as {
+      result?: string;
+      isEnd?: boolean;
+    };
+    expect(r.result).toBe(
+      "Not compacted: the context is 60k tokens, under the 150k floor. End the turn as usual.",
+    );
+    expect(r.isEnd).toBeUndefined();
+    fill.tokens = 200_000;
+    const sub = await $.tool.run({
+      tool: NAME,
+      tool_use_id: "u2",
+      why: "x",
+      agentId: "a1",
+    } as never);
+    expect(sub).toEqual({
+      deny: "Only the main conversation compacts. A subagent ends with its report.",
+    });
+    await $.turn.complete(end("t1"));
+    await tick();
+    expect(folds).toHaveLength(0);
+  },
+);
+
+test(
+  "the hard gate folds between turns, never on an aborted turn or a subagent's end",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000 } },
+  async ($, on) => {
+    const fill = { tokens: 320_000 };
+    const { folds } = engine(on, fill);
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    await $.turn.complete({ ...(end("t1") as object), agentId: "a1" } as never);
+    await $.turn.complete(end("t1", "aborted"));
+    await tick();
+    expect(folds).toHaveLength(0);
+    await $.turn.start({ text: "go on", turnId: "t2" } as never);
+    await $.turn.complete(end("t2"));
+    await tick();
+    expect(folds).toHaveLength(1);
+    expect(folds[0]).toMatch(
+      /^Why this fold: the context passed the hard gate \(300000 tokens\) between turns/,
+    );
+  },
+);
+
+test(
+  "hardGateTokens 0 turns the gate off",
+  { options: { hardGateTokens: 0, floorTokens: 150_000 } },
+  async ($, on) => {
+    const { folds } = engine(on, { tokens: 900_000 });
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    await $.turn.complete(end("t1"));
+    await tick();
+    expect(folds).toHaveLength(0);
+  },
+);
+
+const CLOSERS = "\\bgit\\s+(-C\\s+\\S+\\s+)?push\\b|\\bgh\\s+pr\\s+merge\\b";
+
+test(
+  "a matching command over the floor gets one reminder line, once a turn; the model decides",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000, remindAfter: CLOSERS } },
+  async ($, on) => {
+    const fill = { tokens: 200_000 };
+    const { folds } = engine(on, fill);
+    let err = false;
+    on("tool.call", () => ({ ref: 1, result: {}, text: "", ...(err ? { isError: true } : {}) }));
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    const run = async (c: object) =>
+      ((await $.tool.call({ tool: "Bash", ...c } as never)) as { context?: string[] }).context;
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    expect(await run({ command: "git status" })).toBeUndefined();
+    err = true;
+    expect(await run({ command: "git push" })).toBeUndefined();
+    err = false;
+    expect(await run({ command: "gh pr merge 12", agentId: "a1" })).toBeUndefined();
+    expect(await run({ command: "cd x && git push" })).toEqual([
+      "Context: 200k tokens. If this closed the work (checked, reported, nothing running, no open question), call CompactWhenDone after your report. If not, go on.",
+    ]);
+    expect(await run({ command: "gh pr merge 12" })).toBeUndefined();
+    await $.turn.complete(end("t1"));
+    await tick();
+    // a reminder never folds
+    expect(folds).toHaveLength(0);
+    await $.turn.start({ text: "next", turnId: "t2" } as never);
+    expect(await run({ command: "gh pr merge 12" })).toHaveLength(1);
+    fill.tokens = 120_000;
+    await $.turn.start({ text: "low", turnId: "t3" } as never);
+    expect(await run({ command: "git push" })).toBeUndefined();
+  },
+);
+
+test(
+  "an empty remindAfter turns the reminder off",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000, remindAfter: "" } },
+  async ($, on) => {
+    engine(on, { tokens: 200_000 });
+    on("tool.call", () => ({ ref: 1, result: {}, text: "" }));
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "go", turnId: "t1" } as never);
+    const r = (await $.tool.call({ tool: "Bash", command: "git push" } as never)) as {
+      context?: string[];
+    };
+    expect(r.context).toBeUndefined();
+  },
+);
+
+test("CompactWhenDone needs no permission rule; a deny rule still wins", async ($, on) => {
+  engine(on, { tokens: 200_000 });
+  let core: "ask" | "deny" = "ask";
+  on("tool.check", () => ({ decision: core }));
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  expect((await $.tool.check({ tool: NAME, input: { why: "x" } } as never)).decision).toBe("allow");
+  expect((await $.tool.check({ tool: "Bash", input: { command: "ls" } } as never)).decision).toBe(
+    "ask",
+  );
+  core = "deny";
+  expect((await $.tool.check({ tool: NAME, input: { why: "x" } } as never)).decision).toBe("deny");
+});

@@ -1,0 +1,32 @@
+{
+  "name": "compaction",
+  "version": "0.87.0",
+  "description": "Each compaction leaves one recap (your rules word for word, the open task, the finished work, earlier folds) and a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "hardGateTokens": {
+      "type": "number",
+      "title": "Hard gate (tokens)",
+      "description": "Between turns, compact once the context holds this many tokens. 0 turns the gate off. Set engine autocompact above it, as the mid-turn backstop.",
+      "default": 210000
+    },
+    "floorTokens": {
+      "type": "number",
+      "title": "CompactWhenDone floor (tokens)",
+      "description": "Under this many tokens, CompactWhenDone refuses: too little to be worth a fold.",
+      "default": 100000
+    },
+    "remindAfter": {
+      "type": "string",
+      "title": "Remind after (regex)",
+      "description": "A Bash command that matches, and succeeds over the floor, gets one line on its result: call CompactWhenDone if this closed the work. The model decides. Empty turns it off.",
+      "default": "\\bgit\\s+(-C\\s+\\S+\\s+)?push\\b"
+    }
+  },
+  "author": {
+    "name": "William Jin",
+    "url": "https://github.com/WilliamJin123"
+  },
+  "repository": "https://github.com/WilliamJin123/compaction",
+  "license": "MIT"
+}

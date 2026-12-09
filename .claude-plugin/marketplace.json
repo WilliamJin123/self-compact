@@ -1,0 +1,13 @@
+{
+  "name": "compaction",
+  "owner": {
+    "name": "William Jin"
+  },
+  "plugins": [
+    {
+      "name": "compaction",
+      "source": "./",
+      "description": "Each compaction leaves one recap (your rules word for word, the open task, the finished work, earlier folds) and a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns."
+    }
+  ]
+}

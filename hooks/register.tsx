@@ -1,0 +1,277 @@
+import type { Register, SessionMessage } from "claude-code";
+import { body, cap, isMade, plain, recap, STUB, split, tokens } from "./ladder.ts";
+
+export { STUB };
+
+import {
+  DESCRIPTION,
+  decide,
+  fold,
+  instructionsFor,
+  k,
+  limits,
+  REMIND,
+  remindRule,
+  SCHEMA,
+  TOOL,
+} from "./when-done.ts";
+
+export { tokens };
+
+// The index and the verbatim tail stay under this many tokens: a ceiling, not a target. Parts have their own cap (ladder.ts).
+const BUDGET = 8_000;
+// The verbatim tail is at most this share of the conversation, and only what the budget leaves.
+const TAIL = 0.1;
+// Under the home folder: one folder per session, one file per fold.
+const PARTS = ".claude/compact-parts";
+
+// What every compaction adds to the summarizer's instructions. A word cap holds better than a token cap.
+// Index, not story: the full text stays on disk. The headings are exact: the next fold cuts DONE and KEYS out by them.
+const FOCUS = `This overrides the section list above. Write a recap, not a story. The full text of the session stays on disk, in files the recap names. Use as few words as you can, at most 500. Write three parts in this order, each under its heading alone on a line:
+RULES:
+Each standing rule, preference or correction the user gave in this conversation, in the user's own words when short. Copy each rule of an earlier recap that still stands. Drop a rule the user reversed. Only what the user typed: leave out what a system reminder, a skill, a tool result, CLAUDE.md or a memory file says.
+NOW:
+The open task, its exact state, and the next step.
+DONE:
+One line per finished piece, with its file paths, commits and task ids, and any rare word (an error text, a flag) that a search for it would need.
+END
+Write the line END last, alone.
+DONE has a boundary. The earlier recap (it starts "[Recap of this session") holds the earlier folds, and its DONE lines are saved already. Never copy them. Your DONE lists only the work done after it.
+Leave out tool output, code, and any fact a file, commit or task already holds.`;
+const TAILED = `The newest messages may follow this summary word for word. Still cover the newest work in a few lines, so nothing is lost if they do not.`;
+
+// A clean cut starts at a prompt the user typed: a user message with text and no tool results. A recap is not a prompt.
+const isPrompt = (m: SessionMessage) =>
+  m.role === "user" && !m.toolResults?.length && (m.text ?? "").trim() !== "" && !isMade(m);
+
+// The earliest index whose tail fits in `room` tokens and starts at a prompt; ms.length when none fits.
+export const cutAt = (ms: readonly SessionMessage[], room: number) => {
+  let tail = 0;
+  let best = ms.length;
+  for (let i = ms.length - 1; i > 0; i--) {
+    const m = ms[i] as SessionMessage;
+    tail += tokens(m);
+    if (tail > room) break;
+    if (isPrompt(m)) best = i;
+  }
+  return best;
+};
+
+export const told = (asked?: string, prior?: string) =>
+  (asked ? `${asked}\n\n${FOCUS}` : FOCUS) +
+  (prior ? `\n\nThe earlier recap, from the system prompt (not in the messages):\n${prior}` : "");
+
+// The recap: one string, kept with the transcript (a resume or fork brings it back), read by prompt.compose.
+const RECAP = { plugin: "compaction", key: "recap" } as const;
+export const SECTION = "compaction:recap";
+
+// One fold, planned: the earlier parts, what the engine wrote, what is folded now, what stays word for word.
+// undefined: the result has a shape this mod does not know; the engine's result stands.
+// ladder false: no parts, no files; the recap holds this fold's summary alone.
+export const plan = (
+  input: readonly SessionMessage[],
+  out: readonly SessionMessage[],
+  budget = BUDGET,
+  ladder = true,
+  prior?: string,
+) => {
+  const ids = new Set(input.map((m) => m.handle).filter(Boolean));
+  if (ids.size === 0 || !out.some((m) => m.handle)) return undefined;
+  const fresh = out.filter((m) => !m.handle || !ids.has(m.handle));
+  if (fresh.length === 0) return undefined;
+  const s = ladder ? split(input, prior) : { parts: [], after: input.filter((m) => !isMade(m)) };
+  // Messages the engine itself kept are never dropped: the tail starts at the first of them or earlier.
+  const kept = out.find((m) => m.handle && ids.has(m.handle));
+  const k = kept ? s.after.findIndex((m) => m.handle === kept.handle) : -1;
+  const total = input.reduce((n, m) => n + tokens(m), 0);
+  const room = Math.min(budget - fresh.reduce((n, m) => n + tokens(m), 0), total * TAIL);
+  const start = Math.min(cutAt(s.after, Math.max(room, 0)), k < 0 ? s.after.length : k);
+  return { parts: cap(s.parts), fresh, body: s.after.slice(0, start), tail: s.after.slice(start) };
+};
+
+// One fold: the recap (the summary, then the earlier parts) for the system prompt, and the newest originals.
+// A fresh message that is not plain user text (tool blocks, an assistant turn) stays as the engine made it.
+// undefined: a result this mod does not know; the engine's stands.
+export const shape = (
+  input: readonly SessionMessage[],
+  out: readonly SessionMessage[],
+  folder: string | undefined = PARTS,
+  file?: string,
+  budget = BUDGET,
+  ladder = true,
+  prior?: string,
+) => {
+  const p = plan(input, out, budget, ladder, prior);
+  if (!p) return undefined;
+  const plainText = (m: SessionMessage) =>
+    m.role === "user" && !m.toolUses?.length && !m.toolResults?.length;
+  const b = body(
+    p.fresh
+      .filter(plainText)
+      .map((m) => m.text ?? "")
+      .join("\n\n"),
+  );
+  const r = recap(b.summary, p.parts, file, ladder ? folder : undefined, b.reminders);
+  const kept = [...p.fresh.filter((m) => !plainText(m)), ...p.tail] as SessionMessage[];
+  const first = kept[0];
+  const opens = first?.role === "user" && !first.toolResults?.length;
+  const messages = opens ? kept : [{ role: "user", text: STUB, toolUses: [] }, ...kept];
+  return { recap: r.text ?? "", messages: messages as SessionMessage[] };
+};
+
+// On unless COMPACT_LADDER is off, 0, false or no.
+export const ladderOn = (v: string | undefined) => !/^(off|0|false|no)$/i.test((v ?? "").trim());
+
+// After a fold the engine attaches again each file read before it, as a "file" attachment: one line each now.
+// A file the user @-mentioned keeps its text. Module memory: a reload forgets mentions, which are then trimmed too.
+const mentioned = new Set<string>();
+export const readPath = (text: string) => {
+  const p =
+    /^Called the Read tool with the following input: \{"file_path":"((?:[^"\\]|\\.)*)"/.exec(
+      text,
+    )?.[1];
+  return p === undefined ? undefined : (JSON.parse(`"${p}"`) as string);
+};
+export const fileNote = (path: string) =>
+  `${path} was read before the last compaction. Read it again if you need its text.`;
+
+// CompactWhenDone: its registered name, the main loop's turn, and the fold it set for that turn.
+let registered: string | undefined;
+let turn = "";
+let pending: { turn: string; instructions: string } | undefined;
+// The turn that got the reminder: once per turn.
+let reminded = "";
+
+export const register: Register = (on, options) => {
+  const num = (v: unknown, d: number) => (typeof v === "number" && v >= 0 ? v : d);
+  const hard = num(options?.hardGateTokens, 210_000);
+  const floor = num(options?.floorTokens, 100_000);
+  const remind = remindRule(options?.remindAfter);
+
+  on("session.start", async ($, e, next) => {
+    // isDeferred false: behind ToolSearch the when-rules would never load
+    await $.tool
+      .register({
+        name: TOOL,
+        title: "Compact when done",
+        description: DESCRIPTION,
+        inputSchema: SCHEMA,
+        isDeferred: false,
+      })
+      .then((r) => (registered = r.tool))
+      .catch(() => undefined);
+    return next(e);
+  });
+  on("turn.start", async ($, e, next) => {
+    if (e.agentId !== undefined) return next(e);
+    turn = e.turnId;
+    pending = undefined;
+    $.ui.status(undefined);
+    return next(e);
+  });
+  // The plugin's own tool needs no permission rule: it only folds this session. A deny rule still wins.
+  on("tool.check", async (_$, e, next) => {
+    const r = await next(e);
+    if (registered === undefined || e.tool !== registered || r.decision === "deny") return r;
+    return { decision: "allow" as const, reason: "compaction allows its own tool" };
+  });
+  on("tool.run", async ($, e, next) => {
+    if (registered === undefined || e.tool !== registered) return next(e);
+    if (e.agentId !== undefined)
+      return { deny: "Only the main conversation compacts. A subagent ends with its report." };
+    const { context } = await $.session.usage();
+    const l = limits(hard, floor, context.window);
+    if (context.tokens === undefined || context.tokens < l.floor)
+      return {
+        result: `Not compacted: the context is ${k(context.tokens ?? 0)} tokens, under the ${k(l.floor)} floor. End the turn as usual.`,
+      };
+    const input = e as unknown as { why?: string; keep?: string };
+    pending = { turn, instructions: instructionsFor(input.why ?? "", input.keep) };
+    $.ui.status("compact pending");
+    return { result: "Compaction set: it runs as this turn ends.", isEnd: true };
+  });
+  on("tool.call", { tool: "Bash" }, async ($, e, next) => {
+    const r = await next(e);
+    if (!remind || e.agentId !== undefined || reminded === turn || "deny" in r || r.isError)
+      return r;
+    if (!remind.test(e.command)) return r;
+    const { context } = await $.session.usage();
+    const l = limits(hard, floor, context.window);
+    if (context.tokens === undefined || context.tokens < l.floor) return r;
+    reminded = turn;
+    return { ...r, context: [...(r.context ?? []), REMIND(context.tokens)] };
+  }).catch((_$, e, next) => next(e));
+  // The one place a fold starts: a compaction raises no turn.complete, so it cannot start another.
+  on("turn.complete", async ($, e, next) => {
+    if (e.agentId !== undefined) return next(e);
+    const usage = await $.session.usage().catch(() => undefined);
+    const d = decide({
+      pending,
+      turn: e.turnId,
+      reason: e.reason,
+      tokens: usage?.context.tokens,
+      gate: limits(hard, floor, usage?.context.window ?? Number.POSITIVE_INFINITY).gate,
+    });
+    pending = undefined;
+    if (d) fold($, d.instructions);
+    else $.ui.status(undefined);
+    return next(e);
+  });
+  on("prompt.mention", async (_$, e, next) => {
+    mentioned.add(e.path);
+    return next(e);
+  });
+  on("prompt.attachment", { type: "file" }, async ($, e, next) => {
+    if (e.agentId) return next(e);
+    const path = readPath(e.text);
+    if (path === undefined || mentioned.has(path)) return next(e);
+    const v = await $.env.get("COMPACT_LADDER").catch(() => "");
+    return ladderOn(v) ? next({ ...e, text: fileNote(path) }) : next(e);
+  });
+  // The recap as the last system prompt section, main thread only: a teammate renders its lead's prompt.
+  on("prompt.compose", async ($, e, next) => {
+    const r = await next(e);
+    if (e.traits.includes("teammate")) return r;
+    const { value } = await $.state.get(RECAP).catch(() => ({ value: undefined }));
+    if (!value) return r;
+    const sections = r.sections.filter((x) => x.id !== SECTION);
+    return { sections: [...sections, { id: SECTION, text: value, scope: "session" as const }] };
+  });
+  on("session.compact", async ($, e, next) => {
+    // Subagents and forks: their transcripts hold no talk with the user, and the recap is main's.
+    if (e.agentId || !e.messages?.length) return next({ ...e, instructions: told(e.instructions) });
+    const prior = (await $.state.get(RECAP).catch(() => ({ value: undefined }))).value;
+    const instructions = told(e.instructions, prior);
+    // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
+    if (e.trigger === "precompute") return next({ ...e, instructions });
+    const done = await next({ ...e, instructions: `${instructions}\n\n${TAILED}` });
+    if (done.skip !== undefined || !done.messages) return done;
+    // The new recap goes out once the fold starts the prefix over; a resume or fork brings it back.
+    const keep = async (s: ReturnType<typeof shape>) => {
+      if (!s) return done;
+      await $.state.set(RECAP, s.recap, { lasts: "transcript" });
+      await $.ui.invalidate("prompt.section");
+      return { ...done, messages: s.messages };
+    };
+    // $.env.get takes a literal name only
+    const dir = (v: Promise<string | undefined>) =>
+      v.then((s) => (s ?? "").replace(/\\/g, "/").replace(/\/+$/, "")).catch(() => "");
+    if (!ladderOn(await dir($.env.get("COMPACT_LADDER"))))
+      return keep(shape(e.messages, done.messages, PARTS, undefined, BUDGET, false, prior));
+    const p = plan(e.messages, done.messages, BUDGET, true, prior);
+    if (!p) return done;
+    // The full text of what this fold drops. A failed write never stops the compaction: the recap then names no file.
+    // COMPACT_PARTS_DIR: a host that limits what its agent reads puts the files where the agent may read them.
+    const home = (await dir($.env.get("HOME"))) || (await dir($.env.get("USERPROFILE")));
+    const root = (await dir($.env.get("COMPACT_PARTS_DIR"))) || (home ? `${home}/${PARTS}` : "");
+    const folder = `${root}/${await $.session.id().catch(() => "session")}`;
+    let file: string | undefined;
+    if (root && p.body.length) {
+      file = `${folder}/${new Date(await $.clock.now()).toISOString().replace(/[:.]/g, "-")}.md`;
+      await $.fs.write(file, plain(p.body)).catch(() => (file = undefined));
+    }
+    return keep(
+      shape(e.messages, done.messages, root ? folder : undefined, file, BUDGET, true, prior),
+    );
+  }).catch((_$, e, next) => next(e));
+};

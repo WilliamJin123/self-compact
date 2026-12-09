@@ -1,0 +1,25 @@
+{
+  "name": "@william_jin/compaction",
+  "version": "0.87.0",
+  "description": "A Claude Code plugin: compaction keeps your rules word for word, folds when the work is done, and saves the folded text to a file the model can grep.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WilliamJin123/compaction.git"
+  },
+  "license": "MIT",
+  "files": [
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    "hooks",
+    "README.md",
+    "LICENSE",
+    "types"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "scripts": {
+    "test:plugin": "claude plugin validate . && claude plugin test ."
+  }
+}
