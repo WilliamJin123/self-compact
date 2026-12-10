@@ -58,8 +58,8 @@ The recap sits at the end of the system prompt, not in a message, so it survives
 
 - **CompactWhenDone.** A tool the model calls when a task is closed: checked, committed, reported. The fold runs as the turn ends. Under the floor (75k tokens) it refuses.
 - **Reminder.** A successful `git push` over the floor gets one line on its result: call CompactWhenDone if this closed the work. The model decides.
-- **Hard gate.** A turn that ends at 300k tokens or more folds. Never mid-turn, never after an aborted turn. On a 200k context window, set it lower (for example 180000).
-- **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 380000` in settings.
+- **Hard gate.** A turn that ends at 215k tokens or more folds. Never mid-turn, never after an aborted turn. On a 200k context window, set it lower (for example 180000).
+- **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings (fires near 240k).
 
 ## The user ledger
 
@@ -91,7 +91,7 @@ It is a few hundred lines of hooks, with no model calls of its own:
 
 | Setting | Default | Does |
 |---|---|---|
-| `hardGateTokens` | 300000 | Fold between turns at this many tokens. `0` turns the gate off. |
+| `hardGateTokens` | 215000 | Fold between turns at this many tokens. `0` turns the gate off. |
 | `floorTokens` | 75000 | Under this, CompactWhenDone refuses. |
 | `remindAfter` | `\bgit\s+(-C\s+\S+\s+)?push\b` | A regex over Bash commands that gets the reminder. Add your own (`gh pr merge`, a deploy). Empty: off. |
 
