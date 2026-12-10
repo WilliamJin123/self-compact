@@ -1,6 +1,6 @@
 {
   "name": "self-compact",
-  "version": "0.89.0",
+  "version": "0.90.0",
   "description": "Each compaction leaves one recap: a ledger of the user's own words that still matter (asks, rules, decisions) carried by code, the open task, the finished work and earlier folds, plus a file of the folded text. The model compacts itself when its work is done (CompactWhenDone); a hard gate compacts between turns.",
   "types": "./types/index.d.ts",
   "userConfig": {
@@ -14,7 +14,7 @@
       "type": "number",
       "title": "CompactWhenDone floor (tokens)",
       "description": "Under this many tokens, CompactWhenDone refuses: too little to be worth a fold.",
-      "default": 100000
+      "default": 75000
     },
     "remindAfter": {
       "type": "string",
