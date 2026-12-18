@@ -56,7 +56,7 @@ The recap sits at the end of the system prompt, not in a message, so it survives
 
 ## When it folds
 
-- **CompactWhenDone.** A tool the model calls when a task is closed: checked, committed, reported. The fold runs as the turn ends. Under the floor (75k tokens) it refuses.
+- **CompactWhenDone.** A tool the model calls when a task is closed: checked, committed, reported. The fold runs as the turn ends. Under the floor (75k tokens) it refuses. Nothing wakes the model after a fold, so when you ask for more work after it ("compact, then do X"), the model passes it as `next`. The plugin then starts one turn with it once the fold ends. Folds from the hard gate never start a turn.
 - **Reminder.** A successful `git push` over the floor gets one line on its result: call CompactWhenDone if this closed the work. The model decides.
 - **Hard gate.** A turn that ends at 215k tokens or more folds. Never mid-turn, never after an aborted turn. On a 200k context window, set it lower (for example 180000).
 - **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings (fires near 240k).

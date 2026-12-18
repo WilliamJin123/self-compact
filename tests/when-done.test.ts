@@ -1,5 +1,5 @@
 import { expect, test } from "claude-code/testing";
-import { DESCRIPTION, decide, instructionsFor, limits } from "../hooks/when-done.ts";
+import { CONTINUE, DESCRIPTION, decide, instructionsFor, limits } from "../hooks/when-done.ts";
 
 test("the gate holds under a small window; the floor never passes the gate", () => {
   expect(limits(300_000, 150_000, 1_000_000)).toEqual({ gate: 300_000, floor: 150_000 });
@@ -41,6 +41,11 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
 const engine = (on: any, fill: { tokens: number }) => {
   const folds: (string | undefined)[] = [];
   const status: (string | undefined)[] = [];
+  const sent: string[] = [];
+  on("prompt.submit", (_$: unknown, e: { text: string }) => {
+    sent.push(e.text);
+    return { text: e.text };
+  });
   on("session.usage", () => ({
     value: { startedAt: 0, context: { tokens: fill.tokens, window: 1_000_000 }, rateLimits: [] },
   }));
@@ -56,7 +61,7 @@ const engine = (on: any, fill: { tokens: number }) => {
   on("session.start", (_$: unknown, e: { cwd: string }) => ({ cwd: e.cwd }));
   on("turn.start", (_$: unknown, e: { turnId: string }) => ({ turnId: e.turnId }));
   on("turn.complete", () => ({ text: "" }));
-  return { folds, status };
+  return { folds, status, sent };
 };
 
 test(
@@ -218,4 +223,44 @@ test("CompactWhenDone needs no permission rule; a deny rule still wins", async (
   );
   core = "deny";
   expect((await $.tool.check({ tool: NAME, input: { why: "x" } } as never)).decision).toBe("deny");
+});
+
+test(
+  "with next, one turn follows the fold; the gate and a call without next start none",
+  { options: { hardGateTokens: 300_000, floorTokens: 150_000 } },
+  async ($, on) => {
+    const fill = { tokens: 200_000 };
+    const { folds, sent } = engine(on, fill);
+    await $.session.start({ cwd: "/w", surface: null } as never);
+    await $.turn.start({ text: "compact then reel 2", turnId: "t1" } as never);
+    await $.tool.run({ tool: NAME, tool_use_id: "u1", why: "half cut", next: " reel 2 " } as never);
+    await $.turn.complete(end("t1"));
+    await tick();
+    expect(folds).toHaveLength(1);
+    expect(sent).toEqual([CONTINUE("reel 2")]);
+    // the started turn ends past the gate: a fold, no second prompt
+    fill.tokens = 400_000;
+    await $.turn.start({ text: CONTINUE("reel 2"), turnId: "t2" } as never);
+    await $.turn.complete(end("t2"));
+    await tick();
+    expect(folds).toHaveLength(2);
+    expect(sent).toHaveLength(1);
+    // a call without next: a fold, no prompt
+    await $.turn.start({ text: "go", turnId: "t3" } as never);
+    await $.tool.run({ tool: NAME, tool_use_id: "u3", why: "done" } as never);
+    await $.turn.complete(end("t3"));
+    await tick();
+    expect(folds).toHaveLength(3);
+    expect(sent).toHaveLength(1);
+  },
+);
+
+test("under the floor, next says go on now", { options: { floorTokens: 150_000 } }, async ($, on) => {
+  engine(on, { tokens: 60_000 });
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  await $.turn.start({ text: "go", turnId: "t1" } as never);
+  const r = (await $.tool.run({ tool: NAME, tool_use_id: "u1", why: "x", next: "reel 2" } as never)) as {
+    result?: string;
+  };
+  expect(r.result).toBe("Not compacted: the context is 60k tokens, under the 150k floor. Go on now with: reel 2");
 });

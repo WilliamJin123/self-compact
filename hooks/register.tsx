@@ -147,7 +147,7 @@ export const fileNote = (path: string) =>
 // CompactWhenDone: its registered name, the main loop's turn, and the fold it set for that turn.
 let registered: string | undefined;
 let turn = "";
-let pending: { turn: string; instructions: string } | undefined;
+let pending: { turn: string; instructions: string; next?: string } | undefined;
 // The turn that got the reminder: once per turn.
 let reminded = "";
 
@@ -188,14 +188,15 @@ export const register: Register = (on, options) => {
     if (registered === undefined || e.tool !== registered) return next(e);
     if (e.agentId !== undefined)
       return { deny: "Only the main conversation compacts. A subagent ends with its report." };
+    const input = e as unknown as { why?: string; keep?: string; next?: string };
+    const after = input.next?.trim();
     const { context } = await $.session.usage();
     const l = limits(hard, floor, context.window);
     if (context.tokens === undefined || context.tokens < l.floor)
       return {
-        result: `Not compacted: the context is ${k(context.tokens ?? 0)} tokens, under the ${k(l.floor)} floor. End the turn as usual.`,
+        result: `Not compacted: the context is ${k(context.tokens ?? 0)} tokens, under the ${k(l.floor)} floor. ${after ? `Go on now with: ${after}` : "End the turn as usual."}`,
       };
-    const input = e as unknown as { why?: string; keep?: string };
-    pending = { turn, instructions: instructionsFor(input.why ?? "", input.keep) };
+    pending = { turn, instructions: instructionsFor(input.why ?? "", input.keep), next: after };
     $.ui.status("compact pending");
     return { result: "Compaction set: it runs as this turn ends.", isEnd: true };
   });
@@ -222,7 +223,7 @@ export const register: Register = (on, options) => {
       gate: limits(hard, floor, usage?.context.window ?? Number.POSITIVE_INFINITY).gate,
     });
     pending = undefined;
-    if (d) fold($, d.instructions);
+    if (d) fold($, d.instructions, d.next);
     else $.ui.status(undefined);
     return next(e);
   });

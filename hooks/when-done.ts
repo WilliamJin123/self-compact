@@ -10,7 +10,7 @@ export const TOOL = "CompactWhenDone";
 const WINDOW_SHARE = 0.9;
 
 // The when-rules live here: a tool description is always loaded, a skill only when the model already knows.
-export const DESCRIPTION = `Compacts the conversation when this turn ends. Call it only when the work is done: checked, committed, task closed, final report given, nothing still running, no open question. Never mid-task or for length alone: a hard limit compacts by itself. Call it last; write nothing after it. Under the floor it refuses.`;
+export const DESCRIPTION = `Compacts the conversation when this turn ends. Call it only when the work is done: checked, committed, task closed, final report given, nothing still running, no open question. Never mid-task or for length alone: a hard limit compacts by itself. Call it last; write nothing after it. Under the floor it refuses. Nothing wakes you after the fold: if the user asked for more work after it, put that in "next" and the plugin starts one turn for it; without "next", never say you will go on.`;
 
 export const SCHEMA = {
   type: "object",
@@ -20,6 +20,11 @@ export const SCHEMA = {
       type: "string",
       description:
         "What the recap must carry: the next task, an open question, a fact no file holds. Omit if none.",
+    },
+    next: {
+      type: "string",
+      description:
+        "Work the user asked for after the fold: the plugin starts one turn with it once the fold ends. Omit when nothing waits.",
     },
   },
   required: ["why"],
@@ -52,15 +57,19 @@ export const instructionsFor = (why: string, keep?: string) =>
 
 // The fold at a main turn's end: the model's call for this turn, else the gate.
 export const decide = (o: {
-  pending?: { turn: string; instructions: string };
+  pending?: { turn: string; instructions: string; next?: string };
   turn: string;
   reason: string;
   tokens?: number;
   gate: number;
-}) => {
+}): { by: "done" | "gate"; instructions: string; next?: string } | undefined => {
   if (o.reason !== "answer") return undefined;
   if (o.pending?.turn === o.turn)
-    return { by: "done" as const, instructions: o.pending.instructions };
+    return {
+      by: "done" as const,
+      instructions: o.pending.instructions,
+      ...(o.pending.next?.trim() ? { next: o.pending.next.trim() } : {}),
+    };
   if ((o.tokens ?? 0) >= o.gate)
     return {
       by: "gate" as const,
@@ -71,10 +80,19 @@ export const decide = (o: {
 
 export const k = (n: number) => `${Math.round(n / 1000)}k`;
 
+// The one turn a fold starts: only from the model's own `next`, never from the gate or an idle signal.
+export const CONTINUE = (next: string) =>
+  `The fold is done. Go on with the work the user asked for after it: ${next}`;
+
 // Detached: a fold runs a model call; the turn.complete chain does not wait on it.
-export function fold($: Parameters<Hook<"turn.complete">>[0], instructions: string) {
-  $.session.compact({ instructions }).then(
-    (r) => $.ui.status(r.skip === undefined ? undefined : `compact skipped: ${r.skip}`),
-    (err) => $.ui.status(`compact failed: ${String(err).slice(0, 120)}`),
-  );
+// With `next`, one prompt follows once the fold settles (it waits for idle); a new turn folds again only by a new call.
+export function fold($: Parameters<Hook<"turn.complete">>[0], instructions: string, next?: string) {
+  $.session
+    .compact({ instructions })
+    .then(
+      (r) => $.ui.status(r.skip === undefined ? undefined : `compact skipped: ${r.skip}`),
+      (err) => $.ui.status(`compact failed: ${String(err).slice(0, 120)}`),
+    )
+    .then(() => (next ? $.prompt.submit({ text: CONTINUE(next) }) : undefined))
+    .catch((err) => $.ui.status(`continue failed: ${String(err).slice(0, 120)}`));
 }
