@@ -1,5 +1,5 @@
 import type { Register, SessionMessage } from "claude-code";
-import { body, cap, isMade, plain, recap, STUB, split, tokens } from "./ladder.ts";
+import { body, cap, isMade, plain, recap, STUB, split, stubFor, tokens } from "./ladder.ts";
 import { apply, forPrompt, type Ledger, ops, render, seed } from "./ledger.ts";
 
 export { STUB };
@@ -109,6 +109,7 @@ export const shape = (
   ladder = true,
   prior?: string,
   edit: (summary: string) => string = (x) => x,
+  by?: string,
 ) => {
   const p = plan(input, out, budget, ladder, prior);
   if (!p) return undefined;
@@ -124,8 +125,23 @@ export const shape = (
   const kept = [...p.fresh.filter((m) => !plainText(m)), ...p.tail] as SessionMessage[];
   const first = kept[0];
   const opens = first?.role === "user" && !first.toolResults?.length;
-  const messages = opens ? kept : [{ role: "user", text: STUB, toolUses: [] }, ...kept];
+  const messages = opens ? kept : [{ role: "user", text: stubFor(by), toolUses: [] }, ...kept];
   return { recap: r.text ?? "", messages: messages as SessionMessage[] };
+};
+
+// What started a fold, as a code and as the stub's words.
+export const causeOf = (trigger: string, plugin?: "done" | "done+next" | "gate") => {
+  const by =
+    trigger === "auto" ? "engine" : trigger === "manual" ? "user" : (plugin ?? "plugin");
+  const words = {
+    done: "by CompactWhenDone",
+    "done+next": "by CompactWhenDone, a next turn follows",
+    gate: "by the hard gate",
+    engine: "by Claude Code's autocompact",
+    user: "by /compact",
+    plugin: "by a plugin",
+  }[by];
+  return { by, words };
 };
 
 // On unless COMPACT_LADDER is off, 0, false or no.
@@ -150,6 +166,8 @@ let turn = "";
 let pending: { turn: string; instructions: string; next?: string } | undefined;
 // The turn that got the reminder: once per turn.
 let reminded = "";
+// What started the plugin's own fold: read once by session.compact.
+let cause: "done" | "done+next" | "gate" | undefined;
 
 export const register: Register = (on, options) => {
   const num = (v: unknown, d: number) => (typeof v === "number" && v >= 0 ? v : d);
@@ -223,7 +241,10 @@ export const register: Register = (on, options) => {
       gate: limits(hard, floor, usage?.context.window ?? Number.POSITIVE_INFINITY).gate,
     });
     pending = undefined;
-    if (d) fold($, d.instructions, d.next);
+    if (d) {
+      cause = d.by === "gate" ? "gate" : d.next ? "done+next" : "done";
+      fold($, d.instructions, d.next);
+    }
     else $.ui.status(undefined);
     return next(e);
   });
@@ -257,6 +278,8 @@ export const register: Register = (on, options) => {
     const instructions = told(e.instructions, prior, forPrompt(ledger));
     // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
     if (e.trigger === "precompute") return next({ ...e, instructions });
+    const why = causeOf(e.trigger, cause);
+    cause = undefined;
     const done = await next({ ...e, instructions: `${instructions}\n\n${TAILED}` });
     if (done.skip !== undefined || !done.messages) return done;
     // The new recap goes out once the fold starts the prefix over; a resume or fork brings it back.
@@ -280,7 +303,9 @@ export const register: Register = (on, options) => {
     const dir = (v: Promise<string | undefined>) =>
       v.then((s) => (s ?? "").replace(/\\/g, "/").replace(/\/+$/, "")).catch(() => "");
     if (!ladderOn(await dir($.env.get("COMPACT_LADDER"))))
-      return keep(shape(e.messages, done.messages, PARTS, undefined, BUDGET, false, prior, edit));
+      return keep(
+        shape(e.messages, done.messages, PARTS, undefined, BUDGET, false, prior, edit, why.words),
+      );
     const p = plan(e.messages, done.messages, BUDGET, true, prior);
     if (!p) return done;
     // The full text of what this fold drops. A failed write never stops the compaction: the recap then names no file.
@@ -293,8 +318,30 @@ export const register: Register = (on, options) => {
       file = `${folder}/${new Date(await $.clock.now()).toISOString().replace(/[:.]/g, "-")}.md`;
       await $.fs.write(file, plain(p.body)).catch(() => (file = undefined));
     }
+    // One line per fold: what started it, so a turn after a fold can be traced to its cause.
+    if (root) {
+      const log = `${folder}/folds.jsonl`;
+      const had = await $.fs.read(log).catch(() => "");
+      const line = JSON.stringify({
+        at: new Date(await $.clock.now()).toISOString(),
+        by: why.by,
+        tokens: e.messages.reduce((n, m) => n + tokens(m), 0),
+        file,
+      });
+      await $.fs.write(log, `${typeof had === "string" ? had : ""}${line}\n`).catch(() => {});
+    }
     return keep(
-      shape(e.messages, done.messages, root ? folder : undefined, file, BUDGET, true, prior, edit),
+      shape(
+        e.messages,
+        done.messages,
+        root ? folder : undefined,
+        file,
+        BUDGET,
+        true,
+        prior,
+        edit,
+        why.words,
+      ),
     );
   }).catch((_$, e, next) => next(e));
 };

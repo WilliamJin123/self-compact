@@ -1,6 +1,7 @@
 import { expect, test } from "claude-code/testing";
 import { body, cap, done, isRecap, parse, plain, recap, split } from "../hooks/ladder.ts";
 import {
+  causeOf,
   cutAt,
   fileNote,
   ladderOn,
@@ -318,4 +319,17 @@ test("earlier folds keep DONE alone: no file names, and a capped fold drops out"
     { file: "/p/1.md", done: "DONE:\n- b" },
     { file: "/p/2.md", done: "DONE:\n- c" },
   ]);
+});
+
+test("each fold names its cause; a named stub is still no prompt the user typed", () => {
+  expect(causeOf("auto").by).toBe("engine");
+  expect(causeOf("manual").by).toBe("user");
+  expect(causeOf("plugin", "gate").words).toBe("by the hard gate");
+  expect(causeOf("plugin", "done+next").by).toBe("done+next");
+  expect(causeOf("plugin").by).toBe("plugin");
+  const ms = [m("assistant", "x"), m("assistant", "y")];
+  const s = shape(ms as never, [m("user", "sum"), ms[0], ms[1]] as never, "d", "d/f.md", 300, true, undefined, (x) => x, causeOf("auto").words);
+  const stub = s?.messages[0]?.text ?? "";
+  expect(stub).toBe("[Context compacted by Claude Code's autocompact. The recap is the last section of the system prompt.]");
+  expect(cutAt([m("assistant", "x"), m("user", stub), m("assistant", "y")] as never, 500)).toBe(3);
 });

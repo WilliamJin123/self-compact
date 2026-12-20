@@ -60,6 +60,8 @@ The recap sits at the end of the system prompt, not in a message, so it survives
 - **Reminder.** A successful `git push` over the floor gets one line on its result: call CompactWhenDone if this closed the work. The model decides.
 - **Hard gate.** A turn that ends at 215k tokens or more folds. Never mid-turn, never after an aborted turn. On a 200k context window, set it lower (for example 180000).
 - **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings (fires near 240k).
+- **The cause is recorded.** The stub names what started the fold (CompactWhenDone, with or without a next turn, the hard gate, Claude Code's autocompact, `/compact`). Each fold also adds one line to `folds.jsonl` in the session's parts folder: time, cause, tokens, part file.
+- **A turn after a fold** comes from one of three things: `next`, a mid-turn autocompact that resumes its turn, or a notification from work still running at the fold (a background command, a subagent, a Monitor).
 
 ## The user ledger
 

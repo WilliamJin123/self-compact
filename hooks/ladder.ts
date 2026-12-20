@@ -43,7 +43,11 @@ const isOldPart = (m: Msg) => m.role === "user" && (m.text ?? "").startsWith(OLD
 const isOldPointer = (m: Msg) => m.role === "user" && (m.text ?? "").startsWith(OLD_POINTER);
 // The API needs a user message first; this one only when a fold keeps none (a mid-turn engine fold).
 export const STUB = "[Context compacted. The recap is the last section of the system prompt.]";
-const isStub = (m: Msg) => m.role === "user" && m.text === STUB;
+// The stub names what started the fold; one without a cause is from before 12-19.
+export const stubFor = (by?: string) =>
+  by ? `[Context compacted ${by}. The recap is the last section of the system prompt.]` : STUB;
+const STUB_RE = /^\[Context compacted( [^.\]]+)?\. The recap is the last section of the system prompt\.\]$/;
+const isStub = (m: Msg) => m.role === "user" && STUB_RE.test(m.text ?? "");
 // not a prompt the user typed
 export const isMade = (m: Msg) => isRecap(m) || isOldPart(m) || isOldPointer(m) || isStub(m);
 
