@@ -129,6 +129,20 @@ export const shape = (
   return { recap: r.text ?? "", messages: messages as SessionMessage[] };
 };
 
+// A notice the model has nothing to do for: its summary, else undefined (a failure, a subagent's report,
+// a Monitor event all wake it).
+export const quietNotice = (text: string) => {
+  const summary = /<summary>([\s\S]*?)<\/summary>/.exec(text)?.[1]?.trim();
+  if (!summary) return undefined;
+  if (/<status>completed<\/status>/.test(text) && /^Background command .* completed \(exit code 0\)$/.test(summary))
+    return summary;
+  if (/<status>stopped<\/status>/.test(text) && /didn't finish before the previous session ended/.test(summary))
+    return summary;
+  return undefined;
+};
+export const HELD = (notes: string[]) =>
+  `While the work was closed after the last fold, these finished and did not wake you:\n${notes.map((n) => `- ${n}`).join("\n")}`;
+
 // What started a fold, as a code and as the stub's words.
 export const causeOf = (trigger: string, plugin?: "done" | "done+next" | "gate") => {
   const by =
@@ -166,6 +180,10 @@ let turn = "";
 let pending: { turn: string; instructions: string; next?: string } | undefined;
 // The turn that got the reminder: once per turn.
 let reminded = "";
+// Set by a CompactWhenDone fold with no next: the work is closed until a new prompt.
+let closed = false;
+// Notices held back while closed: given to the model with the next prompt.
+let held: string[] = [];
 // What started the plugin's own fold: read once by session.compact.
 let cause: "done" | "done+next" | "gate" | undefined;
 
@@ -243,10 +261,30 @@ export const register: Register = (on, options) => {
     pending = undefined;
     if (d) {
       cause = d.by === "gate" ? "gate" : d.next ? "done+next" : "done";
+      closed = cause === "done";
       fold($, d.instructions, d.next);
     }
     else $.ui.status(undefined);
     return next(e);
+  });
+  // After closed work, a notice that asks nothing (a command that passed, a task a restart stopped)
+  // starts no turn: the user sees it, and the model gets it with the next prompt.
+  on("prompt.submit", async ($, e, next) => {
+    if (e.agentId !== undefined) return next(e);
+    const notice = e.origin?.kind === "task-notification";
+    if (notice && closed) {
+      const quiet = quietNotice(e.text);
+      if (quiet) {
+        held = [...held, quiet].slice(-20);
+        return { drop: `Not woken (work was closed at the fold): ${quiet}` };
+      }
+    }
+    if (notice) return next(e);
+    closed = false;
+    if (!held.length) return next(e);
+    const got = held;
+    held = [];
+    return next({ ...e, context: [...(e.context ?? []), HELD(got)] });
   });
   on("prompt.mention", async (_$, e, next) => {
     mentioned.add(e.path);

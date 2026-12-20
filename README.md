@@ -62,6 +62,7 @@ The recap sits at the end of the system prompt, not in a message, so it survives
 - **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings (fires near 240k).
 - **The cause is recorded.** The stub names what started the fold (CompactWhenDone, with or without a next turn, the hard gate, Claude Code's autocompact, `/compact`). Each fold also adds one line to `folds.jsonl` in the session's parts folder: time, cause, tokens, part file.
 - **A turn after a fold** comes from one of three things: `next`, a mid-turn autocompact that resumes its turn, or a notification from work still running at the fold (a background command, a subagent, a Monitor).
+- **No empty wake after closed work.** After a CompactWhenDone fold with no `next`, a notice that asks nothing starts no turn: a background command that passed (exit code 0), or a task a restart stopped. You see it as a dropped line; the model gets it with your next prompt. A failure, a subagent's report and a Monitor event still wake it. After a gate fold every notice wakes it, because work may be open.
 
 ## The user ledger
 

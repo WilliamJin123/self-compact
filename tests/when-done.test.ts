@@ -42,9 +42,9 @@ const engine = (on: any, fill: { tokens: number }) => {
   const folds: (string | undefined)[] = [];
   const status: (string | undefined)[] = [];
   const sent: string[] = [];
-  on("prompt.submit", (_$: unknown, e: { text: string }) => {
+  on("prompt.submit", (_$: unknown, e: { text: string; context?: string[] }) => {
     sent.push(e.text);
-    return { text: e.text };
+    return { text: e.text, ...(e.context ? { context: e.context } : {}) };
   });
   on("session.usage", () => ({
     value: { startedAt: 0, context: { tokens: fill.tokens, window: 1_000_000 }, rateLimits: [] },
@@ -263,4 +263,43 @@ test("under the floor, next says go on now", { options: { floorTokens: 150_000 }
     result?: string;
   };
   expect(r.result).toBe("Not compacted: the context is 60k tokens, under the 150k floor. Go on now with: reel 2");
+});
+
+const notice = (status: string, summary: string) =>
+  `<task-notification>\n<task-id>b1</task-id>\n<status>${status}</status>\n<summary>${summary}</summary>\n</task-notification>`;
+
+test("after a closed-work fold, a passed command starts no turn; it rides on the next prompt", async ($, on) => {
+  const { folds, sent } = engine(on, { tokens: 200_000 });
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  await $.turn.start({ text: "push it", turnId: "t1" } as never);
+  await $.tool.run({ tool: NAME, tool_use_id: "u1", why: "pushed" } as never);
+  await $.turn.complete(end("t1"));
+  await tick();
+  expect(folds).toHaveLength(1);
+  const origin = { kind: "task-notification" } as const;
+  const ok = notice("completed", 'Background command "Push and wait for CI" completed (exit code 0)');
+  const r = (await $.prompt.submit({ text: ok, origin } as never)) as { drop?: string };
+  expect(r.drop).toContain("Push and wait for CI");
+  // a failure still wakes it
+  const bad = notice("completed", 'Background command "Push and wait for CI" completed (exit code 1)');
+  expect(((await $.prompt.submit({ text: bad, origin } as never)) as { text?: string }).text).toBe(bad);
+  expect(sent).toEqual([bad]);
+  // the user's next prompt carries the held notice, once
+  const p = (await $.prompt.submit({ text: "next thing", origin: { kind: "composer" } } as never)) as {
+    context?: string[];
+  };
+  expect(p.context?.join("")).toContain("Push and wait for CI");
+  // open work again: a notice wakes it
+  expect(((await $.prompt.submit({ text: ok, origin } as never)) as { text?: string }).text).toBe(ok);
+});
+
+test("after a gate fold, every notice wakes the model: the work may be open", { options: { hardGateTokens: 100_000 } }, async ($, on) => {
+  engine(on, { tokens: 200_000 });
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  await $.turn.start({ text: "film", turnId: "t1" } as never);
+  await $.turn.complete(end("t1"));
+  await tick();
+  const ok = notice("completed", 'Background command "Frame pass" completed (exit code 0)');
+  const r = (await $.prompt.submit({ text: ok, origin: { kind: "task-notification" } } as never)) as { text?: string };
+  expect(r.text).toBe(ok);
 });
