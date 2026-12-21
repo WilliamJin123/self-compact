@@ -90,6 +90,23 @@ It is a few hundred lines of hooks, with no model calls of its own:
 - `turn.complete` is the one place a fold starts, so a fold can never trigger another.
 - After a fold, Claude Code attaches again each file read before it. The plugin swaps each for one line that names the file. Files you @-mentioned keep their text.
 
+## pi
+
+The same folds run in [pi](https://pi.dev) as an extension (`pi/index.ts`), on pi's own hooks. Add the package to pi's settings:
+
+```json
+{ "packages": ["npm:@william_jin/self-compact"] }
+```
+
+- CompactWhenDone, the hard gate, the push reminder and the user ledger work as above. The gate fires when pi settles (`agent_settled`).
+- The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
+- Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold.
+- Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
+- Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`).
+- Set pi's own threshold above the gate as the mid-run backstop. A 1M model: `"compaction": {"keepRecentTokens": 8000, "modelOverrides": {"<provider>/<model>": {"reserveTokens": 750000}}}`.
+- Inside pi's Claude Code child (pi-claude-bridge) the Claude Code plugin does nothing.
+- Checks: `npm run test:pi` (pure), `node pi/live.mjs` (live, a cheap model, one pi per case).
+
 ## Settings
 
 | Setting | Default | Does |
