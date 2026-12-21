@@ -1,0 +1,21 @@
+# Recall: a tool that streams the transcript in a child process
+
+Date: 2026-12-20. Moved here from peers (`peers recall`, card 2026-11-10 there).
+
+## Problem
+
+A recap is an index. After a fold the model still needs exact details: a command, a path, an id, the user's words. The part files hold what each fold dropped, but not tool results over the transcript cap or subagent runs.
+
+## Options
+
+- A. Keep `peers recall` in peers. It works, but recall is about compaction, and a session without peers has none.
+- B. A Recall tool in this plugin, reading the transcript through `$.fs.read`. One read caps at 4 MiB, and transcripts reach 800 MB: range reads, slow.
+- C. A Recall tool in this plugin that runs `hooks/recall.mjs` in a child node process (`$.process.run`). The child streams the JSONL, subagents and tool results, as peers did: 776 MB in 3.0 s. (picked)
+
+## Choice
+
+C. The tool is always loaded (not deferred), so the model sees it after a fold. It is read only, so the plugin allows it without a prompt. `peers recall` runs this copy with the same argv and JSON.
+
+## When to switch
+
+If the host gains a streamed file read, run the scan in the plugin and drop the child process.

@@ -16,6 +16,7 @@ import {
   SCHEMA,
   TOOL,
 } from "./when-done.ts";
+import { RECALL, RECALL_DESCRIPTION, RECALL_SCHEMA, type RecallInput, recallArgv } from "./recall-tool.ts";
 
 export { tokens };
 
@@ -176,6 +177,8 @@ export const fileNote = (path: string) =>
 
 // CompactWhenDone: its registered name, the main loop's turn, and the fold it set for that turn.
 let registered: string | undefined;
+// Recall: its registered name.
+let recallTool: string | undefined;
 let turn = "";
 let pending: { turn: string; instructions: string; next?: string } | undefined;
 // The turn that got the reminder: once per turn.
@@ -212,6 +215,16 @@ export const register: Register = (on, options) => {
       })
       .then((r) => (registered = r.tool))
       .catch(() => undefined);
+    await $.tool
+      .register({
+        name: RECALL,
+        title: "Recall",
+        description: RECALL_DESCRIPTION,
+        inputSchema: RECALL_SCHEMA,
+        isDeferred: false,
+      })
+      .then((r) => (recallTool = r.tool))
+      .catch(() => undefined);
     return next(e);
   });
   on("turn.start", async ($, e, next) => {
@@ -224,10 +237,22 @@ export const register: Register = (on, options) => {
   // The plugin's own tool needs no permission rule: it only folds this session. A deny rule still wins.
   on("tool.check", async (_$, e, next) => {
     const r = await next(e);
-    if (registered === undefined || e.tool !== registered || r.decision === "deny") return r;
+    const own = e.tool !== undefined && (e.tool === registered || e.tool === recallTool);
+    if (!own || r.decision === "deny") return r;
     return { decision: "allow" as const, reason: "self-compact allows its own tool" };
   });
-  on("tool.run", async ($, e, next) => {
+    on("tool.run", async ($, e, next) => {
+    // Recall: read only, any loop. A child node process streams the transcript (a plugin read caps at 4 MiB).
+    if (!off && recallTool !== undefined && e.tool === recallTool) {
+      const argv = recallArgv(e as unknown as RecallInput, await $.session.id());
+      if (typeof argv === "string") return { result: argv, isError: true };
+      const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], {
+        timeoutMs: 120_000,
+      });
+      return r.exitCode === 0
+        ? { result: r.stdout }
+        : { result: r.stdout || r.stderr || `recall exited ${r.exitCode}`, isError: true };
+    }
     if (off || registered === undefined || e.tool !== registered) return next(e);
     if (e.agentId !== undefined)
       return { deny: "Only the main conversation compacts. A subagent ends with its report." };

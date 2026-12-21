@@ -1,5 +1,5 @@
 import { expect, test } from "claude-code/testing";
-import { CONTINUE, DESCRIPTION, decide, instructionsFor, limits } from "../hooks/when-done.ts";
+import { CONTINUE, DESCRIPTION, decide, instructionsFor, limits, TOOL } from "../hooks/when-done.ts";
 
 test("the gate holds under a small window; the floor never passes the gate", () => {
   expect(limits(300_000, 150_000, 1_000_000)).toEqual({ gate: 300_000, floor: 150_000 });
@@ -49,7 +49,10 @@ const engine = (on: any, fill: { tokens: number }) => {
   on("session.usage", () => ({
     value: { startedAt: 0, context: { tokens: fill.tokens, window: 1_000_000 }, rateLimits: [] },
   }));
-  on("tool.register", () => ({ value: { tool: NAME } }));
+  // each tool its own name: CompactWhenDone as NAME, Recall as itself
+  on("tool.register", (_$: unknown, e: { name: string }) => ({
+    value: { tool: e.name === TOOL ? NAME : e.name },
+  }));
   on("session.compact", (_$: unknown, e: { instructions?: string }) => {
     folds.push(e.instructions);
     return { skip: "kit" };
