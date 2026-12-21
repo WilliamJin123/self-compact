@@ -80,6 +80,16 @@ export default function (pi: ExtensionAPI) {
 		};
 	};
 
+	// At rest the status shows the fold limits: "floor 75k · gate 215k" (the gate as the model's window clamps it).
+	const idle = (ctx: ExtensionContext) => {
+		if (!ctx.hasUI || isSub(ctx)) return;
+		const { hard, floor } = knobs();
+		const l = limits(hard, floor, ctx.getContextUsage()?.contextWindow ?? Number.POSITIVE_INFINITY);
+		ctx.ui.setStatus(STATUS, Number.isFinite(l.gate) ? `floor ${k(l.floor)} · gate ${k(l.gate)}` : `floor ${k(l.floor)} · no gate`);
+	};
+	pi.on("session_start", async (_e, ctx) => idle(ctx));
+	pi.on("model_select", async (_e, ctx) => idle(ctx));
+
 	// One count per user prompt: the reminder fires once per prompt, as a Claude Code turn.
 	let run = 0;
 	let reminded = -1;
@@ -95,7 +105,7 @@ export default function (pi: ExtensionAPI) {
 		if (e.messageType !== "user") return;
 		run++;
 		pending = undefined;
-		ctx.ui.setStatus(STATUS, undefined);
+		idle(ctx);
 	});
 
 	pi.registerTool({
@@ -148,7 +158,7 @@ export default function (pi: ExtensionAPI) {
 		if (isSub(ctx)) return;
 		const p = pending;
 		pending = undefined;
-		if (e.aborted || lastFailed(ctx)) return ctx.ui.setStatus(STATUS, undefined);
+		if (e.aborted || lastFailed(ctx)) return idle(ctx);
 		const { hard, floor } = knobs();
 		const usage = ctx.getContextUsage();
 		const d = decide({
@@ -158,12 +168,12 @@ export default function (pi: ExtensionAPI) {
 			tokens: usage?.tokens ?? undefined,
 			gate: limits(hard, floor, usage?.contextWindow ?? Number.POSITIVE_INFINITY).gate,
 		});
-		if (!d) return ctx.ui.setStatus(STATUS, undefined);
+		if (!d) return idle(ctx);
 		own = { by: d.by === "gate" ? "gate" : d.next ? "done+next" : "done", why: d.instructions };
 		ctx.ui.setStatus(STATUS, "compacting");
 		ctx.compact({
 			onComplete: () => {
-				ctx.ui.setStatus(STATUS, undefined);
+				idle(ctx);
 				if (d.next)
 					pi.sendMessage(
 						{ customType: "self-compact-next", content: CONTINUE(d.next), display: true },
