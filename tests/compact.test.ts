@@ -4,6 +4,7 @@ import {
   causeOf,
   cutAt,
   fileNote,
+  inPi,
   ladderOn,
   plan,
   readPath,
@@ -262,6 +263,17 @@ test("a part file reads as plain text", () => {
   expect(text).toBe(
     '## assistant\nlook\n[tool Bash] {"command":"ls"}\n\n## user\n[tool result]\na.txt',
   );
+});
+
+test("inside pi's Claude Code child the plugin stands down", () => {
+  expect([inPi(undefined), inPi(""), inPi("true"), inPi("1"), inPi("0"), inPi(" false ")]).toEqual([
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+  ]);
 });
 
 test("the ladder is a switch: off keeps one recap of this fold, with no parts and no file", async () => {

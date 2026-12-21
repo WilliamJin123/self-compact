@@ -186,6 +186,11 @@ let closed = false;
 let held: string[] = [];
 // What started the plugin's own fold: read once by session.compact.
 let cause: "done" | "done+next" | "gate" | undefined;
+// Inside pi's Claude Code child (pi-claude-bridge, pi-claude-subscription): pi owns the
+// conversation and its compaction (self-compact's pi extension), so this plugin does nothing.
+let off = false;
+export const inPi = (v: string | undefined) =>
+  !!(v ?? "").trim() && !/^(0|false|no|off)$/i.test((v ?? "").trim());
 
 export const register: Register = (on, options) => {
   const num = (v: unknown, d: number) => (typeof v === "number" && v >= 0 ? v : d);
@@ -194,6 +199,8 @@ export const register: Register = (on, options) => {
   const remind = remindRule(options?.remindAfter);
 
   on("session.start", async ($, e, next) => {
+    off = inPi(await $.env.get("PI_CODING_AGENT").catch(() => undefined));
+    if (off) return next(e);
     // isDeferred false: behind ToolSearch the when-rules would never load
     await $.tool
       .register({
@@ -208,7 +215,7 @@ export const register: Register = (on, options) => {
     return next(e);
   });
   on("turn.start", async ($, e, next) => {
-    if (e.agentId !== undefined) return next(e);
+    if (off || e.agentId !== undefined) return next(e);
     turn = e.turnId;
     pending = undefined;
     $.ui.status(undefined);
@@ -221,7 +228,7 @@ export const register: Register = (on, options) => {
     return { decision: "allow" as const, reason: "self-compact allows its own tool" };
   });
   on("tool.run", async ($, e, next) => {
-    if (registered === undefined || e.tool !== registered) return next(e);
+    if (off || registered === undefined || e.tool !== registered) return next(e);
     if (e.agentId !== undefined)
       return { deny: "Only the main conversation compacts. A subagent ends with its report." };
     const input = e as unknown as { why?: string; keep?: string; next?: string };
@@ -238,7 +245,7 @@ export const register: Register = (on, options) => {
   });
   on("tool.call", { tool: "Bash" }, async ($, e, next) => {
     const r = await next(e);
-    if (!remind || e.agentId !== undefined || reminded === turn || "deny" in r || r.isError)
+    if (off || !remind || e.agentId !== undefined || reminded === turn || "deny" in r || r.isError)
       return r;
     if (!remind.test(e.command)) return r;
     const { context } = await $.session.usage();
@@ -249,7 +256,7 @@ export const register: Register = (on, options) => {
   }).catch((_$, e, next) => next(e));
   // The one place a fold starts: a compaction raises no turn.complete, so it cannot start another.
   on("turn.complete", async ($, e, next) => {
-    if (e.agentId !== undefined) return next(e);
+    if (off || e.agentId !== undefined) return next(e);
     const usage = await $.session.usage().catch(() => undefined);
     const d = decide({
       pending,
@@ -270,7 +277,7 @@ export const register: Register = (on, options) => {
   // After closed work, a notice that asks nothing (a command that passed, a task a restart stopped)
   // starts no turn: the user sees it, and the model gets it with the next prompt.
   on("prompt.submit", async ($, e, next) => {
-    if (e.agentId !== undefined) return next(e);
+    if (off || e.agentId !== undefined) return next(e);
     const notice = e.origin?.kind === "task-notification";
     if (notice && closed) {
       const quiet = quietNotice(e.text);
@@ -291,7 +298,7 @@ export const register: Register = (on, options) => {
     return next(e);
   });
   on("prompt.attachment", { type: "file" }, async ($, e, next) => {
-    if (e.agentId) return next(e);
+    if (off || e.agentId) return next(e);
     const path = readPath(e.text);
     if (path === undefined || mentioned.has(path)) return next(e);
     const v = await $.env.get("COMPACT_LADDER").catch(() => "");
@@ -300,7 +307,7 @@ export const register: Register = (on, options) => {
   // The recap as the last system prompt section, main thread only: a teammate renders its lead's prompt.
   on("prompt.compose", async ($, e, next) => {
     const r = await next(e);
-    if (e.traits.includes("teammate")) return r;
+    if (off || e.traits.includes("teammate")) return r;
     const { value } = await $.state.get(RECAP).catch(() => ({ value: undefined }));
     if (!value) return r;
     const sections = r.sections.filter((x) => x.id !== SECTION);
@@ -308,6 +315,7 @@ export const register: Register = (on, options) => {
   });
   on("session.compact", async ($, e, next) => {
     // Subagents and forks: their transcripts hold no talk with the user, and the recap is main's.
+    if (off) return next(e);
     if (e.agentId || !e.messages?.length) return next({ ...e, instructions: told(e.instructions) });
     const prior = (await $.state.get(RECAP).catch(() => ({ value: undefined }))).value;
     // No ledger yet: a recap from before it gives its RULES lines as rules.
