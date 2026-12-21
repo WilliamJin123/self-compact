@@ -90,6 +90,10 @@ It is a few hundred lines of hooks, with no model calls of its own:
 - `turn.complete` is the one place a fold starts, so a fold can never trigger another.
 - After a fold, Claude Code attaches again each file read before it. The plugin swaps each for one line that names the file. Files you @-mentioned keep their text.
 
+## Recall
+
+The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Every word must match, case ignored (`regex: true` for a pattern). Hits come newest first, each with its uuid; `around: <uuid>` shows that turn in full. It runs `hooks/recall.mjs` in a child node process, which streams the files (776 MB in 3 s). Read only. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
+
 ## pi
 
 The same folds run in [pi](https://pi.dev) as an extension (`pi/index.ts`), on pi's own hooks. Add the package to pi's settings:
