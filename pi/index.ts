@@ -80,12 +80,12 @@ export default function (pi: ExtensionAPI) {
 		};
 	};
 
-	// At rest the status shows the fold limits: "floor 75k · gate 215k" (the gate as the model's window clamps it).
+	// At rest the status shows the fold floor and hard gate, "⌊75k⌋ ⌈215k⌉" (the gate as the window clamps it).
 	const idle = (ctx: ExtensionContext) => {
 		if (!ctx.hasUI || isSub(ctx)) return;
 		const { hard, floor } = knobs();
 		const l = limits(hard, floor, ctx.getContextUsage()?.contextWindow ?? Number.POSITIVE_INFINITY);
-		ctx.ui.setStatus(STATUS, Number.isFinite(l.gate) ? `floor ${k(l.floor)} · gate ${k(l.gate)}` : `floor ${k(l.floor)} · no gate`);
+		ctx.ui.setStatus(STATUS, Number.isFinite(l.gate) ? `⌊${k(l.floor)}⌋ ⌈${k(l.gate)}⌉` : `⌊${k(l.floor)}⌋`);
 	};
 	pi.on("session_start", async (_e, ctx) => idle(ctx));
 	pi.on("model_select", async (_e, ctx) => idle(ctx));
