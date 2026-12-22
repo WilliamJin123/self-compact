@@ -96,7 +96,7 @@ The `Recall` tool searches the session's whole transcript, compacted parts inclu
 
 ## pi
 
-The same folds run in [pi](https://pi.dev) as an extension (`pi/index.ts`), on pi's own hooks. Add the package to pi's settings:
+The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi's own hooks. Add the package to pi's settings:
 
 ```json
 { "packages": ["npm:@william_jin/self-compact"] }
@@ -106,8 +106,9 @@ The same folds run in [pi](https://pi.dev) as an extension (`pi/index.ts`), on p
 - The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
 - Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold.
 - Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
-- Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`).
-- Set pi's own threshold above the gate as the mid-run backstop. A 1M model: `"compaction": {"keepRecentTokens": 8000, "modelOverrides": {"<provider>/<model>": {"reserveTokens": 750000}}}`.
+- Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`). Read from disk at each use: a change takes effect without `/reload`.
+- New plugin code loads at the start of the next turn (`pi/index.ts` swaps the hooks). Code that does not load leaves the old version running.
+- Set pi's own threshold above the gate as the mid-run backstop. It fires 16k under the model's window, so set the window in `models.json`: `"modelOverrides": {"<model>": {"contextWindow": 273000}}`. pi-harness (`new-model-limits`) applies a changed window at the next turn; without it, use `/reload`.
 - Inside pi's Claude Code child (pi-claude-bridge) the Claude Code plugin does nothing.
 - Checks: `npm run test:pi` (pure), `node pi/live.mjs` (live, a cheap model, one pi per case).
 
