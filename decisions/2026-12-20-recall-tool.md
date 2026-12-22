@@ -16,6 +16,8 @@ A recap is an index. After a fold the model still needs exact details: a command
 
 C. The tool is always loaded (not deferred), so the model sees it after a fold. It is read only, so the plugin allows it without a prompt. `peers recall` runs this copy with the same argv and JSON.
 
+On pi (12-22) the same `recall.mjs` runs in pi's own process: an extension has Node's file streams, and `pi/index.ts` deletes a swapped version's files after load, so no script stays for a child to run. It reads pi's session file, where a compaction entry marks the chapter and holds the recap.
+
 ## When to switch
 
 If the host gains a streamed file read, run the scan in the plugin and drop the child process.

@@ -1,9 +1,10 @@
-// recall: search a Claude Code session's full transcript, compacted parts included. Read only. The Recall tool runs it (register.tsx).
+// recall: search a Claude Code or pi session's full transcript, compacted parts included. Read only. The Recall tool runs it (register.tsx, pi/main.ts).
 // Sources: <project>/<session>.jsonl, its subagents/*.jsonl, its tool-results/* (outputs too big for the transcript).
+// pi: the caller passes `file`, its session file; subagents are the .jsonl files in the folder beside it named after the session id.
 // No index: a streamed scan, a raw-line prefilter before JSON.parse. Chapter = compactions before the turn.
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, basename } from 'node:path'
+import { join, basename, dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createInterface } from 'node:readline'
 
@@ -20,8 +21,33 @@ export const transcriptOf = (home, session) => {
   return null
 }
 
+// a pi session file: subagent sessions sit in <dir>/<session id>/
+export const piTranscript = (file, session) => existsSync(file) ? { file, dir: join(dirname(file), session), subs: join(dirname(file), session) } : null
+
+const textOf = c => typeof c === 'string' ? c : (c ?? []).filter(x => x.type === 'text').map(x => x.text).join('\n')
+const callText = i => typeof i.command === 'string' ? `${i.description ? `# ${i.description}\n` : ''}${i.command}` : JSON.stringify(i, null, 1)
+
+// one entry of a pi session, as blocks. A compaction entry holds its recap.
+const piBlocks = d => {
+  if (d.type === 'compaction') return [{ kind: 'compaction', text: '' }, { kind: 'summary', text: d.summary ?? '' }]
+  if (d.type === 'custom_message') return [{ kind: 'notice', text: textOf(d.content) }]
+  const m = d.message ?? {}
+  if (m.role === 'user') return [{ kind: 'user', text: textOf(m.content) }]
+  if (m.role === 'toolResult') return m.toolName === 'Recall' ? [] : [{ kind: 'result', text: textOf(m.content) }]
+  if (m.role === 'bashExecution') return [{ kind: 'user', text: `!${m.command}\n${m.output ?? ''}` }]
+  if (m.role !== 'assistant') return []
+  const out = []
+  for (const b of m.content ?? []) {
+    if (b.type === 'text') out.push({ kind: 'assistant', text: b.text })
+    else if (b.type === 'toolCall' && b.name !== 'Recall') out.push({ kind: `tool:${b.name}`, text: callText(b.arguments ?? {}) })
+  }
+  return out
+}
+const PI = new Set(['message', 'compaction', 'custom_message'])
+
 // searchable blocks of one record: [{ kind, text }]
 export const blocksOf = d => {
+  if (PI.has(d.type)) return piBlocks(d)
   if (d.type === 'system' && d.subtype === 'compact_boundary') return [{ kind: 'compaction', text: '' }]
   if (d.type !== 'user' && d.type !== 'assistant') return []
   const c = d.message?.content
@@ -33,11 +59,10 @@ export const blocksOf = d => {
       const i = b.input ?? {}
       // a recall call is not a memory: skip it
       if (b.name === 'Recall' || (b.name === 'Bash' && /\b(peers recall|recall\.mjs)\b/.test(i.command ?? ''))) continue
-      out.push({ kind: `tool:${b.name}`, text: typeof i.command === 'string' ? `${i.description ? `# ${i.description}\n` : ''}${i.command}` : JSON.stringify(i, null, 1) })
+      out.push({ kind: `tool:${b.name}`, text: callText(i) })
     }
     else if (b.type === 'tool_result') {
-      const t = typeof b.content === 'string' ? b.content : (b.content ?? []).filter(x => x.type === 'text').map(x => x.text).join('\n')
-      out.push({ kind: 'result', text: t })
+      out.push({ kind: 'result', text: textOf(b.content) })
     }
   }
   return out
@@ -74,27 +99,27 @@ async function scan(file, source, m, width, hits) {
   for await (const line of rl) {
     const head = line.slice(0, 300)
     if (SKIP.test(head)) continue
-    const boundary = head.includes('"compact_boundary"') || line.includes('"subtype":"compact_boundary"')
+    const boundary = head.includes('"compact_boundary"') || line.includes('"subtype":"compact_boundary"') || head.startsWith('{"type":"compaction"')
     if (!boundary && !m.raw(line)) continue
     let d
     try { d = JSON.parse(line) } catch { continue }
     for (const b of blocksOf(d)) {
       if (b.kind === 'compaction') { chapter++; continue }
       if (!m.test(b.text)) continue
-      hits.push({ source, uuid: d.uuid, at: d.timestamp, chapter, kind: b.kind, size: b.text.length, text: snip(b.text, m.first(b.text), width) })
+      hits.push({ source, uuid: d.uuid ?? d.id, at: d.timestamp, chapter, kind: b.kind, size: b.text.length, text: snip(b.text, m.first(b.text), width) })
     }
   }
   return chapter
 }
 
 // recall({ home, session, terms, regex, limit, width, subagents, results }) → { session, file, chapters, hits (newest first) }
-export async function recall({ home, session, terms, regex = false, limit = 20, width = 600, subagents = true, results = true }) {
-  const t = transcriptOf(home, session)
+export async function recall({ home, session, file, terms, regex = false, limit = 20, width = 600, subagents = true, results = true }) {
+  const t = file ? piTranscript(file, session) : transcriptOf(home, session)
   if (!t) return { session, error: 'no transcript for this session' }
   const m = matcher(terms, regex)
   const hits = []
   const chapters = await scan(t.file, 'main', m, width, hits)
-  const sub = join(t.dir, 'subagents')
+  const sub = t.subs ?? join(t.dir, 'subagents')
   if (subagents && existsSync(sub))
     for (const f of readdirSync(sub).filter(f => f.endsWith('.jsonl'))) await scan(join(sub, f), `subagent:${basename(f, '.jsonl')}`, m, width, hits)
   const tr = join(t.dir, 'tool-results')
@@ -109,24 +134,25 @@ export async function recall({ home, session, terms, regex = false, limit = 20, 
 }
 
 // one turn in full, with `n` turns each side (same file, by uuid)
-export async function around({ home, session, uuid, n = 2, source = 'main' }) {
-  const t = transcriptOf(home, session)
+export async function around({ home, session, file: piFile, uuid, n = 2, source = 'main' }) {
+  const t = piFile ? piTranscript(piFile, session) : transcriptOf(home, session)
   if (!t) return { session, error: 'no transcript for this session' }
-  const file = source.startsWith('subagent:') ? join(t.dir, 'subagents', `${source.slice(9)}.jsonl`) : t.file
+  const file = source.startsWith('subagent:') ? join(t.subs ?? join(t.dir, 'subagents'), `${basename(source.slice(9))}.jsonl`) : t.file
   const turns = [] // ring of the last n turns before the hit
   let hit = -1, chapter = 0, after = 0
   const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })
   for await (const line of rl) {
-    if (!line.includes('"type":"user"') && !line.includes('"type":"assistant"') && !line.includes('compact_boundary')) continue
+    if (!/^\{"type":"(message|compaction|custom_message)"/.test(line) && !line.includes('"type":"user"') && !line.includes('"type":"assistant"') && !line.includes('compact_boundary')) continue
     let d
     try { d = JSON.parse(line) } catch { continue }
     const bs = blocksOf(d)
-    if (bs[0]?.kind === 'compaction') { chapter++; continue }
+    if (bs[0]?.kind === 'compaction') { chapter++; bs.shift() }
     if (!bs.length) continue
-    const turn = { uuid: d.uuid, at: d.timestamp, chapter, blocks: bs }
+    const id = d.uuid ?? d.id
+    const turn = { uuid: id, at: d.timestamp, chapter, blocks: bs }
     if (hit < 0) {
       turns.push(turn)
-      if (d.uuid === uuid) hit = turns.length - 1
+      if (id === uuid) hit = turns.length - 1
       else if (turns.length > n) turns.shift()
     } else if (after < n) { turns.push(turn); after++ } else break
   }

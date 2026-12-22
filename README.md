@@ -105,6 +105,7 @@ The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi
 - CompactWhenDone, the hard gate, the push reminder and the user ledger work as above. The gate fires when pi settles (`agent_settled`).
 - The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
 - Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold.
+- `Recall` searches the pi session file and its subagents' sessions, with the same input and output. It runs in pi's own process. A session that is not saved has nothing to search.
 - Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
 - Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`). Read from disk at each use: a change takes effect without `/reload`.
 - New plugin code loads at the start of the next turn (`pi/index.ts` swaps the hooks). Code that does not load leaves the old version running.

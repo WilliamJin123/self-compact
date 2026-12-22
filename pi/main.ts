@@ -7,7 +7,9 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { convertToLlm, serializeConversation, SettingsManager } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { CONTINUE, DESCRIPTION, decide, instructionsFor, k, limits, REMIND, remindRule, TOOL } from "../hooks/when-done.ts";
-import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, shapeFold } from "./fold.ts";
+import { around, recall } from "../hooks/recall.mjs";
+import { RECALL, RECALL_DESCRIPTION } from "../hooks/recall-tool.ts";
+import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, recallText, shapeFold } from "./fold.ts";
 
 type Settings = {
 	hardGateTokens?: number;
@@ -141,6 +143,35 @@ export default function (pi: ExtensionAPI) {
 			pending = { instructions: instructionsFor(params.why ?? "", params.keep), next: after };
 			ctx.ui.setStatus(STATUS, "compact pending");
 			return { ...text("Compaction set: it runs as this turn ends."), terminate: true };
+		},
+	});
+
+	// Runs in process: a pi session file is small, and index.ts deletes a swapped version's files after load.
+	pi.registerTool({
+		name: RECALL,
+		label: "Recall",
+		description: RECALL_DESCRIPTION,
+		promptSnippet: "Search this session's whole transcript, folded parts included",
+		parameters: Type.Object({
+			words: Type.Optional(Type.String({ description: "What to find: words that must all match, or a pattern with regex." })),
+			regex: Type.Optional(Type.Boolean({ description: "Read words as one regular expression." })),
+			around: Type.Optional(Type.String({ description: "A hit's uuid: show that turn in full instead of searching." })),
+			source: Type.Optional(Type.String({ description: "With around: the hit's source, when it is subagent:<id>." })),
+			limit: Type.Optional(Type.Number({ description: "Most hits to show (20)." })),
+		}),
+		async execute(_id, params, _signal, _onUpdate, ctx) {
+			const file = ctx.sessionManager.getSessionFile();
+			if (!file) throw new Error("This session is not saved to a file: nothing to search.");
+			const at = { home: homedir(), session: ctx.sessionManager.getSessionId(), file };
+			const uuid = params.around?.trim();
+			const words = params.words?.trim();
+			if (!uuid && !words) throw new Error("Give words to find, or around: a hit's uuid.");
+			const limit = params.limit && params.limit > 0 ? Math.floor(params.limit) : undefined;
+			const out: { error?: string } = uuid
+				? await around({ ...at, uuid, source: params.source?.trim() || undefined })
+				: await recall({ ...at, terms: params.regex ? [words] : (words as string).split(/\s+/), regex: params.regex, limit });
+			if (out.error) throw new Error(out.error);
+			return text(recallText(out, uuid));
 		},
 	});
 

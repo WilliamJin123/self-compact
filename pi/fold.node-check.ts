@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { causeOf, isState, plain, promptFor, shapeFold } from "./fold.ts";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { around, recall } from "../hooks/recall.mjs";
+import { causeOf, isState, plain, promptFor, recallText, shapeFold } from "./fold.ts";
 
 const OUT = `LEDGER:
 + rule: "use pnpm, never npm"
@@ -87,4 +91,45 @@ test("the cause: our own folds by name, pi's by its reason", () => {
 		[causeOf("manual", "done"), causeOf("manual"), causeOf("threshold"), causeOf("overflow"), causeOf("manual", "gate")],
 		["done", "user", "threshold", "overflow", "gate"],
 	);
+});
+
+test("Recall reads a pi session: folds, recaps, notices, subagents; its own calls are skipped", async () => {
+	const dir = mkdtempSync(join(tmpdir(), "recall-pi-"));
+	const file = join(dir, "2026_s1.jsonl");
+	const msg = (id: string, message: object) => ({ type: "message", id, timestamp: `2026-12-22T10:00:0${id.slice(1)}.000Z`, message });
+	const save = (f: string, l: object[]) => writeFileSync(f, `${l.map((x) => JSON.stringify(x)).join("\n")}\n`);
+	save(file, [
+		{ type: "session", id: "s1" },
+		{ type: "custom", customType: "self-compact-said", id: "e0", data: { text: "the key is blue-7" } },
+		msg("e1", { role: "user", content: [{ type: "text", text: "the key is blue-7" }] }),
+		msg("e2", { role: "assistant", content: [{ type: "text", text: "ok" }, { type: "toolCall", name: "bash", arguments: { command: "echo blue-7 --file x" } }] }),
+		msg("e3", { role: "toolResult", toolName: "bash", content: [{ type: "text", text: "blue-7" }] }),
+		{ type: "compaction", id: "e4", timestamp: "2026-12-22T10:00:04.000Z", summary: "recap: blue-7" },
+		msg("e5", { role: "assistant", content: [{ type: "toolCall", name: "Recall", arguments: { words: "blue-7" } }] }),
+		msg("e6", { role: "toolResult", toolName: "Recall", content: [{ type: "text", text: "blue-7" }] }),
+		{ type: "custom_message", id: "e7", timestamp: "2026-12-22T10:00:07.000Z", content: "job blue-7 ended" },
+	]);
+	mkdirSync(join(dir, "s1"));
+	save(join(dir, "s1", "sub.jsonl"), [msg("e8", { role: "assistant", content: [{ type: "text", text: "saw blue-7" }] })]);
+	try {
+		const at = { home: "/none", session: "s1", file };
+		const r = await recall({ ...at, terms: ["BLUE-7"] });
+		assert.deepEqual(
+			r.hits?.map((h) => `${h.source} ${h.uuid} ${h.kind} ${h.chapter}`),
+			["subagent:sub e8 assistant 0", "main e7 notice 1", "main e4 summary 1", "main e3 result 0", "main e2 tool:bash 0", "main e1 user 0"],
+		);
+		assert.deepEqual((await recall({ ...at, terms: ["--file", "x"] })).hits?.map((h) => h.uuid), ["e2"]);
+		assert.deepEqual((await around({ ...at, uuid: "e3", n: 1 })).turns?.map((t) => t.uuid), ["e2", "e3", "e4"]);
+		assert.deepEqual((await around({ ...at, uuid: "e8", source: "subagent:sub" })).turns?.map((t) => t.uuid), ["e8"]);
+	} finally {
+		rmSync(dir, { recursive: true });
+	}
+});
+
+test("Recall's output keeps the turn asked for and cuts its neighbours", () => {
+	const t = (uuid: string) => ({ uuid, blocks: [{ kind: "result", text: "x".repeat(10_000) }] });
+	const out = JSON.parse(recallText({ turns: [t("a"), t("b")] }, "b"));
+	assert.ok(out.turns[0].blocks[0].text.length < 2_100);
+	assert.equal(out.turns[1].blocks[0].text.length, 10_000);
+	assert.ok(recallText({ hits: "y".repeat(90_000) }).length < 50_100);
 });

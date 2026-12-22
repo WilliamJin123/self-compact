@@ -113,3 +113,18 @@ export const GATE = (gate: number) =>
 	`Why this fold: the context passed the hard gate (${gate} tokens) between runs. Work may be open: NOW names it and its next step exactly. This paragraph is not the user's words: never quote it in the ledger.`;
 export const MIDRUN = (reason: string) =>
 	`Why this fold: pi compacted mid-run (${reason}). Work is open: NOW names it and its next step exactly. This paragraph is not the user's words: never quote it in the ledger.`;
+
+// Recall's JSON for the model. pi does not cap an extension tool's output: the turn asked for keeps
+// HIT characters a block, its neighbours NEAR, and the whole stays under ALL.
+const HIT = 20_000;
+const NEAR = 2_000;
+const ALL = 50_000;
+const cut = (t: string, n: number) => (t.length > n ? `${t.slice(0, n)} [… ${t.length - n} more characters]` : t);
+type Turn = { uuid?: string; blocks: { kind: string; text: string }[] };
+export const recallText = (out: object, asked?: string): string => {
+	const turns = (out as { turns?: Turn[] }).turns;
+	const shown = turns
+		? { ...out, turns: turns.map((t) => ({ ...t, blocks: t.blocks.map((b) => ({ ...b, text: cut(b.text, t.uuid === asked ? HIT : NEAR) })) })) }
+		: out;
+	return cut(JSON.stringify(shown, null, 1), ALL);
+};
