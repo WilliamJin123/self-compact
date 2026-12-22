@@ -181,6 +181,8 @@ let registered: string | undefined;
 let recallTool: string | undefined;
 let turn = "";
 let pending: { turn: string; instructions: string; next?: string } | undefined;
+// The names above are set at session.start; this one holds with no state.
+const isRecall = (tool: string | undefined) => tool !== undefined && (tool === recallTool || tool === `mcp__self-compact__${RECALL}`);
 // The turn that got the reminder: once per turn.
 let reminded = "";
 // Set by a CompactWhenDone fold with no next: the work is closed until a new prompt.
@@ -237,21 +239,27 @@ export const register: Register = (on, options) => {
   // The plugin's own tool needs no permission rule: it only folds this session. A deny rule still wins.
   on("tool.check", async (_$, e, next) => {
     const r = await next(e);
-    const own = e.tool !== undefined && (e.tool === registered || e.tool === recallTool);
+    const own = e.tool !== undefined && (e.tool === registered || isRecall(e.tool));
     if (!own || r.decision === "deny") return r;
     return { decision: "allow" as const, reason: "self-compact allows its own tool" };
   });
-    on("tool.run", async ($, e, next) => {
+  on("tool.run", async ($, e, next) => {
     // Recall: read only, any loop. A child node process streams the transcript (a plugin read caps at 4 MiB).
-    if (!off && recallTool !== undefined && e.tool === recallTool) {
-      const argv = recallArgv(e as unknown as RecallInput, await $.session.id());
-      if (typeof argv === "string") return { result: argv, isError: true };
-      const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], {
-        timeoutMs: 120_000,
-      });
-      return r.exitCode === 0
-        ? { result: r.stdout }
-        : { result: r.stdout || r.stderr || `recall exited ${r.exitCode}`, isError: true };
+    // A throw here would skip the hook, and the host then says that no hook answered: every fault is a result.
+    if (!off && isRecall(e.tool)) {
+      try {
+        const argv = recallArgv(e as unknown as RecallInput, await $.session.id());
+        if (typeof argv === "string") return { result: argv, isError: true };
+        // above recall.mjs's own 90 s budget, which returns what it found
+        const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], {
+          timeoutMs: 120_000,
+        });
+        return r.exitCode === 0
+          ? { result: r.stdout }
+          : { result: r.stdout || r.stderr || `recall exited ${r.exitCode}`, isError: true };
+      } catch (err) {
+        return { result: `Recall failed: ${String((err as Error)?.message ?? err).slice(0, 300)}`, isError: true };
+      }
     }
     if (off || registered === undefined || e.tool !== registered) return next(e);
     if (e.agentId !== undefined)

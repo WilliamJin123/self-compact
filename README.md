@@ -92,7 +92,7 @@ It is a few hundred lines of hooks, with no model calls of its own:
 
 ## Recall
 
-The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Every word must match, case ignored (`regex: true` for a pattern). Hits come newest first, each with its uuid; `around: <uuid>` shows that turn in full. It runs `hooks/recall.mjs` in a child node process, which streams the files (776 MB in 3 s). Read only. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
+The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Every word must match, case ignored (`regex: true` for a pattern). Hits come newest first, each with its uuid; `around: <uuid>` shows that turn in full. It runs `hooks/recall.mjs` in a child node process, which scans the raw bytes and parses only the lines that can match. A search stops after 90 s and returns what it found, with `partial` naming what it did not search. Read only. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
 
 ## pi
 

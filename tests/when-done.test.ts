@@ -306,3 +306,18 @@ test("after a gate fold, every notice wakes the model: the work may be open", { 
   const r = (await $.prompt.submit({ text: ok, origin: { kind: "task-notification" } } as never)) as { text?: string };
   expect(r.text).toBe(ok);
 });
+
+test("a Recall that throws is its own error, never 'no hook answered'", async ($, on) => {
+  engine(on, { tokens: 10 });
+  on("session.id", () => ({ value: "s1" }));
+  on("process.run", () => {
+    throw new Error("timed out after 120000 ms");
+  });
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  const r = (await $.tool.run({ tool: "mcp__self-compact__Recall", tool_use_id: "u1", words: "x" } as never)) as {
+    result?: string;
+    isError?: boolean;
+  };
+  expect(r.isError).toBe(true);
+  expect(r.result).toMatch(/^Recall failed: /);
+});

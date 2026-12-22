@@ -18,6 +18,8 @@ C. The tool is always loaded (not deferred), so the model sees it after a fold. 
 
 On pi (12-22) the same `recall.mjs` runs in pi's own process: an extension has Node's file streams, and `pi/index.ts` deletes a swapped version's files after load, so no script stays for a child to run. It reads pi's session file, where a compaction entry marks the chapter and holds the recap.
 
+A 12.6 GB session (images in base64) took 161 s on a busy Mac on 12-22, past the host's 120 s limit. The throw skipped the hook, so the host said "no hook answered". Now the script searches bytes, not decoded lines (39 s, same load), stops itself at 90 s with a partial answer, and the hook turns every fault into a result.
+
 ## When to switch
 
 If the host gains a streamed file read, run the scan in the plugin and drop the child process.

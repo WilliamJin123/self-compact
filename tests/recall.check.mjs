@@ -1,5 +1,7 @@
 // node tests/recall.check.mjs — recall over a fixture transcript: chapters, kinds, subagents, tool-results, around
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, rmSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { recall, around } from '../hooks/recall.mjs'
@@ -28,6 +30,10 @@ const lines = [
 writeFileSync(join(proj, `${sid}.jsonl`), lines.map(l => JSON.stringify(l)).join('\n') + '\n')
 writeFileSync(join(proj, sid, 'subagents', 'agent-z.jsonl'), JSON.stringify(asst(9, [{ type: 'text', text: 'subagent saw blue-7 too' }])) + '\n')
 writeFileSync(join(proj, sid, 'tool-results', 'big.txt'), 'a long output that names blue-7 once')
+writeFileSync(join(proj, sid, 'tool-results', 'shot.png'), Buffer.from([0x89, 0x50, 0, 0, ...Buffer.from('blue-7')]))
+symlinkSync(join(home, 'gone.jsonl'), join(proj, sid, 'subagents', 'agent-gone.jsonl')) // a deleted transcript
+mkdirSync(join(proj, sid, 'subagents', 'workflows', 'wf_1'), { recursive: true })
+writeFileSync(join(proj, sid, 'subagents', 'workflows', 'wf_1', 'agent-w.jsonl'), JSON.stringify(asst(10, [{ type: 'text', text: 'the workflow saw green-9' }])) + '\n')
 
 const r = await recall({ home, session: sid, terms: ['blue-7'] })
 check('every source, newest first; raw request copies and recall calls skipped', r.hits.map(h => `${h.source}:${h.kind}`).sort(), ['main:assistant', 'main:user', 'subagent:agent-z:assistant', 'tool-result:big.txt:result'].sort())
@@ -38,6 +44,15 @@ check('regex', (await recall({ home, session: sid, terms: ['migra(te|tion)'], re
 check('a long text is cut round the match', (await recall({ home, session: sid, terms: ['once'], width: 12 })).hits[0].text, '[…] blue-7 once')
 const a = await around({ home, session: sid, uuid: 'a2', n: 1 })
 check('around: the turn and one each side', a.turns.map(t => t.uuid), ['u1', 'a2', 'u3'])
+const w = (await recall({ home, session: sid, terms: ['green-9'] })).hits[0]
+check('a workflow subagent is searched, and around opens it', [w.source, (await around({ home, session: sid, uuid: w.uuid, source: w.source })).turns.length], ['subagent:workflows/wf_1/agent-w', 1])
+const p = await recall({ home, session: sid, terms: ['blue-7'], budgetMs: 0 })
+check('past the budget: what it found, and what it did not search', [/^stopped after 0 s; not searched: the end of the main transcript, 3 of 3 subagent/.test(p.partial), r.partial], [true, undefined])
+const big = 'z'.repeat(17 << 20) // a line longer than one read
+writeFileSync(join(proj, 'sess-2.jsonl'), [user(1, 'before é'), user(2, `${big} needle-é-3`), user(3, 'after needle-é-3')].map(l => JSON.stringify(l)).join('\n'))
+check('long lines and non-ASCII words; a last line with no newline', (await recall({ home, session: 'sess-2', terms: ['NEEDLE-É-3'] })).hits.map(h => h.uuid), ['u3', 'u2'])
+symlinkSync(fileURLToPath(new URL('../hooks', import.meta.url)), join(home, 'link'))
+check('the CLI prints through a symlink', JSON.parse(execFileSync(process.execPath, [join(home, 'link', 'recall.mjs'), 'blue-7', '--session', sid], { env: { ...process.env, HOME: home } })).total, 4)
 check('no transcript', (await recall({ home, session: 'nope', terms: ['x'] })).error, 'no transcript for this session')
 rmSync(home, { recursive: true })
 
@@ -46,4 +61,4 @@ for (const [name, ok, got, want] of results) {
   if (!ok) bad++
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     got  ${JSON.stringify(got)}\n     want ${JSON.stringify(want)}`}`)
 }
-process.exit(bad ? 1 : 0)
+process.exitCode = bad ? 1 : 0
