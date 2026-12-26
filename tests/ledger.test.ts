@@ -29,6 +29,13 @@ test("the summarizer's changes parse out; the rest of the summary stays", () => 
   expect(ops("LEDGER:\nnone\nNOW:\nx")).toEqual({ ops: [], rest: "NOW:\nx" });
 });
 
+test("a note after the closing quote does not lose the line", () => {
+  expect(ops('LEDGER:\n+ rule: "use pnpm".\n+ rule: "say "no" first" (from the start)\nNOW:\nx').ops).toEqual([
+    { add: "rule", quote: "use pnpm" },
+    { add: "rule", quote: 'say "no" first' },
+  ]);
+});
+
 test("only the user's own words go in; a quote the user never typed is left out", () => {
   const a = apply(EMPTY, ops(SUMMARY).ops, SAID);
   expect(a.ledger.entries).toEqual([

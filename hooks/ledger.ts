@@ -27,7 +27,8 @@ export const norm = (s: string) =>
 export type Op = { add: Kind; quote: string } | { close: string; why: string };
 const SECTION = /^[#*\s\d.]*LEDGER\b[:*\s]*$/im;
 const NEXT = /^[#*\s\d.]*(NOW|DONE|END)\b[:*\s]*$/im;
-const ADD = /^[\s*-]*\+\s*(ask|rule|decision)\s*:\s*["“](.+)["”]\s*$/i;
+// a note may follow the closing quote; the quote is checked against the user's words either way
+const ADD = /^[\s*-]*\+\s*(ask|rule|decision)\s*:\s*["“](.+)["”][^"“”]*$/i;
 const CLOSE = /^[\s*]*-\s*\[?(U\d+)\]?\s*:\s*(.+)$/i;
 
 export const ops = (summary: string): { ops: Op[]; rest: string } => {

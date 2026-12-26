@@ -4,7 +4,9 @@ import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, rmSync } from 'node
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { recall, around } from '../hooks/recall.mjs'
+import { recall, around, main } from '../hooks/recall.mjs'
+
+delete process.env.CLAUDE_CONFIG_DIR // the fixtures live under their own home
 
 const results = []
 const check = (name, got, want) => results.push([name, JSON.stringify(got) === JSON.stringify(want), got, want])
@@ -53,6 +55,23 @@ writeFileSync(join(proj, 'sess-2.jsonl'), [user(1, 'before é'), user(2, `${big}
 check('long lines and non-ASCII words; a last line with no newline', (await recall({ home, session: 'sess-2', terms: ['NEEDLE-É-3'] })).hits.map(h => h.uuid), ['u3', 'u2'])
 symlinkSync(fileURLToPath(new URL('../hooks', import.meta.url)), join(home, 'link'))
 check('the CLI prints through a symlink', JSON.parse(execFileSync(process.execPath, [join(home, 'link', 'recall.mjs'), 'blue-7', '--session', sid], { env: { ...process.env, HOME: home } })).total, 4)
+const call = (i, name, input) => asst(i, [{ type: 'tool_use', id: `t${i}`, name, input }])
+const echo = i => user(i + 1, [{ type: 'tool_result', tool_use_id: `t${i}`, content: [{ type: 'text', text: 'hit: kiwi-5' }] }])
+const own = 'mcp__self-compact__Recall'
+writeFileSync(join(proj, 'sess-3.jsonl'), [user(1, 'the code is kiwi-5'), call(2, own, { words: 'kiwi-5' }), echo(2), call(4, own, { around: 'u1' }), echo(4)].map(l => JSON.stringify(l)).join('\n'))
+for (const regex of [false, true])
+  check(`an earlier Recall and its result are no hits (regex ${regex})`, (await recall({ home, session: 'sess-3', terms: ['kiwi-5'], regex })).hits.map(h => h.uuid), ['u1'])
+const cli = (...argv) => main(argv, {}, home)
+writeFileSync(join(proj, 'sess-4.jsonl'), [user(1, 'grep alone'), user(2, 'grep -n foo --regex')].map(l => JSON.stringify(l)).join('\n'))
+check('after --, a word that looks like a flag is searched', (await cli('--session', 'sess-4', '--', 'grep', '-n', 'foo', '--regex')).hits?.map(h => h.uuid), ['u2'])
+const broken = await cli('(', '--regex', '--session', 'sess-4').catch(e => ({ thrown: e.name }))
+check('a bad pattern is an error that says so', [broken.thrown, /regex.*Unterminated group/.test(broken.error)], [undefined, true])
+const conf = join(home, 'conf')
+mkdirSync(join(conf, 'projects', '-y'), { recursive: true })
+writeFileSync(join(conf, 'projects', '-y', 'sess-5.jsonl'), JSON.stringify(user(1, 'moved config')) + '\n')
+process.env.CLAUDE_CONFIG_DIR = conf
+check('CLAUDE_CONFIG_DIR moves where transcripts are read', (await recall({ home, session: 'sess-5', terms: ['moved'] })).total, 1)
+delete process.env.CLAUDE_CONFIG_DIR
 check('no transcript', (await recall({ home, session: 'nope', terms: ['x'] })).error, 'no transcript for this session')
 rmSync(home, { recursive: true })
 

@@ -9,7 +9,7 @@ import { homedir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-export const PROJECTS = home => join(home, '.claude', 'projects')
+export const PROJECTS = home => join(process.env.CLAUDE_CONFIG_DIR || join(home, '.claude'), 'projects')
 
 // the session's transcript, in any project folder
 export const transcriptOf = (home, session) => {
@@ -46,8 +46,12 @@ const piBlocks = d => {
 }
 const PI = new Set(['message', 'compaction', 'custom_message'])
 
-// searchable blocks of one record: [{ kind, text }]
-export const blocksOf = d => {
+// the Recall tool's name in each host
+const OWN = new Set(['Recall', 'mcp__self-compact__Recall'])
+const OWN_CALL = '"name":"mcp__self-compact__Recall"'
+
+// searchable blocks of one record: [{ kind, text }]; echoes collects Recall's call ids, to skip their results
+export const blocksOf = (d, echoes) => {
   if (PI.has(d.type)) return piBlocks(d)
   if (d.type === 'system' && d.subtype === 'compact_boundary') return [{ kind: 'compaction', text: '' }]
   if (d.type !== 'user' && d.type !== 'assistant') return []
@@ -59,10 +63,11 @@ export const blocksOf = d => {
     else if (b.type === 'tool_use') {
       const i = b.input ?? {}
       // a recall call is not a memory: skip it
-      if (b.name === 'Recall' || (b.name === 'Bash' && /\b(peers recall|recall\.mjs)\b/.test(i.command ?? ''))) continue
+      if (OWN.has(b.name)) { echoes?.add(b.id); continue }
+      if (b.name === 'Bash' && /\b(peers recall|recall\.mjs)\b/.test(i.command ?? '')) continue
       out.push({ kind: `tool:${b.name}`, text: callText(i) })
     }
-    else if (b.type === 'tool_result') {
+    else if (b.type === 'tool_result' && !echoes?.has(b.tool_use_id)) {
       out.push({ kind: 'result', text: textOf(b.content) })
     }
   }
@@ -141,16 +146,18 @@ const linesAt = (raw, needles) => {
 // one transcript file: every hit, oldest first
 async function scan(file, source, m, width, hits, late) {
   let chapter = 0
-  const needles = m.needle ? [m.needle, /"subtype":"compact_boundary"|^\{"type":"compaction"/gm] : [/^./gm]
+  const needles = m.needle ? [m.needle, /"subtype":"compact_boundary"|"name":"mcp__self-compact__Recall"|^\{"type":"compaction"/gm] : [/^./gm]
+  const echoes = new Set()
   for await (const { buf, raw } of blocks(file, late)) {
     for (const [s, e] of linesAt(raw, needles)) {
       const head = raw.slice(s, Math.min(e, s + 300))
       if (SKIP.test(head)) continue
       const line = raw.slice(s, e)
-      if (!isBoundary(line, head) && !m.raw(line)) continue
+      // a Recall call is read even with no match: its id names the result to skip
+      if (!isBoundary(line, head) && !line.includes(OWN_CALL) && !m.raw(line)) continue
       const d = parse(buf.toString('utf8', s, e))
       if (!d) continue
-      for (const b of blocksOf(d)) {
+      for (const b of blocksOf(d, echoes)) {
         if (b.kind === 'compaction') { chapter++; continue }
         if (!m.test(b.text)) continue
         hits.push({ source, uuid: d.uuid ?? d.id, at: d.timestamp, chapter, kind: b.kind, size: b.text.length, text: snip(b.text, m.first(b.text), width) })
@@ -176,7 +183,8 @@ const subsOf = t => {
 export async function recall({ home, session, file, terms, regex = false, limit = 20, width = 600, subagents = true, results = true, budgetMs = 90_000 }) {
   const t = file ? piTranscript(file, session) : transcriptOf(home, session)
   if (!t) return { session, error: 'no transcript for this session' }
-  const m = matcher(terms, regex)
+  let m
+  try { m = matcher(terms, regex) } catch (e) { return { session, error: `bad regex: ${e.message}. Escape it, or search plain words.` } }
   const hits = []
   const end = performance.now() + budgetMs
   const late = () => performance.now() > end
@@ -253,15 +261,18 @@ export async function around({ home, session, file: piFile, uuid, n = 2, source 
 
 // CLI: node hooks/recall.mjs <words...> [--regex] [--limit n] [--width n] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]
 export async function main(argv, env = process.env, home = homedir()) {
-  const opt = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d)
+  // words after -- are searched as they are, even ones that look like a flag
+  const end = argv.includes('--') ? argv.indexOf('--') : argv.length
+  const opts = argv.slice(0, end)
+  const opt = (k, d) => (opts.includes(k) ? opts[opts.indexOf(k) + 1] : d)
   const flags = new Set(['--regex', '--no-subagents', '--no-results'])
   const valued = new Set(['--limit', '--width', '--session', '--around', '-n', '--source'])
-  const terms = argv.filter((a, i, all) => !flags.has(a) && !valued.has(a) && !valued.has(all[i - 1]))
+  const terms = [...opts.filter((a, i, all) => !flags.has(a) && !valued.has(a) && !valued.has(all[i - 1])), ...argv.slice(end + 1)]
   const session = opt('--session', env.CLAUDE_CODE_SESSION_ID)
   if (!session) return { error: 'no session id: pass --session <id>' }
   if (opt('--around')) return around({ home, session, uuid: opt('--around'), n: Number(opt('-n', 2)), source: opt('--source', 'main') })
   if (!terms.length) return { error: 'usage: recall <words...> [--regex] [--limit n] [--width n] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]' }
-  return recall({ home, session, terms, regex: argv.includes('--regex'), limit: Number(opt('--limit', 20)), width: Number(opt('--width', 600)), subagents: !argv.includes('--no-subagents'), results: !argv.includes('--no-results') })
+  return recall({ home, session, terms, regex: opts.includes('--regex'), limit: Number(opt('--limit', 20)), width: Number(opt('--width', 600)), subagents: !opts.includes('--no-subagents'), results: !opts.includes('--no-results') })
 }
 
 // argv[1] may be a symlink; import.meta.url never is

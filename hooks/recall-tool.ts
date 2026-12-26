@@ -33,5 +33,6 @@ export const recallArgv = (i: RecallInput, session: string): string[] | string =
   if (!words) return "Give words to find, or around: a hit's uuid.";
   const terms = i.regex ? [words] : words.split(/\s+/);
   const limit = typeof i.limit === "number" && i.limit > 0 ? ["--limit", String(Math.floor(i.limit))] : [];
-  return [...base, ...terms, ...(i.regex ? ["--regex"] : []), ...limit];
+  // after --: a word like "-n" is searched, not read as an option
+  return [...base, ...(i.regex ? ["--regex"] : []), ...limit, "--", ...terms];
 };
