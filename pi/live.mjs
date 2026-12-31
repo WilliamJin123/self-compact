@@ -156,6 +156,25 @@ const CASES = {
 			p.close();
 		}
 	},
+	// A prompt queued while the wish is made is newer work: no fold.
+	async queued() {
+		const p = pi({ floorTokens: 0, hardGateTokens: 0 });
+		try {
+			const run = p.prompt('Call the CompactWhenDone tool with why "queued test". Then stop.');
+			await p.wait((r) => r.type === "tool_execution_start" && r.toolName === "CompactWhenDone");
+			await p.send({ type: "follow_up", message: "Reply with the single word plum." });
+			await run;
+			await p.quiet(3000);
+			const said = p.events.filter((r) => r.type === "message_end" && r.message?.role === "assistant").flatMap((r) => r.message.content ?? []);
+			return [
+				["the wish was set", toolTexts(p.events, "CompactWhenDone").some((x) => x.startsWith("Compaction set"))],
+				["the queued prompt ran", said.some((c) => /plum/i.test(c.text ?? ""))],
+				["no fold starts", !p.events.some((r) => r.type === "compaction_start")],
+			];
+		} finally {
+			p.close();
+		}
+	},
 	async gate() {
 		const p = pi({ floorTokens: 0, hardGateTokens: 1 });
 		try {

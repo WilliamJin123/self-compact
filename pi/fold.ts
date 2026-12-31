@@ -1,6 +1,6 @@
 // The pi host's fold, pure: the summarizer prompt, the recap and the state the next fold reads.
 // Shares the ledger and the ladder with the Claude Code plugin (hooks/), so both hosts fold alike.
-import { body, cap, done, type Part, recap } from "../hooks/ladder.ts";
+import { body, cap, done, isRecap, now, type Part, recap } from "../hooks/ladder.ts";
 import { apply, EMPTY, forPrompt, type Ledger, ops, render } from "../hooks/ledger.ts";
 
 // Kept in each CompactionEntry's details: branch-aware, so /tree, /fork and resume read the right one.
@@ -34,10 +34,20 @@ Earlier folds' DONE lines are saved already (listed below when there are any). N
 Leave out tool output, code, and any fact a file, commit or task already holds.
 The newest messages stay after the recap word for word. Still cover the newest work in a few lines.`;
 
+const before = (last = "") => {
+	if (!last) return "";
+	if (!isRecap({ role: "user", text: last }))
+		return `The summary of the last fold. No file holds it: its open work goes in NOW, its finished work in DONE.\n<summary>\n${last}\n</summary>`;
+	const open = now(last);
+	return open && `What was open at the last fold. What the conversation does not finish stays in NOW:\n<last-now>\n${open}\n</last-now>`;
+};
+
 export const promptFor = (o: {
 	conversation: string;
 	ledger: Ledger;
 	parts: readonly Part[];
+	// The summary of the last fold: our recap, or pi's own, which nothing else holds.
+	last?: string;
 	why?: string;
 	asked?: string;
 }) =>
@@ -52,6 +62,7 @@ export const promptFor = (o: {
 					.map((p) => p.done)
 					.join("\n")}`
 			: "",
+		before(o.last),
 		`<conversation>\n${o.conversation}\n</conversation>`,
 	]
 		.filter(Boolean)

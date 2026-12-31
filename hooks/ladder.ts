@@ -72,6 +72,15 @@ export const done = (text: string) => {
   ).trim();
 };
 
+// NOW of a recap: what was open at that fold. '' when it has none.
+export const now = (text: string) => {
+  const n = heading("NOW").exec(text);
+  if (!n) return "";
+  const rest = text.slice(n.index + n[0].length);
+  const end = heading("(?:DONE|END)").exec(rest);
+  return (end ? rest.slice(0, end.index) : rest).trim();
+};
+
 // The engine wraps the summary in its own prose ("This session is being continued...", "Continue ... without
 // asking"), as if the user wrote it. Kept: the summary from its first heading to END, and the engine's
 // <system-reminder> blocks (its own records). No heading: the text less the wrapper's known lines.

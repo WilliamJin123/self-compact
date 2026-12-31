@@ -119,7 +119,7 @@ async function* blocks(file, late = () => false) {
       const at = pos - rest.length
       pos += bytesRead
       const end = bytesRead ? got.lastIndexOf(10) : got.length
-      if (bytesRead && end < 0) { rest = all; continue } // a line longer than a chunk
+      if (bytesRead && end < 0) { rest = rest.length ? all : Buffer.from(all); continue } // a line longer than a chunk; b is written over
       const cut = bytesRead ? all.length - got.length + end + 1 : all.length
       if (cut) yield { buf: all.subarray(0, cut), raw: all.latin1Slice(0, cut), at }
       if (!bytesRead) return

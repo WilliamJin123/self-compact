@@ -15,12 +15,12 @@ head(Y, '1. When: the tool only makes a note, the end of the turn folds', 'A fol
 A = Y + 150
 shape('m', 'agent', 20, A + 20, 'the model')
 gate('fl', 380, A + 60, 'may it ask?', '1. it is no subagent\n2. tokens >= $floor=75k', 18); arrow('m', 'fl', 'work done')
-r1, b1 = box('pe', 590, A - 20, 'pending', 'turn    the id of this turn\nwhy     what is closed\nnext    the work after the fold', width=370, height=170); dot(1, r1 - 30, A - 44); arrow('fl', 'pe', 'yes')
+r1, b1 = box('pe', 590, A - 20, 'pending', 'turn    the id of this turn (pi: none)\nwhy     what is closed\nnext    the work after the fold', width=370, height=170); dot(1, r1 - 30, A - 44); arrow('fl', 'pe', 'yes')
 shape('te', 'event', 1100, A + 20, 'the turn ends'); arrow('pe', 'te')
 gate('de', 1460, A + 60, 'fold now?', '1. the turn ended with an answer: no\n   error, and nobody stopped it\n2. pending has this turn id: yes\n3. else tokens >= gate: yes', 18); arrow('te', 'de')
 r2, b2 = box('fo', 1720, A - 20, 'fold', 'cause = done | done+next | gate\nfold, and write the cause down\nif next: start one turn with it\n  also after a failed fold\n  not when the user stopped it', width=410); arrow('de', 'fo', 'yes')
 text(0, A + 230, 'A no gives the model a line: "under\nthe floor. Go on with: next".', 18)
-text(590, A + 180, 'gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new turn clears pending: an old wish\nnever folds a new task.', 18)
+text(590, A + 180, 'gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.', 18)
 ya = choice('A', 2260, A - 20, 'Fold at once, or at the end of the turn?', 'at the end. The tool ends the turn', 'the report is out, and nothing is cut', 'a crash between the two forgets the wish', 'fold inside the tool call: the answer of that call has no place to go', 'a wish is lost in practice', True); mark('A', 566, A - 44)
 
 # 2. the ledger
@@ -29,25 +29,25 @@ head(Y, '2. The ledger: a model writes the change, code checks it', 'People chan
 B = Y + 150
 entity('le', -8, B - 20, 'Entry', 'id     U7, never used again', 'kind   ask, rule, decision', 'quote  the user\'s own words', width=390)
 text(0, B + 130, 'The model writes lines:\n+ rule: "use pnpm, never npm"\n- U2: done in 9f8e7d6', 18)
-r3, b3 = box('ap', 470, B - 20, 'apply(ledger, changes, said)', '+ kind: "quote"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if "why"\n        quotes other words of the user\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap', width=560); dot(2, r3 - 30, B - 44); arrow('le', 'ap'); mark('B', 446, B - 44)
+r3, b3 = box('ap', 470, B - 20, 'apply(ledger, changes, said)', '+ kind: "quote"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if "why"\n        quotes other words of the user, any\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap', width=560); dot(2, r3 - 30, B - 44); arrow('le', 'ap'); mark('B', 446, B - 44)
 text(1130, B - 20, 'What counts as typed', 24)
 t1 = table(1130, B + 26, [470, 540], [
  ('pi', 'what came in at the prompt, saved raw'),
- ('Claude Code', 'a user message, less the parts below'),
+ ('Claude Code', 'a user message since the last fold, less these:'),
  ('a tool result, a skill, a notice', 'no'),
  ('a message of another session', 'no'),
  ('our own "go on with ..." prompt', 'no. It holds words of the model')], ('text', 'does it count?'))
-text(1130, t1 + 24, 'Three holes that this page found', 24)
-text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.', 18)
-yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and a real one cannot slip out', 'a wrong kind passes. A rule that nobody lists is lost', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'a rule is missing twice in a month', True)
+text(1130, t1 + 24, 'Holes that this page found', 24)
+text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.', 18)
+yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and none closes without words of the user', 'any words of the user close a rule: "fix the test" would do. A wrong kind passes', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'a rule is missing twice in a month', True)
 
 # 3. the recap
-Y = max(b3, t1 + 170, yb) + 70
+Y = max(b3, t1 + 240, yb) + 70
 head(Y, '3. The recap: what the next turn starts from', 'A summary of a summary turns words into other words. So the old lines are copied, or they go.')
 C = Y + 150
 r4, b4 = box('rc', 0, C - 20, 'the recap, from top to bottom', 'USER LEDGER    code writes it\nNOW            the model: the open task, the next step\nDONE           the model: one line for each piece of work\n  - closed U2  code: what left the ledger, and why\nThis fold:     the name of its part file\nEarlier folds  their DONE, word for word', width=660); dot(3, r4 - 30, C - 44); mark('C', -24, C - 44)
 r5, b5 = box('ca', 800, C - 20, 'cap(earlier folds)', 'while more than 8, or over 6,000 tokens:\n    the older half leaves the recap\ntheir files stay. The recap names the folder', width=500); arrow('rc', 'ca')
-r6, b6 = box('ta', 1420, C - 20, 'what stays as it was, Claude Code', 'room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a prompt the user typed', width=520); dot(4, 1430, b5 + 34)
+r6, b6 = box('ta', 1420, C - 20, 'what stays as it was, Claude Code', 'room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a user message with text', width=520); dot(4, 1430, b5 + 34)
 text(800, b5 + 44, 'A fold dies in the middle, or meets a new shape', 24)
 t2 = table(800, b5 + 90, [440, 640], [
  ('before the summary is back', 'nothing is written. The chat is as it was'),
@@ -60,12 +60,12 @@ yc = choice('C', 2260, C - 20, 'How are the older folds kept?', 'their DONE line
 Y = max(b4, t2, b6, yc) + 70
 head(Y, '4. Recall: one detail out of gigabytes', 'A recap is an index. An exact command or an error text is in the transcript, and pictures make that file huge.')
 D = Y + 150
-S = [('r1', 'read', '16 MB at a time, as\nraw bytes, whole lines'), ('r2', 'filter', 'does the line hold the\nlongest word? No: skip'), ('r3', 'parse', 'JSON, only now, and\nonly for that line'), ('r4', 'match', 'all words in one block,\nand not a Recall call'), ('r5', 'answer', 'newest first, 20 hits,\neach with its id')]
+S = [('r1', 'read', '16 MB at a time, as\nraw bytes, whole lines'), ('r2', 'filter', 'does the line hold the\nwords? No: skip'), ('r3', 'parse', 'JSON, only now, and\nonly for that line'), ('r4', 'match', 'all words in one block,\nand not a Recall call'), ('r5', 'answer', 'newest first, 20 hits,\neach with its id')]
 for i, (k, t, d) in enumerate(S):
     x = i * 420; box(k, x, D, t, d, width=335, height=135)
     if i: arrow(S[i - 1][0], k)
     if k == 'r2': dot(5, x + 305, D - 24)
-text(0, D + 165, 'It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat itself, then its subagents, newest first.\nMeasured: 776 MB in 3 s, 12.6 GB in 39 s. Parsing every line took 161 s.', 20); mark('D', -24, D - 24)
+text(0, D + 165, 'It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nA pattern (regex) has no filter: each line is parsed. Measured: 776 MB in 3 s, 12.6 GB in 39 s. When each line was made into text first, 161 s.', 20); mark('D', -24, D - 24)
 yd = choice('D', 2260, D - 20, 'An index, or read it all each time?', 'read it all', 'nothing to build, to store or to repair', 'each search costs the size of the chat', 'an index for each chat: one more thing to keep right', 'answers are often partial', True)
 
 Y = max(D + 250, yd) + 60
@@ -74,7 +74,7 @@ P = [('Deferred action', 'The tool makes a note, and a safe moment does the work
  ('Send the change, not the state', 'The unsafe writer sends small changes. The safe one holds\nthe state, so what is not named cannot be lost.', 'apply, hooks/ledger.ts'),
  ('Claim check', 'The recap holds a name, the file holds the text.', 'recap, hooks/ladder.ts'),
  ('Fail open', 'A shape we do not know, or an error of ours: the host\'s\nown fold stands. A full chat is worse than a plain fold.', 'plan, hooks/register.tsx'),
- ('Filter before you parse', 'A test on raw bytes throws most lines away. The slow\nstep sees only what can match.', 'hooks/recall.mjs')]
+ ('Filter before you parse', 'A test on raw bytes throws most lines away. Only what\ncan match becomes text, and then JSON.', 'hooks/recall.mjs')]
 Y = patterns(Y + 80, P) + 20
 head(Y, '6. Ask yourself', 'The answers are at the end of Tables.')
 text(0, Y + 90, '1. The chat is ten times larger. What breaks first?\n2. The model is down when the chat is full. What is lost?\n3. Why does the model not simply write the new ledger?', 22)

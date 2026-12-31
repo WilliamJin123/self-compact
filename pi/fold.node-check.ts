@@ -76,6 +76,16 @@ test("the prompt names the ledger, earlier DONE, the why and the user's /compact
 	assert.match(p, /Why this fold: test/);
 	assert.match(p, /The user asked for this fold with: focus on the API/);
 	assert.match(p, /<conversation>\n\[User\]: hi\n<\/conversation>$/);
+	assert.doesNotMatch(p, /last fold/);
+});
+
+test("the next fold gets what was open at the last one, and the whole of a summary pi wrote", () => {
+	const one = shapeFold({ output: OUT, said: ["use pnpm, never npm"], file: "/p/1.md", folder: "/p", by: "done" });
+	const at = { conversation: "[User]: hi", ledger: one.state.ledger, parts: one.state.parts };
+	const p = promptFor({ ...at, last: one.text });
+	assert.match(p, /<last-now>\nlogin test, next: run it 3 times\n<\/last-now>/);
+	assert.equal(p.split("a1b2c3d").length, 2); // DONE only in the list of the earlier folds
+	assert.match(promptFor({ ...at, last: "## Goal\nship the API" }), /<summary>\n## Goal\nship the API\n<\/summary>/);
 });
 
 test("part files keep tool calls and whole tool results", () => {

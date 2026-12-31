@@ -61,3 +61,20 @@ test("a fold sends its recap as the last system prompt section, and no message h
   } as never);
   expect(told[1]).toMatch(/The earlier recap, from the system prompt[\s\S]*- keep it short/);
 });
+
+test("state that cannot be read: the engine folds alone, and nothing is saved over it", async ($, on) => {
+  const saved: unknown[] = [];
+  const input = [msg("user", "a".repeat(35_000), "h0"), msg("assistant", "ok", "h1")];
+  on("session.compact", () => ({ messages: [msg("user", SUMMARY, "S1")] }));
+  on("ui.invalidate", () => ({ value: undefined }));
+  on("session.id", () => ({ value: "sess" }));
+  on("fs.write", () => ({ value: undefined }));
+  on("state.get", () => ({ deny: "state is down" }) as never);
+  on("state.set", (_$: unknown, e: unknown) => {
+    saved.push(e);
+    return { value: undefined };
+  });
+  const r = (await $.session.compact({ trigger: "manual", messages: input } as never)) as SessionCompacted;
+  expect(r.messages.map((m) => m.handle)).toEqual(["S1"]);
+  expect(saved).toEqual([]);
+});

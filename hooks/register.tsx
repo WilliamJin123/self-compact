@@ -321,15 +321,14 @@ export const register: Register = (on, options) => {
   // starts no turn: the user sees it, and the model gets it with the next prompt.
   on("prompt.submit", async ($, e, next) => {
     if (off || e.agentId !== undefined) return next(e);
-    const notice = e.origin?.kind === "task-notification";
-    if (notice && closed) {
+    if (closed && e.origin?.kind === "task-notification") {
       const quiet = quietNotice(e.text);
       if (quiet) {
         held = [...held, quiet].slice(-20);
         return { drop: `Not woken (work was closed at the fold): ${quiet}` };
       }
     }
-    if (notice) return next(e);
+    // Any other notice wakes the model, which may then start work and wait for a command: open again.
     closed = false;
     if (!held.length) return next(e);
     const got = held;
@@ -360,10 +359,10 @@ export const register: Register = (on, options) => {
     // Subagents and forks: their transcripts hold no talk with the user, and the recap is main's.
     if (off) return next(e);
     if (e.agentId || !e.messages?.length) return next({ ...e, instructions: told(e.instructions) });
-    const prior = (await $.state.get(RECAP).catch(() => ({ value: undefined }))).value;
+    // A read that fails throws: the engine folds alone, and no empty ledger is saved over the good one.
+    const prior = (await $.state.get(RECAP)).value;
     // No ledger yet: a recap from before it gives its RULES lines as rules.
-    const ledger =
-      (await $.state.get(LEDGER).catch(() => ({ value: undefined }))).value ?? seed(prior);
+    const ledger = (await $.state.get(LEDGER)).value ?? seed(prior);
     const instructions = told(e.instructions, prior, forPrompt(ledger));
     // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
     if (e.trigger === "precompute") return next({ ...e, instructions });

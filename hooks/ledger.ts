@@ -129,7 +129,7 @@ export const forPrompt = (l: Ledger) =>
     : "The user ledger is empty.";
 
 // No ledger in state: take it from the recap. A recap shows it whole, with ids; one from before the ledger
-// has RULES lines, which become rules. So nothing is lost in the move, or when the state cannot be read.
+// has RULES lines, which become rules. So nothing is lost in the move.
 export const seed = (prior?: string): Ledger => {
   if (!prior) return { ...EMPTY, entries: [] };
   if (/^USER LEDGER\b/m.test(prior)) {

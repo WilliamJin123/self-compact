@@ -108,8 +108,9 @@ export default function (pi: ExtensionAPI) {
 		if (e.source === "extension" || !e.text?.trim()) return;
 		pi.appendEntry(SAID, { text: e.text });
 	});
-	pi.on("before_agent_start", async (e, ctx) => {
-		if (e.messageType !== "user") return;
+	// Each prompt as it reaches the model, one queued during the run too: work after the wish, so the wish is void.
+	pi.on("message_start", async (e, ctx) => {
+		if (e.message.role !== "user") return;
 		run++;
 		pending = undefined;
 		idle(ctx);
@@ -246,6 +247,7 @@ export default function (pi: ExtensionAPI) {
 			conversation: serializeConversation(folded),
 			ledger: prior?.ledger ?? { next: 1, entries: [] },
 			parts: ladder ? (prior?.parts ?? []) : [],
+			last: prep.previousSummary,
 			why,
 			asked: e.customInstructions,
 		});

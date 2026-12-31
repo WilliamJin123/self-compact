@@ -23,16 +23,16 @@ for i, (k, s, n, d) in enumerate([('mo', 'agent', 'the model', '11%  its work is
 mark('C', 540, W + 680)
 end = promises('fold', 680, W + 20, 'A fold', 'the same steps on both hosts', [
  ('sum', 'summary', 'the old turns, and the ledger', 'NOW, DONE, and changes to the ledger'),
- ('led', 'ledger', 'changes that a model wrote', 'only the proven ones are in'),
  ('fil', 'part file', 'the turns that go', 'their full text is on the disk'),
- ('rec', 'recap', 'ledger, summary, the last 8 folds', 'one text. The next turn starts from it')], w=1090, a=210, b=620)
-mark('A', 1760, W + 176)
+ ('led', 'ledger', 'changes that a model wrote', 'each quote is checked, not each "done"'),
+ ('rec', 'recap', 'ledger, summary, up to 8 earlier folds', 'one text. The next turn starts from it')], w=1090, a=210, b=620)
+mark('A', 1760, W + 252)
 arrow('mo', 'fold'); arrow('ga', 'fold'); arrow('he', 'fold'); arrow('ho', 'fold')
 shape('files', 'folder', 1880, W + 240, 'part files', width=180, height=120); arrow('fil', 'files'); text(1850, W + 380, 'A folder for each\nchat, a file for\neach fold.', 18)
 shape('tr', 'notebook', 740, end + 90, 'the transcript'); text(700, end + 245, 'The host writes every\nturn here. A fold does\nnot touch it.', 18)
-r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'each turn that has them all')], w=870, a=170, b=440)
+r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'each text or call that has them all')], w=870, a=170, b=440)
 arrow('tr', 'rc')
-shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads all of it, writes\n500 words. The one step\nthat costs money.', 18)
+shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads the turns that go.\nAsked for 500 words at\nmost. The one step that\ncosts money.', 18)
 
 X = 2750
 text(X, T + 10, 'Two hosts, one set of rules', 28); mark('D', X + 470, T - 2)
@@ -43,13 +43,13 @@ t = table(X, T + 80, [230, 360, 340], [
  ('a fork of the chat', 'takes both along', 'reads its own branch'),
  ('stays as it was', 'from a prompt on, 8k tokens\nand a tenth at most', 'what pi keeps'),
  ('a crash between', 'can leave a new ledger\nbeside an old recap', 'all of it or nothing')], ('', 'Claude Code', 'pi'))
-text(X, t + 40, 'The rules are plain functions with no host in them.\nEach host has one file that calls them.', 20)
+text(X, t + 40, 'The rules are plain functions with no host in them.\nClaude Code calls them from one file, pi from two.', 20)
 
 y = T + 940
 text(0, y, 'Choices', 32)
 choices(y + 70, [
  ('Who carries the user\'s words from fold to fold?', 'code. The model sends only changes: add a quote, close an id', 'a lazy summary loses nothing. One chat with 231 folds had lost all its rules', 'a new rule that the model does not list is lost, and nothing sees it', ['the model copies the list each time: one day it does not', 'write them to CLAUDE.md: the rules of one chat reach all others'], 'the ledger of a real chat passes 3,000 tokens'),
  ('Who decides that it is time?', 'the model with a tool, and a limit for when it forgets', 'a fold between two tasks loses the least', 'the model does it for 1 fold in 10', ['a limit alone: it cuts a task in the middle', 'when the chat is idle: a fold made it idle again, for ever'], 'the log shows that the tool is hardly used. It does now', True),
- ('May our limit cut a running turn?', 'no. Only the host does, a little higher', 'we never cut open work', 'long turns run into the limit of the host: 6 folds in 10', 'look at each tool result: it cuts open work too', 'most folds come from the host. They do now: see "Weak today" in Tables', True),
+ ('May our limit cut a running turn?', 'no. Only the host does, a little higher', 'we never cut an answer in two', 'long turns run into the limit of the host: 6 folds in 10', 'look at each tool result: it cuts a running turn too', 'most folds come from the host. They do now: see "Weak today" in Tables', True),
  ('How does pi get the same folds?', 'a second small program in this repo. It calls the same functions', 'one ledger, one recap. A fix reaches both', 'two programs to keep equal. They had drifted in three places', ['the Claude Code plugin inside pi: two owners of one chat', 'a copy in another repo: it drifts more'], 'pi gets a ledger of its own')])
 done()

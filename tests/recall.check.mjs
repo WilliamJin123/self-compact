@@ -53,6 +53,8 @@ check('past the budget: what it found, and what it did not search', [/^stopped a
 const big = 'z'.repeat(17 << 20) // a line longer than one read
 writeFileSync(join(proj, 'sess-2.jsonl'), [user(1, 'before é'), user(2, `${big} needle-é-3`), user(3, 'after needle-é-3')].map(l => JSON.stringify(l)).join('\n'))
 check('long lines and non-ASCII words; a last line with no newline', (await recall({ home, session: 'sess-2', terms: ['NEEDLE-É-3'] })).hits.map(h => h.uuid), ['u3', 'u2'])
+writeFileSync(join(proj, 'sess-3.jsonl'), [user(1, `${big} needle-4`), user(2, 'after')].map(l => JSON.stringify(l)).join('\n'))
+check('a first line longer than one read', (await recall({ home, session: 'sess-3', terms: ['needle-4'] })).hits.map(h => h.uuid), ['u1'])
 symlinkSync(fileURLToPath(new URL('../hooks', import.meta.url)), join(home, 'link'))
 check('the CLI prints through a symlink', JSON.parse(execFileSync(process.execPath, [join(home, 'link', 'recall.mjs'), 'blue-7', '--session', sid], { env: { ...process.env, HOME: home } })).total, 4)
 const call = (i, name, input) => asst(i, [{ type: 'tool_use', id: `t${i}`, name, input }])

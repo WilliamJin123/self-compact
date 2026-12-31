@@ -8,7 +8,7 @@
       "type": "text",
       "x": 0,
       "y": -60,
-      "width": 917,
+      "width": 1139,
       "height": 22,
       "angle": 0,
       "autoResize": true,
@@ -42,6 +42,11 @@
               77,
               91,
               "#page=f1b3d4df-ceb5-4f86-a532-f8e603973e8f"
+            ],
+            [
+              96,
+              113,
+              "#page=16b97fae-8175-4529-84bf-5aeee4d60ee5"
             ]
           ]
         }
@@ -57,18 +62,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "Self-compact:     Main diagram     Gates, ledger, Recall     Tables          Before: Engine",
+      "originalText": "Self-compact:     Main diagram     Gates, ledger, Recall     Tables          Before: Engine     Next: LLM gateway",
       "roughness": 1,
       "roundness": null,
       "seed": 1599068011,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "Self-compact:     Main diagram     Gates, ledger, Recall     Tables          Before: Engine",
+      "text": "Self-compact:     Main diagram     Gates, ledger, Recall     Tables          Before: Engine     Next: LLM gateway",
       "textAlign": "left",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1988403434,
+      "versionNonce": 1753524803,
       "verticalAlign": "top"
     },
     {
@@ -103,9 +108,9 @@
       "strokeWidth": 1,
       "text": "self-compact: gates, ledger, Recall",
       "textAlign": "left",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 2146487572,
+      "versionNonce": 1849435983,
       "verticalAlign": "top"
     },
     {
@@ -140,9 +145,9 @@
       "strokeWidth": 1,
       "text": "$name=5 is a setting, with its value now. A plain number is fixed. A black dot is a pattern, listed at the end.",
       "textAlign": "left",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 447670823,
+      "versionNonce": 1670834634,
       "verticalAlign": "top"
     },
     {
@@ -177,9 +182,9 @@
       "strokeWidth": 1,
       "text": "1. When: the tool only makes a note, the end of the turn folds",
       "textAlign": "left",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 60195533,
+      "versionNonce": 526112037,
       "verticalAlign": "top"
     },
     {
@@ -214,9 +219,9 @@
       "strokeWidth": 1,
       "text": "A fold in the middle of an answer would cut the answer off. And a fold ends no turn, so it can never start another fold.",
       "textAlign": "left",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1159626168,
+      "versionNonce": 1116258684,
       "verticalAlign": "top"
     },
     {
@@ -259,9 +264,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1599280435
+      "versionNonce": 1597707269
     },
     {
       "id": "m~1",
@@ -295,9 +300,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 695318886
+      "versionNonce": 1119361470
     },
     {
       "id": "m~2",
@@ -344,9 +349,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 2076583451
+      "versionNonce": 946861643
     },
     {
       "id": "m~3",
@@ -379,9 +384,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 2029359444
+      "versionNonce": 1170227070
     },
     {
       "id": "m~4",
@@ -414,9 +419,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 2077008113
+      "versionNonce": 2077905932
     },
     {
       "id": "m~5",
@@ -449,9 +454,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1461771432
+      "versionNonce": 1737828531
     },
     {
       "id": "m~6",
@@ -512,9 +517,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1716979093
+      "versionNonce": 1951721680
     },
     {
       "id": "fl",
@@ -560,9 +565,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 1368122817
+      "versionNonce": 1264956849
     },
     {
       "id": "fl~1",
@@ -596,9 +601,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 377202499
+      "versionNonce": 1314621666
     },
     {
       "id": "fl~2",
@@ -632,9 +637,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 920097506
+      "versionNonce": 355733280
     },
     {
       "id": "fl~3",
@@ -681,9 +686,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 525805183
+      "versionNonce": 1628630388
     },
     {
       "id": "fl~4",
@@ -730,9 +735,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 685949442
+      "versionNonce": 160728571
     },
     {
       "id": "fl~5",
@@ -779,9 +784,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 285445453
+      "versionNonce": 1525941604
     },
     {
       "id": "t7",
@@ -815,9 +820,9 @@
       "strokeWidth": 1,
       "text": "1. it is no subagent\n2. tokens >= $floor=75k",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493569,
       "version": 1,
-      "versionNonce": 75775098,
+      "versionNonce": 870384577,
       "verticalAlign": "top"
     },
     {
@@ -873,16 +878,16 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 324459533
+      "versionNonce": 490547688
     },
     {
       "id": "pe",
       "type": "rectangle",
       "x": 590,
       "y": 280,
-      "width": 370,
+      "width": 435,
       "height": 170,
       "angle": 0,
       "backgroundColor": "transparent",
@@ -916,9 +921,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1608015504
+      "versionNonce": 165108046
     },
     {
       "id": "t10",
@@ -952,9 +957,9 @@
       "strokeWidth": 1,
       "text": "pending",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 409865897,
+      "versionNonce": 732265086,
       "verticalAlign": "top"
     },
     {
@@ -962,7 +967,7 @@
       "type": "text",
       "x": 614,
       "y": 340,
-      "width": 312,
+      "width": 383,
       "height": 68,
       "angle": 0,
       "autoResize": true,
@@ -980,24 +985,24 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "turn    the id of this turn\nwhy     what is closed\nnext    the work after the fold",
+      "originalText": "turn    the id of this turn (pi: none)\nwhy     what is closed\nnext    the work after the fold",
       "roughness": 1,
       "roundness": null,
       "seed": 1943534517,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "turn    the id of this turn\nwhy     what is closed\nnext    the work after the fold",
+      "text": "turn    the id of this turn (pi: none)\nwhy     what is closed\nnext    the work after the fold",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1990161506,
+      "versionNonce": 1006065971,
       "verticalAlign": "top"
     },
     {
       "id": "n1-12",
       "type": "ellipse",
-      "x": 930,
+      "x": 995,
       "y": 256,
       "width": 44,
       "height": 50,
@@ -1028,15 +1033,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1558971748
+      "versionNonce": 909857100
     },
     {
       "id": "fl-pe",
       "type": "arrow",
-      "x": 485.99997030212023,
-      "y": 365.78746602097516,
+      "x": 485.9999749375004,
+      "y": 365.80475600766584,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": [
@@ -1068,8 +1073,8 @@
           0
         ],
         [
-          96.00005939575954,
-          -0.26158054331273206
+          96.00005012499923,
+          -0.2403005009387016
         ]
       ],
       "roughness": 1,
@@ -1085,9 +1090,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1383539184
+      "versionNonce": 1383100607
     },
     {
       "id": "te",
@@ -1133,9 +1138,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1508039086
+      "versionNonce": 1608403319
     },
     {
       "id": "te~1",
@@ -1168,9 +1173,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1115109779
+      "versionNonce": 1184125078
     },
     {
       "id": "te~2",
@@ -1237,15 +1242,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 597003632
+      "versionNonce": 289595152
     },
     {
       "id": "pe-te",
       "type": "arrow",
-      "x": 967.9902631943229,
-      "y": 374.53038336762086,
+      "x": 1032.988493858938,
+      "y": 377.10676477094967,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -1272,8 +1277,8 @@
           0
         ],
         [
-          124.01947361135433,
-          6.124418449943448
+          59.023012282124,
+          3.169020793671109
         ]
       ],
       "roughness": 1,
@@ -1289,9 +1294,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 887486378
+      "versionNonce": 1393172489
     },
     {
       "id": "de",
@@ -1337,9 +1342,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 674383742
+      "versionNonce": 1684971084
     },
     {
       "id": "de~1",
@@ -1373,9 +1378,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1246297773
+      "versionNonce": 1907272077
     },
     {
       "id": "de~2",
@@ -1409,9 +1414,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 2147270203
+      "versionNonce": 625642337
     },
     {
       "id": "de~3",
@@ -1458,9 +1463,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1818890163
+      "versionNonce": 1277503025
     },
     {
       "id": "de~4",
@@ -1507,9 +1512,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1233464500
+      "versionNonce": 125319388
     },
     {
       "id": "de~5",
@@ -1556,9 +1561,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1436405216
+      "versionNonce": 2099938156
     },
     {
       "id": "t17",
@@ -1592,9 +1597,9 @@
       "strokeWidth": 1,
       "text": "1. the turn ended with an answer: no\n   error, and nobody stopped it\n2. pending has this turn id: yes\n3. else tokens >= gate: yes",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 697593195,
+      "versionNonce": 1442623071,
       "verticalAlign": "top"
     },
     {
@@ -1645,9 +1650,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1356958809
+      "versionNonce": 705957637
     },
     {
       "id": "fo",
@@ -1684,9 +1689,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 204495850
+      "versionNonce": 387238097
     },
     {
       "id": "t20",
@@ -1720,9 +1725,9 @@
       "strokeWidth": 1,
       "text": "fold",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
-      "versionNonce": 1314902053,
+      "versionNonce": 1015133187,
       "verticalAlign": "top"
     },
     {
@@ -1757,9 +1762,9 @@
       "strokeWidth": 1,
       "text": "cause = done | done+next | gate\nfold, and write the cause down\nif next: start one turn with it\n  also after a failed fold\n  not when the user stopped it",
       "textAlign": "left",
-      "updated": 1798710210346,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 184468881,
+      "versionNonce": 509518187,
       "verticalAlign": "top"
     },
     {
@@ -1815,9 +1820,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210346,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1850200149
+      "versionNonce": 858592547
     },
     {
       "id": "t23",
@@ -1851,9 +1856,9 @@
       "strokeWidth": 1,
       "text": "A no gives the model a line: \"under\nthe floor. Go on with: next\".",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 958920123,
+      "versionNonce": 50783836,
       "verticalAlign": "top"
     },
     {
@@ -1879,18 +1884,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new turn clears pending: an old wish\nnever folds a new task.",
+      "originalText": "gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.",
       "roughness": 1,
       "roundness": null,
       "seed": 643428679,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new turn clears pending: an old wish\nnever folds a new task.",
+      "text": "gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1993904451,
+      "versionNonce": 1725896877,
       "verticalAlign": "top"
     },
     {
@@ -1927,9 +1932,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 135019151
+      "versionNonce": 1414756707
     },
     {
       "id": "t26",
@@ -1973,9 +1978,9 @@
       "strokeWidth": 1,
       "text": "Fold at once, or at the end of the turn? (my view)",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1554955332,
+      "versionNonce": 10409572,
       "verticalAlign": "top"
     },
     {
@@ -2010,9 +2015,9 @@
       "strokeWidth": 1,
       "text": "PICKED   at the end. The tool ends the turn\n+        the report is out, and nothing is cut\n-        a crash between the two forgets the wish\nINSTEAD  fold inside the tool call: the answer of that\n         call has no place to go\nSWITCH   a wish is lost in practice",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1098426667,
+      "versionNonce": 2006473798,
       "verticalAlign": "top"
     },
     {
@@ -2049,9 +2054,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1684735731
+      "versionNonce": 70722278
     },
     {
       "id": "t29",
@@ -2085,9 +2090,9 @@
       "strokeWidth": 1,
       "text": "2. The ledger: a model writes the change, code checks it",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 263378773,
+      "versionNonce": 347092174,
       "verticalAlign": "top"
     },
     {
@@ -2122,9 +2127,9 @@
       "strokeWidth": 1,
       "text": "People change their mind in half a sentence. The model decides what matters, and code decides what is true.",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 599890832,
+      "versionNonce": 1170301866,
       "verticalAlign": "top"
     },
     {
@@ -2167,9 +2172,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 145629513
+      "versionNonce": 482750107
     },
     {
       "id": "le~1",
@@ -2203,9 +2208,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 893940796
+      "versionNonce": 257000876
     },
     {
       "id": "le~2",
@@ -2252,9 +2257,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 782946557
+      "versionNonce": 1771976948
     },
     {
       "id": "t32",
@@ -2288,9 +2293,9 @@
       "strokeWidth": 1,
       "text": "The model writes lines:\n+ rule: \"use pnpm, never npm\"\n- U2: done in 9f8e7d6",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 2049703310,
+      "versionNonce": 1371561582,
       "verticalAlign": "top"
     },
     {
@@ -2328,9 +2333,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 935335366
+      "versionNonce": 105862012
     },
     {
       "id": "t34",
@@ -2364,9 +2369,9 @@
       "strokeWidth": 1,
       "text": "apply(ledger, changes, said)",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1611953499,
+      "versionNonce": 1187717154,
       "verticalAlign": "top"
     },
     {
@@ -2392,18 +2397,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "+ kind: \"quote\"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if \"why\"\n        quotes other words of the user\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap",
+      "originalText": "+ kind: \"quote\"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if \"why\"\n        quotes other words of the user, any\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap",
       "roughness": 1,
       "roundness": null,
       "seed": 1934140373,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "+ kind: \"quote\"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if \"why\"\n        quotes other words of the user\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap",
+      "text": "+ kind: \"quote\"\n    4 letters or more, and in a text the user typed?\n        no: leave it out, count it\n    the same quote is open? skip it\n    give it the next id\n- id: why\n    an ask: close it\n    a rule or a decision: only if \"why\"\n        quotes other words of the user, any\nover 3,000 tokens: drop the oldest decisions, then\n    asks, but leave them half of the cap",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1585231635,
+      "versionNonce": 2013084526,
       "verticalAlign": "top"
     },
     {
@@ -2440,9 +2445,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
-      "versionNonce": 1523668681
+      "versionNonce": 2024708243
     },
     {
       "id": "le-ap",
@@ -2492,9 +2497,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 116889604
+      "versionNonce": 1207278801
     },
     {
       "id": "mB-38",
@@ -2530,9 +2535,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1289384993
+      "versionNonce": 309104730
     },
     {
       "id": "t39",
@@ -2566,9 +2571,9 @@
       "strokeWidth": 1,
       "text": "What counts as typed",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 999792867,
+      "versionNonce": 336084867,
       "verticalAlign": "top"
     },
     {
@@ -2603,9 +2608,9 @@
       "strokeWidth": 1,
       "text": "text",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 21871852,
+      "versionNonce": 1256208025,
       "verticalAlign": "top"
     },
     {
@@ -2640,9 +2645,9 @@
       "strokeWidth": 1,
       "text": "does it count?",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 591828019,
+      "versionNonce": 1122024504,
       "verticalAlign": "top"
     },
     {
@@ -2683,9 +2688,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 760887582
+      "versionNonce": 909587836
     },
     {
       "id": "t43",
@@ -2719,9 +2724,9 @@
       "strokeWidth": 1,
       "text": "pi",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1447613104,
+      "versionNonce": 868957326,
       "verticalAlign": "top"
     },
     {
@@ -2756,9 +2761,9 @@
       "strokeWidth": 1,
       "text": "what came in at the prompt, saved raw",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1030314124,
+      "versionNonce": 1772517592,
       "verticalAlign": "top"
     },
     {
@@ -2793,9 +2798,9 @@
       "strokeWidth": 1,
       "text": "Claude Code",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1515506274,
+      "versionNonce": 450249857,
       "verticalAlign": "top"
     },
     {
@@ -2803,7 +2808,7 @@
       "type": "text",
       "x": 1600,
       "y": 952,
-      "width": 403,
+      "width": 526,
       "height": 25,
       "angle": 0,
       "autoResize": true,
@@ -2821,18 +2826,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "a user message, less the parts below",
+      "originalText": "a user message since the last fold, less these:",
       "roughness": 1,
       "roundness": null,
       "seed": 2061478043,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "a user message, less the parts below",
+      "text": "a user message since the last fold, less these:",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 111934147,
+      "versionNonce": 939518601,
       "verticalAlign": "top"
     },
     {
@@ -2867,9 +2872,9 @@
       "strokeWidth": 1,
       "text": "a tool result, a skill, a notice",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1365751835,
+      "versionNonce": 788390663,
       "verticalAlign": "top"
     },
     {
@@ -2904,9 +2909,9 @@
       "strokeWidth": 1,
       "text": "no",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1032071636,
+      "versionNonce": 1449913502,
       "verticalAlign": "top"
     },
     {
@@ -2941,9 +2946,9 @@
       "strokeWidth": 1,
       "text": "a message of another session",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 374974709,
+      "versionNonce": 731205030,
       "verticalAlign": "top"
     },
     {
@@ -2978,9 +2983,9 @@
       "strokeWidth": 1,
       "text": "no",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1267145920,
+      "versionNonce": 323064541,
       "verticalAlign": "top"
     },
     {
@@ -3015,9 +3020,9 @@
       "strokeWidth": 1,
       "text": "our own \"go on with ...\" prompt",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1600384005,
+      "versionNonce": 507062093,
       "verticalAlign": "top"
     },
     {
@@ -3052,9 +3057,9 @@
       "strokeWidth": 1,
       "text": "no. It holds words of the model",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1782698493,
+      "versionNonce": 643069014,
       "verticalAlign": "top"
     },
     {
@@ -3062,7 +3067,7 @@
       "type": "text",
       "x": 1130,
       "y": 1112,
-      "width": 430,
+      "width": 349,
       "height": 30,
       "angle": 0,
       "autoResize": true,
@@ -3080,18 +3085,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "Three holes that this page found",
+      "originalText": "Holes that this page found",
       "roughness": 1,
       "roundness": null,
       "seed": 2018327879,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "Three holes that this page found",
+      "text": "Holes that this page found",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 760896560,
+      "versionNonce": 1809132455,
       "verticalAlign": "top"
     },
     {
@@ -3099,8 +3104,8 @@
       "type": "text",
       "x": 1130,
       "y": 1154,
-      "width": 675,
-      "height": 90,
+      "width": 716,
+      "height": 158,
       "angle": 0,
       "autoResize": true,
       "backgroundColor": "transparent",
@@ -3117,18 +3122,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "Until 0.94.0 any \"- U7: ...\" closed a rule. Our own \"go on\" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.",
+      "originalText": "Until 0.94.0 any \"- U7: ...\" closed a rule. Our own \"go on\" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.",
       "roughness": 1,
       "roundness": null,
       "seed": 1459316670,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "Until 0.94.0 any \"- U7: ...\" closed a rule. Our own \"go on\" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.",
+      "text": "Until 0.94.0 any \"- U7: ...\" closed a rule. Our own \"go on\" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1239066397,
+      "versionNonce": 1897985401,
       "verticalAlign": "top"
     },
     {
@@ -3165,9 +3170,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1275826257
+      "versionNonce": 1805593570
     },
     {
       "id": "t56",
@@ -3211,9 +3216,9 @@
       "strokeWidth": 1,
       "text": "What does code check, and what is trust? (my view)",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 112351750,
+      "versionNonce": 485848332,
       "verticalAlign": "top"
     },
     {
@@ -3239,25 +3244,25 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "PICKED   that the user said the words. Not what they mean\n+        a made-up rule cannot get in, and a real one\n         cannot slip out\n-        a wrong kind passes. A rule that nobody lists is\n         lost\nINSTEAD  a second model reads the first one: twice the\n         cost, the same mistakes\nINSTEAD  the user confirms each rule: a question at each\n         fold\nSWITCH   a rule is missing twice in a month",
+      "originalText": "PICKED   that the user said the words. Not what they mean\n+        a made-up rule cannot get in, and none closes\n         without words of the user\n-        any words of the user close a rule: \"fix the\n         test\" would do. A wrong kind passes\nINSTEAD  a second model reads the first one: twice the\n         cost, the same mistakes\nINSTEAD  the user confirms each rule: a question at each\n         fold\nSWITCH   a rule is missing twice in a month",
       "roughness": 1,
       "roundness": null,
       "seed": 83296291,
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "PICKED   that the user said the words. Not what they mean\n+        a made-up rule cannot get in, and a real one\n         cannot slip out\n-        a wrong kind passes. A rule that nobody lists is\n         lost\nINSTEAD  a second model reads the first one: twice the\n         cost, the same mistakes\nINSTEAD  the user confirms each rule: a question at each\n         fold\nSWITCH   a rule is missing twice in a month",
+      "text": "PICKED   that the user said the words. Not what they mean\n+        a made-up rule cannot get in, and none closes\n         without words of the user\n-        any words of the user close a rule: \"fix the\n         test\" would do. A wrong kind passes\nINSTEAD  a second model reads the first one: twice the\n         cost, the same mistakes\nINSTEAD  the user confirms each rule: a question at each\n         fold\nSWITCH   a rule is missing twice in a month",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1898049655,
+      "versionNonce": 1145594470,
       "verticalAlign": "top"
     },
     {
       "id": "t58",
       "type": "text",
       "x": 0,
-      "y": 1328,
+      "y": 1398,
       "width": 788,
       "height": 40,
       "angle": 0,
@@ -3285,16 +3290,16 @@
       "strokeWidth": 1,
       "text": "3. The recap: what the next turn starts from",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
-      "versionNonce": 1244321403,
+      "versionNonce": 866934742,
       "verticalAlign": "top"
     },
     {
       "id": "t59",
       "type": "text",
       "x": 0,
-      "y": 1376,
+      "y": 1446,
       "width": 1042,
       "height": 25,
       "angle": 0,
@@ -3322,16 +3327,16 @@
       "strokeWidth": 1,
       "text": "A summary of a summary turns words into other words. So the old lines are copied, or they go.",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 720379683,
+      "versionNonce": 413408734,
       "verticalAlign": "top"
     },
     {
       "id": "rc",
       "type": "rectangle",
       "x": 0,
-      "y": 1458,
+      "y": 1528,
       "width": 660,
       "height": 219,
       "angle": 0,
@@ -3362,15 +3367,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1444927085
+      "versionNonce": 1443801594
     },
     {
       "id": "t61",
       "type": "text",
       "x": 24,
-      "y": 1474,
+      "y": 1544,
       "width": 390,
       "height": 30,
       "angle": 0,
@@ -3398,16 +3403,16 @@
       "strokeWidth": 1,
       "text": "the recap, from top to bottom",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 2031037707,
+      "versionNonce": 461527722,
       "verticalAlign": "top"
     },
     {
       "id": "t62",
       "type": "text",
       "x": 24,
-      "y": 1518,
+      "y": 1588,
       "width": 575,
       "height": 135,
       "angle": 0,
@@ -3435,16 +3440,16 @@
       "strokeWidth": 1,
       "text": "USER LEDGER    code writes it\nNOW            the model: the open task, the next step\nDONE           the model: one line for each piece of work\n  - closed U2  code: what left the ledger, and why\nThis fold:     the name of its part file\nEarlier folds  their DONE, word for word",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 853475387,
+      "versionNonce": 1792617806,
       "verticalAlign": "top"
     },
     {
       "id": "n3-63",
       "type": "ellipse",
       "x": 630,
-      "y": 1434,
+      "y": 1504,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -3474,15 +3479,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1236781828
+      "versionNonce": 2030169872
     },
     {
       "id": "mC-64",
       "type": "ellipse",
       "x": -24,
-      "y": 1434,
+      "y": 1504,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -3512,15 +3517,15 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 582649523
+      "versionNonce": 2101085661
     },
     {
       "id": "ca",
       "type": "rectangle",
       "x": 800,
-      "y": 1458,
+      "y": 1528,
       "width": 500,
       "height": 152,
       "angle": 0,
@@ -3551,15 +3556,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1322300747
+      "versionNonce": 1042543988
     },
     {
       "id": "t66",
       "type": "text",
       "x": 824,
-      "y": 1474,
+      "y": 1544,
       "width": 242,
       "height": 30,
       "angle": 0,
@@ -3587,16 +3592,16 @@
       "strokeWidth": 1,
       "text": "cap(earlier folds)",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 782391685,
+      "versionNonce": 1454093867,
       "verticalAlign": "top"
     },
     {
       "id": "t67",
       "type": "text",
       "x": 824,
-      "y": 1518,
+      "y": 1588,
       "width": 444,
       "height": 68,
       "angle": 0,
@@ -3624,16 +3629,16 @@
       "strokeWidth": 1,
       "text": "while more than 8, or over 6,000 tokens:\n    the older half leaves the recap\ntheir files stay. The recap names the folder",
       "textAlign": "left",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 253352414,
+      "versionNonce": 149723328,
       "verticalAlign": "top"
     },
     {
       "id": "rc-ca",
       "type": "arrow",
       "x": 667.9913546977846,
-      "y": 1551.7740133578113,
+      "y": 1621.7740133578113,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -3677,15 +3682,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1801655189
+      "versionNonce": 308545688
     },
     {
       "id": "ta",
       "type": "rectangle",
       "x": 1420,
-      "y": 1458,
+      "y": 1528,
       "width": 520,
       "height": 174,
       "angle": 0,
@@ -3711,15 +3716,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1784604444
+      "versionNonce": 1510014081
     },
     {
       "id": "t70",
       "type": "text",
       "x": 1444,
-      "y": 1474,
+      "y": 1544,
       "width": 444,
       "height": 30,
       "angle": 0,
@@ -3747,16 +3752,16 @@
       "strokeWidth": 1,
       "text": "what stays as it was, Claude Code",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1956313067,
+      "versionNonce": 1291749385,
       "verticalAlign": "top"
     },
     {
       "id": "t71",
       "type": "text",
       "x": 1444,
-      "y": 1518,
+      "y": 1588,
       "width": 393,
       "height": 90,
       "angle": 0,
@@ -3775,25 +3780,25 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a prompt the user typed",
+      "originalText": "room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a user message with text",
       "roughness": 1,
       "roundness": null,
       "seed": 227932877,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a prompt the user typed",
+      "text": "room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a user message with text",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1789394920,
+      "versionNonce": 907685441,
       "verticalAlign": "top"
     },
     {
       "id": "n4-72",
       "type": "ellipse",
       "x": 1430,
-      "y": 1644,
+      "y": 1714,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -3823,15 +3828,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1410259604
+      "versionNonce": 724605603
     },
     {
       "id": "t73",
       "type": "text",
       "x": 800,
-      "y": 1654,
+      "y": 1724,
       "width": 632,
       "height": 30,
       "angle": 0,
@@ -3859,16 +3864,16 @@
       "strokeWidth": 1,
       "text": "A fold dies in the middle, or meets a new shape",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1463555027,
+      "versionNonce": 795223652,
       "verticalAlign": "top"
     },
     {
       "id": "t74",
       "type": "text",
       "x": 800,
-      "y": 1700,
+      "y": 1770,
       "width": 36,
       "height": 20,
       "angle": 0,
@@ -3896,16 +3901,16 @@
       "strokeWidth": 1,
       "text": "when",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 432688181,
+      "versionNonce": 566705739,
       "verticalAlign": "top"
     },
     {
       "id": "t75",
       "type": "text",
       "x": 1240,
-      "y": 1700,
+      "y": 1770,
       "width": 108,
       "height": 20,
       "angle": 0,
@@ -3933,16 +3938,16 @@
       "strokeWidth": 1,
       "text": "what is left",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 986888936,
+      "versionNonce": 1673959898,
       "verticalAlign": "top"
     },
     {
       "id": "l76",
       "type": "line",
       "x": 800,
-      "y": 1728,
+      "y": 1798,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -3976,15 +3981,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 188211536
+      "versionNonce": 537924036
     },
     {
       "id": "t77",
       "type": "text",
       "x": 800,
-      "y": 1742,
+      "y": 1812,
       "width": 291,
       "height": 25,
       "angle": 0,
@@ -4012,16 +4017,16 @@
       "strokeWidth": 1,
       "text": "before the summary is back",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 836307200,
+      "versionNonce": 1726645578,
       "verticalAlign": "top"
     },
     {
       "id": "t78",
       "type": "text",
       "x": 1240,
-      "y": 1742,
+      "y": 1812,
       "width": 459,
       "height": 25,
       "angle": 0,
@@ -4049,16 +4054,16 @@
       "strokeWidth": 1,
       "text": "nothing is written. The chat is as it was",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 2040844934,
+      "versionNonce": 1297671703,
       "verticalAlign": "top"
     },
     {
       "id": "t79",
       "type": "text",
       "x": 800,
-      "y": 1776,
+      "y": 1846,
       "width": 213,
       "height": 25,
       "angle": 0,
@@ -4086,16 +4091,16 @@
       "strokeWidth": 1,
       "text": "after the part file",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 246448525,
+      "versionNonce": 1313010379,
       "verticalAlign": "top"
     },
     {
       "id": "t80",
       "type": "text",
       "x": 1240,
-      "y": 1776,
+      "y": 1846,
       "width": 482,
       "height": 25,
       "angle": 0,
@@ -4123,16 +4128,16 @@
       "strokeWidth": 1,
       "text": "a file that no recap names. It does no harm",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 1064534416,
+      "versionNonce": 434769461,
       "verticalAlign": "top"
     },
     {
       "id": "t81",
       "type": "text",
       "x": 800,
-      "y": 1810,
+      "y": 1880,
       "width": 269,
       "height": 25,
       "angle": 0,
@@ -4160,16 +4165,16 @@
       "strokeWidth": 1,
       "text": "between ledger and recap",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
-      "versionNonce": 757539641,
+      "versionNonce": 894182085,
       "verticalAlign": "top"
     },
     {
       "id": "t82",
       "type": "text",
       "x": 1240,
-      "y": 1810,
+      "y": 1880,
       "width": 549,
       "height": 50,
       "angle": 0,
@@ -4197,16 +4202,16 @@
       "strokeWidth": 1,
       "text": "Claude Code only: new ledger, old recap. The next\nfold repairs it, but the notes are lost",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 184205105,
+      "versionNonce": 1413094385,
       "verticalAlign": "top"
     },
     {
       "id": "t83",
       "type": "text",
       "x": 800,
-      "y": 1869,
+      "y": 1939,
       "width": 302,
       "height": 25,
       "angle": 0,
@@ -4234,16 +4239,16 @@
       "strokeWidth": 1,
       "text": "the host changed its format",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 47943242,
+      "versionNonce": 388446444,
       "verticalAlign": "top"
     },
     {
       "id": "t84",
       "type": "text",
       "x": 1240,
-      "y": 1869,
+      "y": 1939,
       "width": 426,
       "height": 25,
       "angle": 0,
@@ -4271,16 +4276,16 @@
       "strokeWidth": 1,
       "text": "we step aside, and its own fold stands",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1029901162,
+      "versionNonce": 1214902294,
       "verticalAlign": "top"
     },
     {
       "id": "mC-85",
       "type": "ellipse",
       "x": 2260,
-      "y": 1452,
+      "y": 1522,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -4310,15 +4315,15 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1424636118
+      "versionNonce": 1724623219
     },
     {
       "id": "t86",
       "type": "text",
       "x": 2320,
-      "y": 1458,
+      "y": 1528,
       "width": 437,
       "height": 25,
       "angle": 0,
@@ -4356,16 +4361,16 @@
       "strokeWidth": 1,
       "text": "How are the older folds kept? (my view)",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1934559029,
+      "versionNonce": 1609616610,
       "verticalAlign": "top"
     },
     {
       "id": "t87",
       "type": "text",
       "x": 2320,
-      "y": 1491,
+      "y": 1561,
       "width": 564,
       "height": 158,
       "angle": 0,
@@ -4393,16 +4398,16 @@
       "strokeWidth": 1,
       "text": "PICKED   their DONE lines, frozen. Over the limit the\n         older half goes at once\n+        no word ever changes, and each file can be read\n-        half of the memory leaves in one step\nINSTEAD  a summary of the summaries: words drift\nINSTEAD  keep them all: 188 folds in one chat\nSWITCH   Recall is asked mostly for the part that left",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1364166125,
+      "versionNonce": 2130700943,
       "verticalAlign": "top"
     },
     {
       "id": "t88",
       "type": "text",
       "x": 0,
-      "y": 1973,
+      "y": 2043,
       "width": 681,
       "height": 40,
       "angle": 0,
@@ -4430,16 +4435,16 @@
       "strokeWidth": 1,
       "text": "4. Recall: one detail out of gigabytes",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1589647865,
+      "versionNonce": 2143119293,
       "verticalAlign": "top"
     },
     {
       "id": "t89",
       "type": "text",
       "x": 0,
-      "y": 2021,
+      "y": 2091,
       "width": 1232,
       "height": 25,
       "angle": 0,
@@ -4467,16 +4472,16 @@
       "strokeWidth": 1,
       "text": "A recap is an index. An exact command or an error text is in the transcript, and pictures make that file huge.",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 227207684,
+      "versionNonce": 1513128118,
       "verticalAlign": "top"
     },
     {
       "id": "r1",
       "type": "rectangle",
       "x": 0,
-      "y": 2123,
+      "y": 2193,
       "width": 335,
       "height": 135,
       "angle": 0,
@@ -4507,15 +4512,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1421134351
+      "versionNonce": 78655298
     },
     {
       "id": "t91",
       "type": "text",
       "x": 24,
-      "y": 2139,
+      "y": 2209,
       "width": 54,
       "height": 30,
       "angle": 0,
@@ -4543,16 +4548,16 @@
       "strokeWidth": 1,
       "text": "read",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1219802147,
+      "versionNonce": 532152194,
       "verticalAlign": "top"
     },
     {
       "id": "t92",
       "type": "text",
       "x": 24,
-      "y": 2183,
+      "y": 2253,
       "width": 222,
       "height": 45,
       "angle": 0,
@@ -4580,16 +4585,16 @@
       "strokeWidth": 1,
       "text": "16 MB at a time, as\nraw bytes, whole lines",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1704665587,
+      "versionNonce": 350262815,
       "verticalAlign": "top"
     },
     {
       "id": "r2",
       "type": "rectangle",
       "x": 420,
-      "y": 2123,
+      "y": 2193,
       "width": 335,
       "height": 135,
       "angle": 0,
@@ -4624,15 +4629,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 2051611054
+      "versionNonce": 550823511
     },
     {
       "id": "t94",
       "type": "text",
       "x": 444,
-      "y": 2139,
+      "y": 2209,
       "width": 81,
       "height": 30,
       "angle": 0,
@@ -4660,16 +4665,16 @@
       "strokeWidth": 1,
       "text": "filter",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 8844606,
+      "versionNonce": 988471581,
       "verticalAlign": "top"
     },
     {
       "id": "t95",
       "type": "text",
       "x": 444,
-      "y": 2183,
+      "y": 2253,
       "width": 222,
       "height": 45,
       "angle": 0,
@@ -4688,25 +4693,25 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "does the line hold the\nlongest word? No: skip",
+      "originalText": "does the line hold the\nwords? No: skip",
       "roughness": 1,
       "roundness": null,
       "seed": 34059425,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "does the line hold the\nlongest word? No: skip",
+      "text": "does the line hold the\nwords? No: skip",
       "textAlign": "left",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 741021338,
+      "versionNonce": 1467679130,
       "verticalAlign": "top"
     },
     {
       "id": "r1-r2",
       "type": "arrow",
       "x": 343,
-      "y": 2190.5,
+      "y": 2260.5,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -4750,15 +4755,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1255445706
+      "versionNonce": 1511522415
     },
     {
       "id": "n5-97",
       "type": "ellipse",
       "x": 725,
-      "y": 2099,
+      "y": 2169,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -4788,15 +4793,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 138068957
+      "versionNonce": 185667084
     },
     {
       "id": "r3",
       "type": "rectangle",
       "x": 840,
-      "y": 2123,
+      "y": 2193,
       "width": 335,
       "height": 135,
       "angle": 0,
@@ -4831,15 +4836,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 916064744
+      "versionNonce": 1118986535
     },
     {
       "id": "t99",
       "type": "text",
       "x": 864,
-      "y": 2139,
+      "y": 2209,
       "width": 67,
       "height": 30,
       "angle": 0,
@@ -4867,16 +4872,16 @@
       "strokeWidth": 1,
       "text": "parse",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 882991892,
+      "versionNonce": 867226612,
       "verticalAlign": "top"
     },
     {
       "id": "t100",
       "type": "text",
       "x": 864,
-      "y": 2183,
+      "y": 2253,
       "width": 192,
       "height": 45,
       "angle": 0,
@@ -4904,16 +4909,16 @@
       "strokeWidth": 1,
       "text": "JSON, only now, and\nonly for that line",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 820909413,
+      "versionNonce": 1344100418,
       "verticalAlign": "top"
     },
     {
       "id": "r2-r3",
       "type": "arrow",
       "x": 763,
-      "y": 2190.5,
+      "y": 2260.5,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -4957,15 +4962,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 1086204041
+      "versionNonce": 1223744915
     },
     {
       "id": "r4",
       "type": "rectangle",
       "x": 1260,
-      "y": 2123,
+      "y": 2193,
       "width": 335,
       "height": 135,
       "angle": 0,
@@ -5000,15 +5005,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 861083526
+      "versionNonce": 1851677980
     },
     {
       "id": "t103",
       "type": "text",
       "x": 1284,
-      "y": 2139,
+      "y": 2209,
       "width": 67,
       "height": 30,
       "angle": 0,
@@ -5036,16 +5041,16 @@
       "strokeWidth": 1,
       "text": "match",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 132413416,
+      "versionNonce": 421678463,
       "verticalAlign": "top"
     },
     {
       "id": "t104",
       "type": "text",
       "x": 1284,
-      "y": 2183,
+      "y": 2253,
       "width": 232,
       "height": 45,
       "angle": 0,
@@ -5073,16 +5078,16 @@
       "strokeWidth": 1,
       "text": "all words in one block,\nand not a Recall call",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
-      "versionNonce": 2112322194,
+      "versionNonce": 985897371,
       "verticalAlign": "top"
     },
     {
       "id": "r3-r4",
       "type": "arrow",
       "x": 1183,
-      "y": 2190.5,
+      "y": 2260.5,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -5126,15 +5131,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 919197593
+      "versionNonce": 266714200
     },
     {
       "id": "r5",
       "type": "rectangle",
       "x": 1680,
-      "y": 2123,
+      "y": 2193,
       "width": 335,
       "height": 135,
       "angle": 0,
@@ -5165,15 +5170,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1874022729
+      "versionNonce": 711317310
     },
     {
       "id": "t107",
       "type": "text",
       "x": 1704,
-      "y": 2139,
+      "y": 2209,
       "width": 81,
       "height": 30,
       "angle": 0,
@@ -5201,16 +5206,16 @@
       "strokeWidth": 1,
       "text": "answer",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 646964223,
+      "versionNonce": 314055022,
       "verticalAlign": "top"
     },
     {
       "id": "t108",
       "type": "text",
       "x": 1704,
-      "y": 2183,
+      "y": 2253,
       "width": 222,
       "height": 45,
       "angle": 0,
@@ -5238,16 +5243,16 @@
       "strokeWidth": 1,
       "text": "newest first, 20 hits,\neach with its id",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1776644673,
+      "versionNonce": 851834644,
       "verticalAlign": "top"
     },
     {
       "id": "r4-r5",
       "type": "arrow",
       "x": 1603,
-      "y": 2190.5,
+      "y": 2260.5,
       "angle": 0,
       "backgroundColor": "transparent",
       "boundElements": null,
@@ -5291,16 +5296,16 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 940995054
+      "versionNonce": 42915653
     },
     {
       "id": "t110",
       "type": "text",
       "x": 0,
-      "y": 2288,
-      "width": 1568,
+      "y": 2358,
+      "width": 1837,
       "height": 50,
       "angle": 0,
       "autoResize": true,
@@ -5318,25 +5323,25 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat itself, then its subagents, newest first.\nMeasured: 776 MB in 3 s, 12.6 GB in 39 s. Parsing every line took 161 s.",
+      "originalText": "It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nA pattern (regex) has no filter: each line is parsed. Measured: 776 MB in 3 s, 12.6 GB in 39 s. When each line was made into text first, 161 s.",
       "roughness": 1,
       "roundness": null,
       "seed": 1567561893,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat itself, then its subagents, newest first.\nMeasured: 776 MB in 3 s, 12.6 GB in 39 s. Parsing every line took 161 s.",
+      "text": "It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nA pattern (regex) has no filter: each line is parsed. Measured: 776 MB in 3 s, 12.6 GB in 39 s. When each line was made into text first, 161 s.",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 935014604,
+      "versionNonce": 1927746437,
       "verticalAlign": "top"
     },
     {
       "id": "mD-111",
       "type": "ellipse",
       "x": -24,
-      "y": 2099,
+      "y": 2169,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -5366,15 +5371,15 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1855136450
+      "versionNonce": 1566221914
     },
     {
       "id": "mD-112",
       "type": "ellipse",
       "x": 2260,
-      "y": 2097,
+      "y": 2167,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -5404,15 +5409,15 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1220797731
+      "versionNonce": 939000368
     },
     {
       "id": "t113",
       "type": "text",
       "x": 2320,
-      "y": 2103,
+      "y": 2173,
       "width": 504,
       "height": 25,
       "angle": 0,
@@ -5450,16 +5455,16 @@
       "strokeWidth": 1,
       "text": "An index, or read it all each time? (my view)",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 725885210,
+      "versionNonce": 1404880498,
       "verticalAlign": "top"
     },
     {
       "id": "t114",
       "type": "text",
       "x": 2320,
-      "y": 2136,
+      "y": 2206,
       "width": 554,
       "height": 135,
       "angle": 0,
@@ -5487,16 +5492,16 @@
       "strokeWidth": 1,
       "text": "PICKED   read it all\n+        nothing to build, to store or to repair\n-        each search costs the size of the chat\nINSTEAD  an index for each chat: one more thing to keep\n         right\nSWITCH   answers are often partial",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 559301509,
+      "versionNonce": 203457744,
       "verticalAlign": "top"
     },
     {
       "id": "t115",
       "type": "text",
       "x": 0,
-      "y": 2433,
+      "y": 2503,
       "width": 197,
       "height": 40,
       "angle": 0,
@@ -5524,16 +5529,16 @@
       "strokeWidth": 1,
       "text": "5. Patterns",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 2062699489,
+      "versionNonce": 745030631,
       "verticalAlign": "top"
     },
     {
       "id": "n1-116",
       "type": "ellipse",
       "x": 0,
-      "y": 2505,
+      "y": 2575,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -5563,15 +5568,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 761134317
+      "versionNonce": 241075548
     },
     {
       "id": "t117",
       "type": "text",
       "x": 62,
-      "y": 2513,
+      "y": 2583,
       "width": 185,
       "height": 28,
       "angle": 0,
@@ -5599,16 +5604,16 @@
       "strokeWidth": 1,
       "text": "Deferred action",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 2037596765,
+      "versionNonce": 660009738,
       "verticalAlign": "top"
     },
     {
       "id": "t118",
       "type": "text",
       "x": 62,
-      "y": 2547,
+      "y": 2617,
       "width": 554,
       "height": 45,
       "angle": 0,
@@ -5636,16 +5641,16 @@
       "strokeWidth": 1,
       "text": "The tool makes a note, and a safe moment does the work.\nThe turn id tells an old note from a new one.",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1658713453,
+      "versionNonce": 1675975829,
       "verticalAlign": "top"
     },
     {
       "id": "t119",
       "type": "text",
       "x": 62,
-      "y": 2594,
+      "y": 2664,
       "width": 233,
       "height": 20,
       "angle": 0,
@@ -5673,16 +5678,16 @@
       "strokeWidth": 1,
       "text": "decide, hooks/when-done.ts",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 1758553318,
+      "versionNonce": 1440221986,
       "verticalAlign": "top"
     },
     {
       "id": "n2-120",
       "type": "ellipse",
       "x": 760,
-      "y": 2505,
+      "y": 2575,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -5712,15 +5717,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 96805407
+      "versionNonce": 415988317
     },
     {
       "id": "t121",
       "type": "text",
       "x": 822,
-      "y": 2513,
+      "y": 2583,
       "width": 370,
       "height": 28,
       "angle": 0,
@@ -5748,16 +5753,16 @@
       "strokeWidth": 1,
       "text": "Send the change, not the state",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 2039799849,
+      "versionNonce": 171283598,
       "verticalAlign": "top"
     },
     {
       "id": "t122",
       "type": "text",
       "x": 822,
-      "y": 2547,
+      "y": 2617,
       "width": 575,
       "height": 45,
       "angle": 0,
@@ -5785,16 +5790,16 @@
       "strokeWidth": 1,
       "text": "The unsafe writer sends small changes. The safe one holds\nthe state, so what is not named cannot be lost.",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 369338068,
+      "versionNonce": 154266423,
       "verticalAlign": "top"
     },
     {
       "id": "t123",
       "type": "text",
       "x": 822,
-      "y": 2594,
+      "y": 2664,
       "width": 197,
       "height": 20,
       "angle": 0,
@@ -5822,16 +5827,16 @@
       "strokeWidth": 1,
       "text": "apply, hooks/ledger.ts",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 795591553,
+      "versionNonce": 1797620432,
       "verticalAlign": "top"
     },
     {
       "id": "n3-124",
       "type": "ellipse",
       "x": 1520,
-      "y": 2505,
+      "y": 2575,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -5861,15 +5866,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 271848274
+      "versionNonce": 1803699475
     },
     {
       "id": "t125",
       "type": "text",
       "x": 1582,
-      "y": 2513,
+      "y": 2583,
       "width": 136,
       "height": 28,
       "angle": 0,
@@ -5897,16 +5902,16 @@
       "strokeWidth": 1,
       "text": "Claim check",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 645073714,
+      "versionNonce": 1607101630,
       "verticalAlign": "top"
     },
     {
       "id": "t126",
       "type": "text",
       "x": 1582,
-      "y": 2547,
+      "y": 2617,
       "width": 484,
       "height": 22,
       "angle": 0,
@@ -5934,16 +5939,16 @@
       "strokeWidth": 1,
       "text": "The recap holds a name, the file holds the text.",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 115547745,
+      "versionNonce": 461188958,
       "verticalAlign": "top"
     },
     {
       "id": "t127",
       "type": "text",
       "x": 1582,
-      "y": 2571,
+      "y": 2641,
       "width": 197,
       "height": 20,
       "angle": 0,
@@ -5971,16 +5976,16 @@
       "strokeWidth": 1,
       "text": "recap, hooks/ladder.ts",
       "textAlign": "left",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
-      "versionNonce": 772618525,
+      "versionNonce": 771824853,
       "verticalAlign": "top"
     },
     {
       "id": "n4-128",
       "type": "ellipse",
       "x": 2280,
-      "y": 2505,
+      "y": 2575,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -6010,15 +6015,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 843748661
+      "versionNonce": 1631749288
     },
     {
       "id": "t129",
       "type": "text",
       "x": 2342,
-      "y": 2513,
+      "y": 2583,
       "width": 111,
       "height": 28,
       "angle": 0,
@@ -6046,16 +6051,16 @@
       "strokeWidth": 1,
       "text": "Fail open",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 864095071,
+      "versionNonce": 192540296,
       "verticalAlign": "top"
     },
     {
       "id": "t130",
       "type": "text",
       "x": 2342,
-      "y": 2547,
+      "y": 2617,
       "width": 564,
       "height": 45,
       "angle": 0,
@@ -6083,16 +6088,16 @@
       "strokeWidth": 1,
       "text": "A shape we do not know, or an error of ours: the host's\nown fold stands. A full chat is worse than a plain fold.",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 1043034239,
+      "versionNonce": 520172010,
       "verticalAlign": "top"
     },
     {
       "id": "t131",
       "type": "text",
       "x": 2342,
-      "y": 2594,
+      "y": 2664,
       "width": 215,
       "height": 20,
       "angle": 0,
@@ -6120,16 +6125,16 @@
       "strokeWidth": 1,
       "text": "plan, hooks/register.tsx",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 2054449903,
+      "versionNonce": 1605008023,
       "verticalAlign": "top"
     },
     {
       "id": "n5-132",
       "type": "ellipse",
       "x": 0,
-      "y": 2656,
+      "y": 2726,
       "width": 44,
       "height": 50,
       "angle": 0,
@@ -6159,15 +6164,15 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 1631233098
+      "versionNonce": 172460693
     },
     {
       "id": "t133",
       "type": "text",
       "x": 62,
-      "y": 2664,
+      "y": 2734,
       "width": 283,
       "height": 28,
       "angle": 0,
@@ -6195,17 +6200,17 @@
       "strokeWidth": 1,
       "text": "Filter before you parse",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 1722915579,
+      "versionNonce": 1973205056,
       "verticalAlign": "top"
     },
     {
       "id": "t134",
       "type": "text",
       "x": 62,
-      "y": 2698,
-      "width": 524,
+      "y": 2768,
+      "width": 534,
       "height": 45,
       "angle": 0,
       "autoResize": true,
@@ -6223,25 +6228,25 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "A test on raw bytes throws most lines away. The slow\nstep sees only what can match.",
+      "originalText": "A test on raw bytes throws most lines away. Only what\ncan match becomes text, and then JSON.",
       "roughness": 1,
       "roundness": null,
       "seed": 106289553,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "A test on raw bytes throws most lines away. The slow\nstep sees only what can match.",
+      "text": "A test on raw bytes throws most lines away. Only what\ncan match becomes text, and then JSON.",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 995405945,
+      "versionNonce": 1547038791,
       "verticalAlign": "top"
     },
     {
       "id": "t135",
       "type": "text",
       "x": 62,
-      "y": 2745,
+      "y": 2815,
       "width": 143,
       "height": 20,
       "angle": 0,
@@ -6269,16 +6274,16 @@
       "strokeWidth": 1,
       "text": "hooks/recall.mjs",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 1563269377,
+      "versionNonce": 913075263,
       "verticalAlign": "top"
     },
     {
       "id": "t136",
       "type": "text",
       "x": 0,
-      "y": 2835,
+      "y": 2905,
       "width": 269,
       "height": 40,
       "angle": 0,
@@ -6306,16 +6311,16 @@
       "strokeWidth": 1,
       "text": "6. Ask yourself",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 386280930,
+      "versionNonce": 1788878593,
       "verticalAlign": "top"
     },
     {
       "id": "t137",
       "type": "text",
       "x": 0,
-      "y": 2883,
+      "y": 2953,
       "width": 414,
       "height": 25,
       "angle": 0,
@@ -6343,16 +6348,16 @@
       "strokeWidth": 1,
       "text": "The answers are at the end of Tables.",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 1715159640,
+      "versionNonce": 61294782,
       "verticalAlign": "top"
     },
     {
       "id": "t138",
       "type": "text",
       "x": 0,
-      "y": 2925,
+      "y": 2995,
       "width": 702,
       "height": 82,
       "angle": 0,
@@ -6380,9 +6385,9 @@
       "strokeWidth": 1,
       "text": "1. The chat is ten times larger. What breaks first?\n2. The model is down when the chat is full. What is lost?\n3. Why does the model not simply write the new ledger?",
       "textAlign": "left",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
-      "versionNonce": 2017072146,
+      "versionNonce": 554993296,
       "verticalAlign": "top"
     },
     {
@@ -6419,7 +6424,7 @@
       "strokeWidth": 1,
       "text": "the model",
       "textAlign": "center",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
       "versionNonce": 1273551167,
       "verticalAlign": "bottom"
@@ -6458,7 +6463,7 @@
       "strokeWidth": 1,
       "text": "may it ask?",
       "textAlign": "center",
-      "updated": 1798710210345,
+      "updated": 1798716493569,
       "version": 1,
       "versionNonce": 2117164224,
       "verticalAlign": "bottom"
@@ -6495,7 +6500,7 @@
       "strokeWidth": 1,
       "text": "work done",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
       "versionNonce": 937717836,
       "verticalAlign": "middle"
@@ -6503,7 +6508,7 @@
     {
       "id": "n1-12-label",
       "type": "text",
-      "x": 940,
+      "x": 1005,
       "y": 268.5,
       "width": 24,
       "height": 25,
@@ -6532,7 +6537,7 @@
       "strokeWidth": 1,
       "text": "1",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
       "versionNonce": 210063895,
       "verticalAlign": "middle"
@@ -6541,7 +6546,7 @@
       "id": "fl-pe-label",
       "type": "text",
       "x": 504,
-      "y": 353.65667574931877,
+      "y": 353.6846057571965,
       "width": 60,
       "height": 24,
       "angle": 0,
@@ -6569,7 +6574,7 @@
       "strokeWidth": 1,
       "text": "yes",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
       "versionNonce": 2035531182,
       "verticalAlign": "middle"
@@ -6608,7 +6613,7 @@
       "strokeWidth": 1,
       "text": "the turn ends",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
       "versionNonce": 1512271985,
       "verticalAlign": "bottom"
@@ -6647,7 +6652,7 @@
       "strokeWidth": 1,
       "text": "fold now?",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493570,
       "version": 1,
       "versionNonce": 1647883841,
       "verticalAlign": "bottom"
@@ -6684,7 +6689,7 @@
       "strokeWidth": 1,
       "text": "yes",
       "textAlign": "center",
-      "updated": 1798710210346,
+      "updated": 1798716493571,
       "version": 1,
       "versionNonce": 1145831003,
       "verticalAlign": "middle"
@@ -6721,7 +6726,7 @@
       "strokeWidth": 1,
       "text": "A",
       "textAlign": "center",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
       "versionNonce": 497777102,
       "verticalAlign": "middle"
@@ -6758,7 +6763,7 @@
       "strokeWidth": 1,
       "text": "A",
       "textAlign": "center",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
       "versionNonce": 999575009,
       "verticalAlign": "middle"
@@ -6797,7 +6802,7 @@
       "strokeWidth": 1,
       "text": "Entry\nid     U7, never used again\nkind   ask, rule, decision\nquote  the user's own words",
       "textAlign": "left",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
       "versionNonce": 1555163705,
       "verticalAlign": "top"
@@ -6834,7 +6839,7 @@
       "strokeWidth": 1,
       "text": "2",
       "textAlign": "center",
-      "updated": 1798710210347,
+      "updated": 1798716493571,
       "version": 1,
       "versionNonce": 470574138,
       "verticalAlign": "middle"
@@ -6871,7 +6876,7 @@
       "strokeWidth": 1,
       "text": "B",
       "textAlign": "center",
-      "updated": 1798710210347,
+      "updated": 1798716493572,
       "version": 1,
       "versionNonce": 466798931,
       "verticalAlign": "middle"
@@ -6908,7 +6913,7 @@
       "strokeWidth": 1,
       "text": "B",
       "textAlign": "center",
-      "updated": 1798710210348,
+      "updated": 1798716493572,
       "version": 1,
       "versionNonce": 1943308018,
       "verticalAlign": "middle"
@@ -6917,7 +6922,7 @@
       "id": "n3-63-label",
       "type": "text",
       "x": 640,
-      "y": 1446.5,
+      "y": 1516.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -6945,7 +6950,7 @@
       "strokeWidth": 1,
       "text": "3",
       "textAlign": "center",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
       "versionNonce": 571530817,
       "verticalAlign": "middle"
@@ -6954,7 +6959,7 @@
       "id": "mC-64-label",
       "type": "text",
       "x": -14,
-      "y": 1446.5,
+      "y": 1516.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -6982,7 +6987,7 @@
       "strokeWidth": 1,
       "text": "C",
       "textAlign": "center",
-      "updated": 1798710210348,
+      "updated": 1798716493573,
       "version": 1,
       "versionNonce": 863102101,
       "verticalAlign": "middle"
@@ -6991,7 +6996,7 @@
       "id": "n4-72-label",
       "type": "text",
       "x": 1440,
-      "y": 1656.5,
+      "y": 1726.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7019,7 +7024,7 @@
       "strokeWidth": 1,
       "text": "4",
       "textAlign": "center",
-      "updated": 1798710210349,
+      "updated": 1798716493573,
       "version": 1,
       "versionNonce": 1845366050,
       "verticalAlign": "middle"
@@ -7028,7 +7033,7 @@
       "id": "mC-85-label",
       "type": "text",
       "x": 2270,
-      "y": 1464.5,
+      "y": 1534.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7056,7 +7061,7 @@
       "strokeWidth": 1,
       "text": "C",
       "textAlign": "center",
-      "updated": 1798710210349,
+      "updated": 1798716493574,
       "version": 1,
       "versionNonce": 289384420,
       "verticalAlign": "middle"
@@ -7065,7 +7070,7 @@
       "id": "n5-97-label",
       "type": "text",
       "x": 735,
-      "y": 2111.5,
+      "y": 2181.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7093,7 +7098,7 @@
       "strokeWidth": 1,
       "text": "5",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493574,
       "version": 1,
       "versionNonce": 1346809194,
       "verticalAlign": "middle"
@@ -7102,7 +7107,7 @@
       "id": "mD-111-label",
       "type": "text",
       "x": -14,
-      "y": 2111.5,
+      "y": 2181.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7130,7 +7135,7 @@
       "strokeWidth": 1,
       "text": "D",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
       "versionNonce": 230859435,
       "verticalAlign": "middle"
@@ -7139,7 +7144,7 @@
       "id": "mD-112-label",
       "type": "text",
       "x": 2270,
-      "y": 2109.5,
+      "y": 2179.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7167,7 +7172,7 @@
       "strokeWidth": 1,
       "text": "D",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
       "versionNonce": 1955746356,
       "verticalAlign": "middle"
@@ -7176,7 +7181,7 @@
       "id": "n1-116-label",
       "type": "text",
       "x": 10,
-      "y": 2517.5,
+      "y": 2587.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7204,7 +7209,7 @@
       "strokeWidth": 1,
       "text": "1",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
       "versionNonce": 951277270,
       "verticalAlign": "middle"
@@ -7213,7 +7218,7 @@
       "id": "n2-120-label",
       "type": "text",
       "x": 770,
-      "y": 2517.5,
+      "y": 2587.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7241,7 +7246,7 @@
       "strokeWidth": 1,
       "text": "2",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
       "versionNonce": 1838816918,
       "verticalAlign": "middle"
@@ -7250,7 +7255,7 @@
       "id": "n3-124-label",
       "type": "text",
       "x": 1530,
-      "y": 2517.5,
+      "y": 2587.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7278,7 +7283,7 @@
       "strokeWidth": 1,
       "text": "3",
       "textAlign": "center",
-      "updated": 1798710210350,
+      "updated": 1798716493575,
       "version": 1,
       "versionNonce": 1445286293,
       "verticalAlign": "middle"
@@ -7287,7 +7292,7 @@
       "id": "n4-128-label",
       "type": "text",
       "x": 2290,
-      "y": 2517.5,
+      "y": 2587.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7315,7 +7320,7 @@
       "strokeWidth": 1,
       "text": "4",
       "textAlign": "center",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
       "versionNonce": 1135687382,
       "verticalAlign": "middle"
@@ -7324,7 +7329,7 @@
       "id": "n5-132-label",
       "type": "text",
       "x": 10,
-      "y": 2668.5,
+      "y": 2738.5,
       "width": 24,
       "height": 25,
       "angle": 0,
@@ -7352,7 +7357,7 @@
       "strokeWidth": 1,
       "text": "5",
       "textAlign": "center",
-      "updated": 1798710210351,
+      "updated": 1798716493576,
       "version": 1,
       "versionNonce": 1710401382,
       "verticalAlign": "middle"

@@ -1,6 +1,6 @@
 {
   "name": "@william_jin/self-compact",
-  "version": "0.94.0",
+  "version": "0.95.0",
   "description": "Compaction that keeps your rules word for word, folds when the work is done, and saves the folded text to a file the model can grep. A Claude Code plugin and a pi extension.",
   "repository": {
     "type": "git",

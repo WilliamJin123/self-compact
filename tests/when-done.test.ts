@@ -303,17 +303,31 @@ test("after a closed-work fold, a passed command starts no turn; it rides on the
   const ok = notice("completed", 'Background command "Push and wait for CI" completed (exit code 0)');
   const r = (await $.prompt.submit({ text: ok, origin } as never)) as { drop?: string };
   expect(r.drop).toContain("Push and wait for CI");
-  // a failure still wakes it
+  // a failure still wakes it, and brings the held notice, once
   const bad = notice("completed", 'Background command "Push and wait for CI" completed (exit code 1)');
-  expect(((await $.prompt.submit({ text: bad, origin } as never)) as { text?: string }).text).toBe(bad);
+  const woken = (await $.prompt.submit({ text: bad, origin } as never)) as { text?: string; context?: string[] };
+  expect(woken.text).toBe(bad);
+  expect(woken.context?.join("")).toContain("did not wake you");
   expect(sent).toEqual([bad]);
-  // the user's next prompt carries the held notice, once
+  // the model may have started a command after it and wait for it: a notice wakes it again
+  const next = (await $.prompt.submit({ text: ok, origin } as never)) as { text?: string; context?: string[] };
+  expect(next.text).toBe(ok);
+  expect(next.context).toBeUndefined();
+});
+
+test("a held notice rides on the user's next prompt", async ($, on) => {
+  engine(on, { tokens: 200_000 });
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  await $.turn.start({ text: "push it", turnId: "t1" } as never);
+  await $.tool.run({ tool: NAME, tool_use_id: "u1", why: "pushed" } as never);
+  await $.turn.complete(end("t1"));
+  await tick();
+  const ok = notice("completed", 'Background command "Wait for CI" completed (exit code 0)');
+  await $.prompt.submit({ text: ok, origin: { kind: "task-notification" } } as never);
   const p = (await $.prompt.submit({ text: "next thing", origin: { kind: "composer" } } as never)) as {
     context?: string[];
   };
-  expect(p.context?.join("")).toContain("Push and wait for CI");
-  // open work again: a notice wakes it
-  expect(((await $.prompt.submit({ text: ok, origin } as never)) as { text?: string }).text).toBe(ok);
+  expect(p.context?.join("")).toContain("Wait for CI");
 });
 
 test("after a gate fold, every notice wakes the model: the work may be open", { options: { hardGateTokens: 100_000 } }, async ($, on) => {
