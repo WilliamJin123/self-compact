@@ -38,12 +38,12 @@ t1 = table(1130, B + 26, [470, 540], [
  ('from another session, or the task list', 'no'),
  ('our own "go on with ..." prompt', 'no. It holds words of the model')], ('text', 'does it count?'))
 text(1130, t1 + 24, 'Holes that this page found', 24)
-text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.', 18)
-yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and none closes without words of the user', 'any words of the user close a rule: "fix the test" would do. A wrong kind passes', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'a rule is missing twice in a month', True)
+text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.\nUntil 0.95.2 ledger and recap were two writes in Claude Code: a crash\nbetween them left a new ledger beside an old recap.', 18)
+yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and none closes without words of the user', 'any words of the user close a rule: "fix the test" would do. A wrong kind passes', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'an entry was closed by words that did not mean it', True)
 
 # 3. the recap
-Y = max(b3, t1 + 240, yb) + 70
-head(Y, '3. The recap: what the next turn starts from', 'A summary of a summary turns words into other words. So the old lines are copied, or they go.')
+Y = max(b3, t1 + 285, yb) + 70
+head(Y, '3. The recap: what the next turn starts from', 'A summary of a summary turns words into other words. So old DONE lines are copied, or they go. Only NOW is written anew.')
 C = Y + 150
 r4, b4 = box('rc', 0, C - 20, 'the recap, from top to bottom', 'USER LEDGER    code writes it\nNOW            the model: the open task, the next step\nDONE           the model: one line for each piece of work\n  - closed U2  code: what left the ledger, and why\nThis fold:     the name of its part file\nEarlier folds  their DONE, word for word', width=660); dot(3, r4 - 30, C - 44); mark('C', -24, C - 44)
 r5, b5 = box('ca', 800, C - 20, 'cap(earlier folds)', 'while more than 8, or over 6,000 tokens:\n    the older half leaves the recap\ntheir files stay. The recap names the folder', width=500); arrow('ca', 'rc')
@@ -52,7 +52,8 @@ text(800, b5 + 44, 'A fold dies in the middle, or meets a new shape', 24)
 t2 = table(800, b5 + 90, [440, 640], [
  ('before the summary is back', 'nothing is written. The chat is as it was'),
  ('after the part file', 'a file that no recap names. It does no harm'),
- ('between ledger and recap', 'Claude Code only: new ledger, old recap. The next\nfold repairs it, but the notes are lost'),
+ ('in the write of the new state', 'all of it or nothing: ledger and recap are one write'),
+ ('you type during a fold', 'the host holds your prompt until the fold ends.\npi sends it first, and "next" after it'),
  ('the host changed its format', 'we step aside, and its own fold stands')], ('when', 'what is left'))
 yc = choice('C', 2260, C - 20, 'How are the older folds kept?', 'their DONE lines, frozen. Over the limit the older half goes at once', 'no word ever changes, and each file can be read', 'half of the memory leaves in one step', ['a summary of the summaries: words drift', 'keep them all: 188 folds in one chat'], 'Recall is asked mostly for the part that left', True)
 

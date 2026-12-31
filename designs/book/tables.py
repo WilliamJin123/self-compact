@@ -85,7 +85,7 @@ Y = a
 head(Y, 'Weak today', 'What I would work on next.')
 a = table(0, Y + 100, [650, 1500], [
  ('6 folds in 10 come from the host, in the middle of work', 'A run that goes on for hours ends no turn, so our gate never looks. Past the gate, one line on a tool result could say:\nfinish this step, then call the tool with "next". Then the model picks the place'),
- ('A new rule that is not listed is lost', 'The check looks only at what the model wrote. Show which prompts of a fold gave\nno entry, and one can see what was missed'),
+ ('A new rule that is not listed is lost', 'The check looks only at what the model wrote. What I typed is 5,000 tokens in a chat of 50 folds, so the short\nprompts could stay whole beside the ledger. This is the next thing to build'),
  ('The kind of an entry is a guess', 'An ask that is filed as a rule stays for ever. Nothing compares the two'),
  ('A wrong quote can close a rule', 'Code asks for words of the user, not for the right ones. It could ask for words that are newer than the rule'),
  ('Two prompts for one job', 'The text for Claude Code and the one for pi are apart, and only people keep them equal'),
