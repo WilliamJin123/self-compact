@@ -49,7 +49,7 @@ check('around: the turn and one each side', a.turns.map(t => t.uuid), ['u1', 'a2
 const w = (await recall({ home, session: sid, terms: ['green-9'] })).hits[0]
 check('a workflow subagent is searched, and around opens it', [w.source, (await around({ home, session: sid, uuid: w.uuid, source: w.source })).turns.length], ['subagent:workflows/wf_1/agent-w', 1])
 const p = await recall({ home, session: sid, terms: ['blue-7'], budgetMs: 0 })
-check('past the budget: what it found, and what it did not search', [/^stopped after 0 s; not searched: the end of the main transcript, 3 of 3 subagent/.test(p.partial), r.partial], [true, undefined])
+check('past the budget: what it found, and what it did not search', [/^stopped after 0 s; not searched: the end of the main transcript, some tool-result files, 3 of 3 subagent/.test(p.partial), r.partial], [true, undefined])
 const big = 'z'.repeat(17 << 20) // a line longer than one read
 writeFileSync(join(proj, 'sess-2.jsonl'), [user(1, 'before é'), user(2, `${big} needle-é-3`), user(3, 'after needle-é-3')].map(l => JSON.stringify(l)).join('\n'))
 check('long lines and non-ASCII words; a last line with no newline', (await recall({ home, session: 'sess-2', terms: ['NEEDLE-É-3'] })).hits.map(h => h.uuid), ['u3', 'u2'])
