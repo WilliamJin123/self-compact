@@ -11,7 +11,7 @@ T = top(here, 'self-compact: a long agent chat folds, and keeps its user\'s word
  ('It must', '1. let the model fold when its work is done\n2. fold between turns past a limit\n3. carry what the user asked, word for word\n4. keep the text that a fold drops\n5. find a detail in the whole chat again'),
  ('It must hold', '- the ledger takes only words the user typed\n- a rule closes only with the user\'s own words\n- a lazy summary cannot lose an entry\n- no summary is ever summarized again\n- if we break, the host folds without us'),
  ('Entities', 'Fold       old turns out, one recap in\nLedger     the user\'s asks, rules, decisions\nRecap      the one text that a fold leaves\nPart       what an earlier fold did: its DONE\nPart file  the full text that a fold dropped'),
- ('Load, Dec 20 to 31', '25 chats, 571 folds, 188 in one chat\n17 s for a fold in the middle, 95% in 36 s\nthe largest ledger: 1,459 tokens of 3,000\n485 MB of part files. Nothing deletes them')) + 60
+ ('Load, Dec 20 to 31', '25 chats, 571 folds, 188 in one chat\na fold: 17 s median, 95% within 36 s\nthe largest ledger: 1,459 tokens of 3,000\n485 MB of part files. Nothing deletes them')) + 60
 
 shape('mac', 'zone', 0, T, 'One chat, in Claude Code or in pi', width=2130, height=880)
 shape('out', 'zone', 2230, T, 'Outside', width=420, height=880)
@@ -41,15 +41,15 @@ t = table(X, T + 80, [230, 360, 340], [
  ('the recap is', 'state, shown last in the\nsystem prompt', 'the summary that pi keeps'),
  ('the ledger is', 'state of the plugin', 'data on that same entry'),
  ('a fork of the chat', 'takes both along', 'reads its own branch'),
- ('stays as it was', 'from a prompt on, 8k tokens\nand a tenth at most', 'what pi keeps'),
- ('a crash between', 'can leave a new ledger\nbeside an old recap', 'all of it or nothing')], ('', 'Claude Code', 'pi'))
+ ('stays as it was', 'a tenth of the chat. With\nthe summary, 8k tokens', 'what pi keeps'),
+ ('a crash half-way', 'can leave a new ledger\nbeside an old recap', 'all of it or nothing')], ('', 'Claude Code', 'pi'))
 text(X, t + 40, 'The rules are plain functions with no host in them.\nClaude Code calls them from one file, pi from two.', 20)
 
 y = T + 940
 text(0, y, 'Choices', 32)
 choices(y + 70, [
- ('Who carries the user\'s words from fold to fold?', 'code. The model sends only changes: add a quote, close an id', 'a lazy summary loses nothing. One chat with 231 folds had lost all its rules', 'a new rule that the model does not list is lost, and nothing sees it', ['the model copies the list each time: one day it does not', 'write them to CLAUDE.md: the rules of one chat reach all others'], 'the ledger of a real chat passes 3,000 tokens'),
- ('Who decides that it is time?', 'the model with a tool, and a limit for when it forgets', 'a fold between two tasks loses the least', 'the model does it for 1 fold in 10', ['a limit alone: it cuts a task in the middle', 'when the chat is idle: a fold made it idle again, for ever'], 'the log shows that the tool is hardly used. It does now', True),
- ('May our limit cut a running turn?', 'no. Only the host does, a little higher', 'we never cut an answer in two', 'long turns run into the limit of the host: 6 folds in 10', 'look at each tool result: it cuts a running turn too', 'most folds come from the host. They do now: see "Weak today" in Tables', True),
+ ('Who carries the user\'s words from fold to fold?', 'code. The model sends only changes: add a quote, close an id', 'a lazy summary loses nothing. Before Dec 9, a chat with 231 folds had lost all its rules', 'a new rule that the model does not list is lost, and nothing sees it', ['the model copies the list each time: one day it does not', 'write them to CLAUDE.md: the rules of one chat reach all others'], 'the ledger of a real chat passes 3,000 tokens'),
+ ('Who decides that it is time?', 'the model with a tool, and a limit for when it forgets', 'a fold between two tasks loses the least', 'the model does it for 1 fold in 10', ['a limit alone: it cuts a task in the middle', 'when the chat is idle: a fold made it idle again, for ever'], 'the tool is hardly used. True now: see "Weak today" in Tables', True),
+ ('May our limit cut a running turn?', 'no. Only the host does, a little higher', 'we never cut an answer in two', 'long turns run into the limit of the host: 6 folds in 10', 'look at each tool result: it cuts a running turn too', 'most folds come from the host. True now, too: the same row in Tables', True),
  ('How does pi get the same folds?', 'a second small program in this repo. It calls the same functions', 'one ledger, one recap. A fix reaches both', 'two programs to keep equal. They had drifted in three places', ['the Claude Code plugin inside pi: two owners of one chat', 'a copy in another repo: it drifts more'], 'pi gets a ledger of its own')])
 done()

@@ -17,7 +17,7 @@ shape('m', 'agent', 20, A + 20, 'the model')
 gate('fl', 380, A + 60, 'may it ask?', '1. it is no subagent\n2. tokens >= $floor=75k', 18); arrow('m', 'fl', 'work done')
 r1, b1 = box('pe', 590, A - 20, 'pending', 'turn    the id of this turn (pi: none)\nwhy     what is closed\nnext    the work after the fold', width=370, height=170); dot(1, r1 - 30, A - 44); arrow('fl', 'pe', 'yes')
 shape('te', 'event', 1100, A + 20, 'the turn ends'); arrow('pe', 'te')
-gate('de', 1460, A + 60, 'fold now?', '1. the turn ended with an answer: no\n   error, and nobody stopped it\n2. pending has this turn id: yes\n3. else tokens >= gate: yes', 18); arrow('te', 'de')
+gate('de', 1460, A + 60, 'fold now?', '1. the turn ended with an answer: no\n   error, and nobody stopped it\n2. pending is from this turn: yes\n3. else tokens >= gate: yes', 18); arrow('te', 'de')
 r2, b2 = box('fo', 1720, A - 20, 'fold', 'cause = done | done+next | gate\nfold, and write the cause down\nif next: start one turn with it\n  also after a failed fold\n  not when the user stopped it', width=410); arrow('de', 'fo', 'yes')
 text(0, A + 230, 'A no gives the model a line: "under\nthe floor. Go on with: next".', 18)
 text(590, A + 180, 'gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.', 18)
@@ -35,7 +35,7 @@ t1 = table(1130, B + 26, [470, 540], [
  ('pi', 'what came in at the prompt, saved raw'),
  ('Claude Code', 'a user message since the last fold, less these:'),
  ('a tool result, a skill, a notice', 'no'),
- ('from another session, or a queue', 'no'),
+ ('from another session, or the task list', 'no'),
  ('our own "go on with ..." prompt', 'no. It holds words of the model')], ('text', 'does it count?'))
 text(1130, t1 + 24, 'Holes that this page found', 24)
 text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.', 18)
@@ -46,7 +46,7 @@ Y = max(b3, t1 + 240, yb) + 70
 head(Y, '3. The recap: what the next turn starts from', 'A summary of a summary turns words into other words. So the old lines are copied, or they go.')
 C = Y + 150
 r4, b4 = box('rc', 0, C - 20, 'the recap, from top to bottom', 'USER LEDGER    code writes it\nNOW            the model: the open task, the next step\nDONE           the model: one line for each piece of work\n  - closed U2  code: what left the ledger, and why\nThis fold:     the name of its part file\nEarlier folds  their DONE, word for word', width=660); dot(3, r4 - 30, C - 44); mark('C', -24, C - 44)
-r5, b5 = box('ca', 800, C - 20, 'cap(earlier folds)', 'while more than 8, or over 6,000 tokens:\n    the older half leaves the recap\ntheir files stay. The recap names the folder', width=500); arrow('rc', 'ca')
+r5, b5 = box('ca', 800, C - 20, 'cap(earlier folds)', 'while more than 8, or over 6,000 tokens:\n    the older half leaves the recap\ntheir files stay. The recap names the folder', width=500); arrow('ca', 'rc')
 r6, b6 = box('ta', 1420, C - 20, 'what stays as it was, Claude Code', 'room = min(8,000 - the new summary,\n           a tenth of the chat)\nfrom the end back, as far as room goes,\n    to a user message with text', width=520); dot(4, 1430, b5 + 34)
 text(800, b5 + 44, 'A fold dies in the middle, or meets a new shape', 24)
 t2 = table(800, b5 + 90, [440, 640], [

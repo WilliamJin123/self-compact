@@ -32,7 +32,7 @@ a = table(0, Y + 100, [330, 270, 620], [
  ('floorTokens', '75k', 'Under this the tool says no'),
  ('remindAfter', 'git push', 'After it, one line asks: is the work closed?'),
  ('summaryModel', 'the chat\'s own', 'pi: the model that writes the recap'),
- ('ladder', 'on', 'pi: earlier folds, files. Claude Code: COMPACT_LADDER'),
+ ('ladder', 'on', 'Keep earlier folds and files. Else only the last recap'),
  ('partsDir', 'home folder', 'pi: where part files go. Else COMPACT_PARTS_DIR')], ('name', 'default', 'what it does'))
 b = table(1340, Y + 100, [480, 250, 560], [
  ('the gate, of the window', '90%', 'So a small model has a gate too'),
@@ -94,7 +94,7 @@ a = table(0, Y + 100, [650, 1500], [
 
 answers(a + 60,
  ('Gates, ledger, Recall', [
-  ('The chat is ten times larger', 'Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads the chat from its start, so the newest turns are the ones it misses. It says so. A fold hardly grows: the ledger, the earlier folds and what stays all have a limit. Only rules have none.'),
-  ('The model is down, the chat is full', 'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user cannot go on until the model is back, or picks another one.'),
+  ('The chat is ten times larger', 'Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads the chat from its start, so the newest turns are the ones it misses, and it says so. I would read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
+  ('The model is down, the chat is full', 'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user must wait until the model is back, or pick another one.'),
   ('Why not let the model write the ledger?', 'It did, before. Each fold had to copy the whole list, and one day a model wrote "all rules in the earlier recap still stand" in place of the rules. A change that is not sent now means "as before".')]))
 done()
