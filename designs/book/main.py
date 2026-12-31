@@ -13,7 +13,7 @@ T = top(here, 'self-compact: a long agent chat folds, and keeps its user\'s word
  ('Entities', 'Fold       old turns out, one recap in\nLedger     the user\'s asks, rules, decisions\nRecap      the one text that a fold leaves\nPart       what an earlier fold did: its DONE\nPart file  the full text that a fold dropped'),
  ('Load, Dec 20 to 31', '25 chats, 571 folds, 188 in one chat\na fold: 17 s median, 95% within 36 s\nthe largest ledger: 1,459 tokens of 3,000\n485 MB of part files. Nothing deletes them')) + 60
 
-shape('mac', 'zone', 0, T, 'One chat, in Claude Code or in pi', width=2130, height=880)
+shape('mac', 'zone', 0, T, 'One chat in its host, the agent program: Claude Code or pi', width=2130, height=880)
 shape('out', 'zone', 2230, T, 'Outside', width=420, height=880)
 W = T + 90
 text(50, W - 20, 'Who starts a fold, of 571', 24); mark('B', 400, W - 30)
@@ -32,7 +32,7 @@ shape('files', 'folder', 1880, W + 240, 'part files', width=180, height=120); ar
 shape('tr', 'notebook', 740, end + 90, 'the transcript'); text(700, end + 245, 'The host writes every\nturn here. A fold does\nnot touch it.', 18)
 r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'each text or call that has them all')], w=870, a=170, b=440)
 arrow('tr', 'rc')
-shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads the turns that go.\nAsked for 500 words at\nmost. In pi, the middle fold:\n71,000 tokens in, 1,900 out.', 18)
+shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads the turns that go.\nAsked for 500 words at\nmost. In pi, the median fold:\n71,000 tokens in, 1,900 out.', 18)
 
 X = 2750
 text(X, T + 10, 'Two hosts, one set of rules', 28); mark('D', X + 470, T - 2)

@@ -16,13 +16,13 @@ a = table(0, Y + 70, [250, 250, 700], [
  ('pending', 'folds', 'the same turn ends with an answer'),
  ('pending', 'gone', 'the turn failed or was stopped, or a new prompt came'),
  ('an entry', 'open', 'its quote is in the user\'s words'),
- ('open', 'closed', 'a line with its id. A rule: with words of the user too'),
+ ('open', 'closed', 'a line with its id. A rule, a decision: the user\'s words too'),
  ('open', 'dropped', 'over the cap. Never a rule')], ('from', 'to', 'when'))
 b = table(1340, Y + 70, [330, 250, 700], [
  ('a fold\'s DONE lines', 'this fold', 'the model just wrote them'),
  ('this fold', 'earlier fold', 'the next fold copies them'),
  ('earlier fold', 'only a file', 'more than 8 of them, or 6,000 tokens'),
- ('a notice after closed work', 'held', 'Claude Code: a command that passed. It wakes nobody'),
+ ('a notice after closed work', 'held', 'Claude Code says: a background command passed.\nIt would wake the model for nothing'),
  ('held', 'told', 'with the next prompt, or a notice that wakes the model')], ('from', 'to', 'when'))
 
 Y = max(a, b) + 60
@@ -40,7 +40,7 @@ b = table(1340, Y + 100, [480, 250, 560], [
  ('earlier folds', '8, 6,000 tokens', 'Then the older half goes'),
  ('what stays, and the summary', '8,000 tokens', 'Claude Code. What stays: a tenth of the chat'),
  ('a recap call in pi', '5 min', 'Then pi writes its own summary'),
- ('Recall', '90 s, 600 letters', '20 hits, or the "limit" of the call'),
+ ('Recall', '90 s, 20 hits', 'of 600 letters each. More with "limit"'),
  ('a token', '3.5 letters', 'Our guess. The gate uses the real count')], ('fixed', 'now', ''))
 
 Y = max(a, b) + 60
@@ -64,7 +64,7 @@ Y = max(a, b) + 60
 head(Y, 'When something fails')
 a = table(0, Y + 70, [430, 780], [
  ('The summary call, Claude Code', 'No fold. Past the gate, the next turn end tries again'),
- ('The summary call, pi', 'pi writes its own. Our next fold reads it, and the ledger is back'),
+ ('The summary call, pi', 'pi writes its own, with no ledger in it. Our next fold takes\nthe ledger from our last one, so it is back'),
  ('A summary with no ledger lines', 'Every entry stays'),
  ('The part file', 'The fold goes on, and says "not saved"')], ('what', 'then'))
 b = table(1340, Y + 70, [430, 850], [
@@ -94,7 +94,7 @@ a = table(0, Y + 100, [650, 1500], [
 
 answers(a + 60,
  ('Gates, ledger, Recall', [
-  ('The chat is ten times larger', 'Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads the chat from its start, so the newest turns are the ones it misses, and it says so. I would read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
+  ('The chat is ten times larger', 'Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads subagents last, so those are missed first. When the chat file alone is that large, its newest turns are missed too, for it reads from the start. It says so. I would read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
   ('The model is down, the chat is full', 'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user must wait until the model is back, or pick another one.'),
   ('Why not let the model write the ledger?', 'It did, before. Each fold had to copy the whole list, and one day a model wrote "all rules in the earlier recap still stand" in place of the rules. A change that is not sent now means "as before".')]))
 done()

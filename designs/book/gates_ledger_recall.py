@@ -15,12 +15,12 @@ head(Y, '1. When: the tool only makes a note, the end of the turn folds', 'A fol
 A = Y + 150
 shape('m', 'agent', 20, A + 20, 'the model')
 gate('fl', 380, A + 60, 'may it ask?', '1. it is no subagent\n2. tokens >= $floor=75k', 18); arrow('m', 'fl', 'work done')
-r1, b1 = box('pe', 590, A - 20, 'pending', 'turn    the id of this turn (pi: none)\nwhy     what is closed\nnext    the work after the fold', width=370, height=170); dot(1, r1 - 30, A - 44); arrow('fl', 'pe', 'yes')
+r1, b1 = box('pe', 590, A - 20, 'pending', 'turn    the id of this turn (pi: none)\nwhy     what is closed\nkeep    what the recap must have\nnext    the work after the fold', width=370, height=190); dot(1, r1 - 30, A - 44); arrow('fl', 'pe', 'yes')
 shape('te', 'event', 1100, A + 20, 'the turn ends'); arrow('pe', 'te')
 gate('de', 1460, A + 60, 'fold now?', '1. the turn ended with an answer: no\n   error, and nobody stopped it\n2. pending is from this turn: yes\n3. else tokens >= gate: yes', 18); arrow('te', 'de')
 r2, b2 = box('fo', 1720, A - 20, 'fold', 'cause = done | done+next | gate\nfold, and write the cause down\nif next: start one turn with it\n  also after a failed fold\n  not when the user stopped it', width=410); arrow('de', 'fo', 'yes')
 text(0, A + 230, 'A no gives the model a line: "under\nthe floor. Go on with: next".', 18)
-text(590, A + 180, 'gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.', 18)
+text(590, A + 200, 'gate  = min($hard=220k, 90% of the window)\nfloor = min($floor=75k, gate)\nA new prompt clears pending: an old wish\nnever folds a new task.', 18)
 ya = choice('A', 2260, A - 20, 'Fold at once, or at the end of the turn?', 'at the end. The tool ends the turn', 'the report is out, and nothing is cut', 'a crash between the two forgets the wish', 'fold inside the tool call: the answer of that call has no place to go', 'a wish is lost in practice', True); mark('A', 566, A - 44)
 
 # 2. the ledger
@@ -38,7 +38,7 @@ t1 = table(1130, B + 26, [470, 540], [
  ('from another session, or the task list', 'no'),
  ('our own "go on with ..." prompt', 'no. It holds words of the model')], ('text', 'does it count?'))
 text(1130, t1 + 24, 'Holes that this page found', 24)
-text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.\nUntil 0.95.2 ledger and recap were two writes in Claude Code: a crash\nbetween them left a new ledger beside an old recap.', 18)
+text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. Of 15 rules and decisions that\nwere closed until then, 14 did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.\nUntil 0.95.2 ledger and recap were two writes in Claude Code: a crash\nbetween them left a new ledger beside an old recap.', 18)
 yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and none closes without words of the user', 'any words of the user close a rule: "fix the test" would do. A wrong kind passes', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'an entry was closed by words that did not mean it', True)
 
 # 3. the recap
