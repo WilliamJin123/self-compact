@@ -40,7 +40,7 @@ b = table(1340, Y + 100, [480, 250, 560], [
  ('earlier folds', '8, 6,000 tokens', 'Then the older half goes'),
  ('what stays, and the summary', '8,000 tokens', 'Claude Code. What stays: a tenth of the chat'),
  ('a recap call in pi', '5 min', 'Then pi writes its own summary'),
- ('Recall', '90 s, 20 hits', 'of 600 letters each. More with "limit"'),
+ ('Recall', '90 s, 8 hits', 'of 600 letters each. More with "limit"'),
  ('a token', '3.5 letters', 'Our guess. The gate uses the real count')], ('fixed', 'now', ''))
 
 Y = max(a, b) + 60
@@ -49,13 +49,13 @@ a = table(0, Y + 70, [430, 780], [
  ('hooks/when-done.ts', 'The gates, the tool\'s text, what starts after a fold'),
  ('hooks/ledger.ts', 'The ledger: read changes, check, apply, show'),
  ('hooks/ladder.ts', 'The recap, the earlier folds, their cap'),
- ('hooks/recall.mjs', 'The search, also from a shell'),
+ ('hooks/recall.mjs, soft.mjs', 'The search, also from a shell. The ranking'),
  ('hooks/register.tsx', 'Claude Code: every hook'),
  ('pi/main.ts, pi/fold.ts', 'pi: every hook, and its prompt'),
  ('pi/index.ts', 'Loads new code at the next turn, with no restart')], ('file', 'what it holds'))
 b = table(1340, Y + 70, [500, 780], [
  ('CompactWhenDone(why, keep, next)', 'Fold at the end of this turn'),
- ('Recall(words)', 'Each text, call or result with all the words'),
+ ('Recall(words)', 'The texts, calls and results closest to the words'),
  ('Recall(around: id)', 'One turn in full, and 2 on each side'),
  ('folds.jsonl', 'A line for each fold: when, why, how large, which file'),
  ('node pi/live.mjs', '8 checks in a real pi. About 20 small calls')], ('tool', 'what it does'))

@@ -50,11 +50,14 @@ export const promptFor = (o: {
 	last?: string;
 	why?: string;
 	asked?: string;
+	// The Recall searches in the conversation, as keepAnswers words them.
+	searches?: string;
 }) =>
 	[
 		PROMPT,
 		o.why ?? "",
 		o.asked ? `The user asked for this fold with: ${o.asked}` : "",
+		o.searches ?? "",
 		forPrompt(o.ledger),
 		o.parts.some((p) => p.done)
 			? `Earlier folds' DONE lines (saved already, never copy):\n${o.parts

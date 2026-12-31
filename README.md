@@ -92,7 +92,16 @@ It is a few hundred lines of hooks. In Claude Code it makes no model call of its
 
 ## Recall
 
-The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Every word must match, case ignored (`regex: true` for a pattern). Hits come newest first, each with its uuid; `around: <uuid>` shows that turn in full. It runs `hooks/recall.mjs` in a child node process, which scans the raw bytes and parses only the lines that can match. A search stops after 90 s and returns what it found, with `partial` naming what it did not search. Read only. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
+The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Read only.
+
+- **Soft search.** The best match comes first. A hit may lack some of the words (`missing` names them), rare words count more, and typos are found on both sides ("variable" finds a typed "varilabe"; `spelled` says so). The ranking is BM25 from SQLite's FTS5, which Node holds. The index is made for one search and dropped: nothing to store or repair.
+- **What is still in view** comes back as at most three short pointers (`visible`), so the hits are text the session lost. A branch you rewound is not in view.
+- **Patterns.** `regex: true` reads the words as one exact pattern, newest first. When nothing matches, the closest texts to its words come back with a `note`.
+- **One turn in full:** `around: <uuid>`.
+- **Limits.** A session over 3 GB, or a Node without `node:sqlite` (older than 22.13), gets an exact scan: every word must match, newest first. A search stops after 90 s and returns what it found, with `partial` naming what it did not search.
+- **An answer is kept.** Each fold gets the list of the searches it folds, and writes a `looked up:` line under DONE for each answer that was used, so the next fold does not lose it again.
+
+In Claude Code it runs `hooks/recall.mjs` in a child node process. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
 
 ## pi
 
@@ -105,7 +114,7 @@ The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi
 - CompactWhenDone, the hard gate, the push reminder and the user ledger work as above. The gate fires when pi settles (`agent_settled`).
 - The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
 - Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold. When the recap call fails, gives nothing or takes over 5 minutes, pi's own summary runs. The next fold reads that summary and brings the ledger back.
-- `Recall` searches the pi session file and its subagents' sessions, with the same input and output. It runs in pi's own process. A session that is not saved has nothing to search.
+- `Recall` searches the pi session file and its subagents' sessions, with the same input and output. It runs in pi's own process, in short pieces, so the screen does not freeze. A session that is not saved has nothing to search.
 - Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
 - Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`). Read from disk at each use: a change takes effect without `/reload`.
 - New plugin code loads at the start of the next turn (`pi/index.ts` swaps the hooks). Code that does not load leaves the old version running.

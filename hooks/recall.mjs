@@ -1,13 +1,16 @@
 // recall: search a Claude Code or pi session's full transcript, compacted parts included. Read only. The Recall tool runs it (register.tsx, pi/main.ts).
 // Sources: <project>/<session>.jsonl, its subagents/*.jsonl, its tool-results/* (outputs too big for the transcript).
 // pi: the caller passes `file`, its session file; subagents are the .jsonl files in the folder beside it named after the session id.
-// No index: a scan of the raw bytes; only a line that can match is decoded and parsed (a session with images reaches 12 GB).
+// Words: a soft search (soft.mjs), best match first. A pattern, a session over SOFT_BYTES and a host without SQLite: an exact scan, newest first.
+// The exact scan for words reads raw bytes and parses only a line that can match (a session with images reaches 12 GB).
+// What the session still has in view comes back as short pointers (`visible`), so a hit is always text it lost.
 // Past the time budget it stops and says what it did not search. Chapter = compactions before the turn.
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { open } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { open as openIndex, softIndex, wordsOf } from './soft.mjs'
 
 export const PROJECTS = home => join(process.env.CLAUDE_CONFIG_DIR || join(home, '.claude'), 'projects')
 
@@ -143,28 +146,71 @@ const linesAt = (raw, needles) => {
   return [...at].sort((a, b) => a[0] - b[0])
 }
 
-// one transcript file: every hit, oldest first
-async function scan(file, source, m, width, hits, late) {
-  let chapter = 0
-  const needles = m.needle ? [m.needle, /"subtype":"compact_boundary"|"name":"mcp__self-compact__Recall"|^\{"type":"compaction"/gm] : [/^./gm]
+// One transcript file: each searchable block, oldest first. m: parse only the lines it can match; none: every line.
+// links, when given, gets each entry's parent, for visibleOf.
+const STAMP = /"subtype":"compact_boundary"|"name":"mcp__self-compact__Recall"|^\{"type":"compaction"/gm
+const tick = () => new Promise(done => setImmediate(done))
+async function scan(file, source, m, late, each, links) {
+  let chapter = 0, since = 0
+  const needles = m?.needle ? [m.needle, STAMP] : [/^./gm]
   const echoes = new Set()
   for await (const { buf, raw } of blocks(file, late)) {
     for (const [s, e] of linesAt(raw, needles)) {
       const head = raw.slice(s, Math.min(e, s + 300))
-      if (SKIP.test(head)) continue
+      if (SKIP.test(head) && !(links && head.startsWith('{"type":"') && links.pi)) continue
       const line = raw.slice(s, e)
       // a Recall call is read even with no match: its id names the result to skip
-      if (!isBoundary(line, head) && !line.includes(OWN_CALL) && !m.raw(line)) continue
+      if (m && !isBoundary(line, head) && !line.includes(OWN_CALL) && !m.raw(line)) continue
       const d = parse(buf.toString('utf8', s, e))
       if (!d) continue
+      links?.add(d)
       for (const b of blocksOf(d, echoes)) {
         if (b.kind === 'compaction') { chapter++; continue }
-        if (!m.test(b.text)) continue
-        hits.push({ source, uuid: d.uuid ?? d.id, at: d.timestamp, chapter, kind: b.kind, size: b.text.length, text: snip(b.text, m.first(b.text), width) })
+        each({ source, uuid: d.uuid ?? d.id, at: d.timestamp, chapter, kind: b.kind, size: b.text.length }, b.text)
+        // pi runs this in its own process: let it draw
+        if ((since += b.text.length) > 2e6) { since = 0; await tick() }
       }
     }
   }
   return chapter
+}
+
+// What the session can still see: from its last entry back to the last compaction, and what that one kept.
+// Entries of a branch the user rewound are not on that path. own: the model's message that asks, as it is being written.
+const linksOf = pi => {
+  const all = new Map()
+  let last
+  return {
+    pi,
+    add: d => {
+      const id = d.uuid ?? d.id
+      if (!id || d.type === 'session' || d.isSidechain) return
+      const role = d.message?.role
+      all.set(id, { up: d.parentUuid ?? d.parentId, said: role === 'assistant', heard: role === 'user' || role === 'toolResult', result: d.type === 'user' && !!d.toolUseResult, fold: d.type === 'compaction', kept: d.firstKeptEntryId })
+      last = id
+    },
+    view: () => {
+      const seen = new Set(), own = new Set()
+      let id = last, asking = true
+      for (; all.has(id); id = all.get(id).up) {
+        const e = all.get(id)
+        if (seen.has(id)) break
+        seen.add(id)
+        if (e.heard) asking = false
+        if (asking && e.said) own.add(id)
+        if (!e.fold) continue
+        const tail = []
+        for (let k = e.up; e.kept && all.has(k) && tail.length < all.size; k = all.get(k).up) {
+          tail.push(k)
+          if (k === e.kept) { for (const x of tail) seen.add(x); break }
+        }
+        break
+      }
+      // Claude Code hangs the results of parallel calls beside the path
+      for (const [k, e] of all) if (e.result && seen.has(e.up)) seen.add(k)
+      return { seen, own }
+    },
+  }
 }
 
 const mtime = f => { try { return statSync(f).mtimeMs } catch { return 0 } }
@@ -179,40 +225,84 @@ const subsOf = t => {
     .sort((a, b) => b.at - a.at)
 }
 
-// recall({ home, session, file, terms, regex, limit, width, subagents, results, budgetMs }) → { session, file, chapters, partial?, hits (newest first) }
-export async function recall({ home, session, file, terms, regex = false, limit = 20, width = 600, subagents = true, results = true, budgetMs = 90_000 }) {
+const SOFT_BYTES = 3e9
+const size = f => { try { return statSync(f).size } catch { return 0 } }
+
+// recall({ home, session, file, terms, regex, limit, width, subagents, results, all, budgetMs })
+//   → { session, file, chapters, partial?, note?, spelled?, visible?: [short pointers], total, hits }
+// all: nothing is in view (a subagent asks: it does not see the main session).
+export async function recall({ home, session, file, terms, regex = false, limit, width = 600, subagents = true, results = true, all = false, budgetMs = 90_000 }) {
   const t = file ? piTranscript(file, session) : transcriptOf(home, session)
   if (!t) return { session, error: 'no transcript for this session' }
   let m
   try { m = matcher(terms, regex) } catch (e) { return { session, error: `bad regex: ${e.message}. Escape it, or search plain words.` } }
-  const hits = []
+  const subs = subagents ? subsOf(t) : []
   const end = performance.now() + budgetMs
   const late = () => performance.now() > end
-  const missed = []
-  const chapters = await scan(t.file, 'main', m, width, hits, late)
-  if (late()) missed.push('the end of the main transcript')
-  const subs = subagents ? subsOf(t) : []
-  const tr = join(t.dir, 'tool-results')
-  if (results && existsSync(tr))
-    for (const f of readdirSync(tr)) {
-      if (late()) { missed.push('some tool-result files'); break }
-      const p = join(tr, f)
-      let text, at
-      try { text = readFileSync(p); at = statSync(p).mtime.toISOString() } catch { continue }
-      if (text.subarray(0, 1024).includes(0)) continue // an image or another binary
-      text = text.toString('utf8')
-      if (m.test(text)) hits.push({ source: `tool-result:${f}`, uuid: null, at, chapter: null, kind: 'result', size: text.length, text: snip(text, m.first(text), width), path: p })
+  const base = { session, file: t.file }
+
+  // every text of the session, to `each`; what the time did not allow, in missed
+  const read = async (pick, each, links) => {
+    const missed = []
+    const chapters = await scan(t.file, 'main', pick, late, each, links)
+    if (late()) missed.push('the end of the main transcript')
+    const tr = join(t.dir, 'tool-results')
+    if (results && existsSync(tr))
+      for (const f of readdirSync(tr)) {
+        if (late()) { missed.push('some tool-result files'); break }
+        const p = join(tr, f)
+        let text, at
+        try { text = readFileSync(p); at = statSync(p).mtime.toISOString() } catch { continue }
+        if (text.subarray(0, 1024).includes(0)) continue // an image or another binary
+        text = text.toString('utf8')
+        each({ source: `tool-result:${f}`, uuid: null, at, chapter: null, kind: 'result', size: text.length, path: p }, text)
+      }
+    let done = 0
+    for (const s of subs) {
+      if (late()) break
+      await scan(s.file, `subagent:${s.id}`, pick, late, each)
+      if (!late()) done++
     }
-  let done = 0
-  for (const s of subs) {
-    if (late()) break
-    await scan(s.file, `subagent:${s.id}`, m, width, hits, late)
-    if (!late()) done++
+    if (done < subs.length) missed.push(`${subs.length - done} of ${subs.length} subagent transcripts (the oldest)`)
+    return { chapters, ...(missed.length ? { partial: `stopped after ${Math.round(budgetMs / 1000)} s; not searched: ${missed.join(', ')}` } : {}) }
   }
-  if (done < subs.length) missed.push(`${subs.length - done} of ${subs.length} subagent transcripts (the oldest)`)
-  hits.sort((a, b) => String(b.at).localeCompare(String(a.at)))
-  const partial = missed.length ? { partial: `stopped after ${Math.round(budgetMs / 1000)} s; not searched: ${missed.join(', ')}` } : {}
-  return { session, file: t.file, chapters, ...partial, total: hits.length, hits: hits.slice(0, limit) }
+  const viewOf = links => {
+    const { seen, own } = all ? { seen: new Set(), own: new Set() } : links.view()
+    return { visible: d => d.source === 'main' && seen.has(d.uuid), mine: d => d.source === 'main' && own.has(d.uuid) }
+  }
+  const shown = seen => (seen.length ? { visible: seen } : {})
+
+  const soft = async query => {
+    if (!wordsOf(query).length || [t.file, ...subs.map(s => s.file)].reduce((n, f) => n + size(f), 0) > SOFT_BYTES) return
+    const db = openIndex()
+    if (!db) return
+    try {
+      const index = softIndex(db)
+      const links = linksOf(!!file)
+      const got = await read(null, index.add, links)
+      const { visible, mine } = viewOf(links)
+      const { seen, ...r } = index.search(query, { limit: limit ?? 8, width, visible, skip: mine })
+      return { ...base, ...got, ...shown(seen), ...r }
+    } finally { db.close() }
+  }
+  const exact = async () => {
+    const hits = []
+    const links = regex ? linksOf(!!file) : null
+    const got = await read(m, (d, text) => { if (m.test(text)) hits.push({ ...d, text: snip(text, m.first(text), width) }) }, links)
+    hits.sort((a, b) => String(b.at).localeCompare(String(a.at)))
+    if (!links) return { ...base, ...got, total: hits.length, hits: hits.slice(0, limit ?? 8) }
+    const { visible, mine } = viewOf(links)
+    const older = hits.filter(h => !visible(h))
+    const seen = hits.filter(h => visible(h) && !mine(h)).slice(0, 3).map(h => ({ ...h, text: h.text.slice(0, 160) }))
+    return { ...base, ...got, ...shown(seen), total: older.length, hits: older.slice(0, limit ?? 8) }
+  }
+
+  const first = await (regex ? exact() : soft(terms.join(' ')))
+  if (first && (first.hits.length || first.visible || first.partial)) return first
+  // nothing: a pattern is tried as words, and words as exact text (a piece of a longer word, a script with no spaces)
+  const second = await (regex ? soft(terms.join(' ').replace(/\\[a-zA-Z]|[\\^$.*+?()[\]{}|]/g, ' ')) : exact())
+  if (!second?.hits.length && !second?.visible) return first ?? second
+  return regex ? { note: 'No text matches the pattern. These are the closest to its words.', ...second } : second
 }
 
 // one turn in full, with `n` turns each side (same file, by uuid)
@@ -260,20 +350,20 @@ export async function around({ home, session, file: piFile, uuid, n = 2, source 
   return after < 0 ? { session, error: `no turn ${uuid}` } : { session, source, turns }
 }
 
-// CLI: node hooks/recall.mjs <words...> [--regex] [--limit n] [--width n] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]
+// CLI: node hooks/recall.mjs <words...> [--regex] [--limit n] [--width n] [--all] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]
 export async function main(argv, env = process.env, home = homedir()) {
   // words after -- are searched as they are, even ones that look like a flag
   const end = argv.includes('--') ? argv.indexOf('--') : argv.length
   const opts = argv.slice(0, end)
   const opt = (k, d) => (opts.includes(k) ? opts[opts.indexOf(k) + 1] : d)
-  const flags = new Set(['--regex', '--no-subagents', '--no-results'])
+  const flags = new Set(['--regex', '--no-subagents', '--no-results', '--all'])
   const valued = new Set(['--limit', '--width', '--session', '--around', '-n', '--source'])
   const terms = [...opts.filter((a, i, all) => !flags.has(a) && !valued.has(a) && !valued.has(all[i - 1])), ...argv.slice(end + 1)]
   const session = opt('--session', env.CLAUDE_CODE_SESSION_ID)
   if (!session) return { error: 'no session id: pass --session <id>' }
   if (opt('--around')) return around({ home, session, uuid: opt('--around'), n: Number(opt('-n', 2)), source: opt('--source', 'main') })
-  if (!terms.length) return { error: 'usage: recall <words...> [--regex] [--limit n] [--width n] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]' }
-  return recall({ home, session, terms, regex: opts.includes('--regex'), limit: Number(opt('--limit', 20)), width: Number(opt('--width', 600)), subagents: !opts.includes('--no-subagents'), results: !opts.includes('--no-results') })
+  if (!terms.length) return { error: 'usage: recall <words...> [--regex] [--limit n] [--width n] [--all] [--session id] | --around <uuid> [-n k] [--source subagent:<id>]' }
+  return recall({ home, session, terms, regex: opts.includes('--regex'), limit: Number(opt('--limit', 0)) || undefined, all: opts.includes('--all'), width: Number(opt('--width', 600)), subagents: !opts.includes('--no-subagents'), results: !opts.includes('--no-results') })
 }
 
 // argv[1] may be a symlink; import.meta.url never is

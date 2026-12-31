@@ -2,6 +2,8 @@
 
 Date: 2026-12-20. Moved here from peers (`peers recall`, card 2026-11-10 there).
 
+Extended on 2026-12-31: words now get a soft search, `2026-12-31-recall-soft-search.md`. How the transcript is streamed is as below.
+
 ## Problem
 
 A recap is an index. After a fold the model still needs exact details: a command, a path, an id, the user's words. The part files hold what each fold dropped, but not tool results over the transcript cap or subagent runs.

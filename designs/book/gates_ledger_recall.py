@@ -61,13 +61,13 @@ yc = choice('C', 2260, C - 20, 'How are the older folds kept?', 'their DONE line
 Y = max(b4, t2, b6, yc) + 70
 head(Y, '4. Recall: one detail out of gigabytes', 'A recap is an index. An exact command or an error text is in the transcript, and pictures make that file huge.')
 D = Y + 150
-S = [('r1', 'read', '16 MB at a time, as\nraw bytes, whole lines'), ('r2', 'filter', 'does the line hold the\nwords? No: skip'), ('r3', 'parse', 'JSON, only now, and\nonly for that line'), ('r4', 'match', 'all words in one block,\nand not a Recall call'), ('r5', 'answer', 'newest first, 20 hits,\neach with its id')]
+S = [('r1', 'read', '16 MB at a time,\nwhole lines'), ('r2', 'index', 'each text, in pieces, into\na temporary SQLite table'), ('r3', 'spell', 'a rare word also looks\nfor words close to it'), ('r4', 'rank', 'rare words count more,\nand so do my own'), ('r5', 'answer', 'best first, 8 hits. What is\nin view is one short line')]
 for i, (k, t, d) in enumerate(S):
     x = i * 420; box(k, x, D, t, d, width=335, height=135)
     if i: arrow(S[i - 1][0], k)
     if k == 'r2': dot(5, x + 305, D - 24)
-text(0, D + 165, 'It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nA pattern (regex) has no filter: each line is parsed. Measured: 776 MB in 3 s, 12.6 GB in 39 s. When each line was made into text first, 161 s.', 20); mark('D', -24, D - 24)
-yd = choice('D', 2260, D - 20, 'An index, or read it all each time?', 'read it all', 'nothing to build, to store or to repair', 'each search costs the size of the chat', 'an index for each chat: one more thing to keep right', 'answers are often partial', True)
+text(0, D + 165, 'It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nMeasured: 300 MB in 2 to 4 s, 1.5 GB in 9 s. Over 3 GB there is no index: raw bytes, and only a line with all the words is parsed. 12.6 GB took 39 s.', 20); mark('D', -24, D - 24)
+yd = choice('D', 2260, D - 20, 'Keep an index, or make one each time?', 'make it for one search, then drop it', 'nothing to store or to repair', 'each search costs the size of the chat', 'an index kept for each chat: one more thing to keep right', 'a search takes over 10 s in daily use', True)
 
 Y = max(D + 250, yd) + 60
 head(Y, '5. Patterns')
@@ -75,8 +75,14 @@ P = [('Deferred action', 'The tool makes a note, and a safe moment does the work
  ('Send the change, not the state', 'The unsafe writer sends small changes. The safe one holds\nthe state, so what is not named cannot be lost.', 'apply, hooks/ledger.ts'),
  ('Claim check', 'The recap holds a name, the file holds the text.', 'recap, hooks/ladder.ts'),
  ('Fail open', 'A shape we do not know, or an error of ours: the host\'s\nown fold stands. A full chat is worse than a plain fold.', 'plan, hooks/register.tsx'),
- ('Filter before you parse', 'A test on raw bytes throws most lines away. Only what\ncan match becomes text, and then JSON.', 'hooks/recall.mjs')]
+ ('Filter before you parse', 'For a huge chat, a test on raw bytes throws most lines\naway. Only what can match becomes text, and then JSON.', 'exact, hooks/recall.mjs')]
 Y = patterns(Y + 80, P) + 20
-head(Y, '6. Ask yourself', 'The answers are at the end of Tables.')
-text(0, Y + 90, '1. The chat is ten times larger. What breaks first?\n2. The model is down when the chat is full. What is lost?\n3. Why does the model not simply write the new ledger?', 22)
+head(Y, '6. Edge case breakdown')
+edges(Y + 80, [
+ ('The chat is ten times larger. What breaks first?',
+  'Recall. Past 3 GB it goes back to an exact scan: every word must match, and a typo finds nothing. Later it stops at 90 s: one chat of 6.4 GB took 63 s, one of 12.6 GB took 39 s. It reads subagents last, so those are missed first. When the chat file alone is that large, its newest turns are missed too, for it reads from the start. It says so. I would keep an index on the disk, and read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
+ ('The model is down when the chat is full. What is lost?',
+  'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user must wait until the model is back, or pick another one.'),
+ ('Why does the model not simply write the new ledger?',
+  'It did, before. Each fold had to copy the whole list, and one day a model wrote "all rules in the earlier recap still stand" in place of the rules. A change that is not sent now means "as before".')])
 done()

@@ -30,7 +30,7 @@ mark('A', 1760, W + 252)
 arrow('mo', 'fold'); arrow('ga', 'fold'); arrow('he', 'fold'); arrow('ho', 'fold')
 shape('files', 'folder', 1880, W + 240, 'part files', width=180, height=120); arrow('fil', 'files'); text(1850, W + 380, 'A folder for each\nchat, a file for\neach fold.', 18)
 shape('tr', 'notebook', 740, end + 90, 'the transcript'); text(700, end + 245, 'The host writes every\nturn here. A fold does\nnot touch it.', 18)
-r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'each text or call that has them all')], w=870, a=170, b=440)
+r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'the texts and calls closest to them')], w=870, a=170, b=440)
 arrow('tr', 'rc')
 shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads the turns that go.\nAsked for 500 words at\nmost. In pi, the median fold:\n71,000 tokens in, 1,900 out.', 18)
 

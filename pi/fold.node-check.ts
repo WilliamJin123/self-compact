@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { around, recall } from "../hooks/recall.mjs";
+import { keepAnswers } from "../hooks/recall-tool.ts";
 import { causeOf, isState, plain, promptFor, recallText, shapeFold } from "./fold.ts";
 
 const OUT = `LEDGER:
@@ -70,7 +71,9 @@ test("the prompt names the ledger, earlier DONE, the why and the user's /compact
 		parts: one.state.parts,
 		why: "Why this fold: test",
 		asked: "focus on the API",
+		searches: keepAnswers([{ words: "jira comment" }]),
 	});
+	assert.match(p, /search its own older text \(Recall\) for:\n- jira comment\n/);
 	assert.match(p, /\[U1\] rule: "use pnpm, never npm"/);
 	assert.match(p, /Earlier folds' DONE lines \(saved already, never copy\):\nDONE:\n- a1b2c3d/);
 	assert.match(p, /Why this fold: test/);
@@ -106,22 +109,24 @@ test("the cause: our own folds by name, pi's by its reason", () => {
 	);
 });
 
-test("Recall reads a pi session: folds, recaps, notices, subagents; its own calls are skipped", async () => {
+test("Recall reads a pi session: folds, recaps, notices, subagents, what is in view; its own calls are skipped", async () => {
 	const dir = mkdtempSync(join(tmpdir(), "recall-pi-"));
 	const file = join(dir, "2026_s1.jsonl");
 	const msg = (id: string, message: object) => ({ type: "message", id, timestamp: `2026-12-22T10:00:0${id.slice(1)}.000Z`, message });
 	const save = (f: string, l: object[]) => writeFileSync(f, `${l.map((x) => JSON.stringify(x)).join("\n")}\n`);
-	save(file, [
+	let up: string | null = null;
+	const linked = (l: { id: string }[]) => l.map((x) => { const y = { ...x, parentId: up }; up = x.id; return y; });
+	save(file, linked([
 		{ type: "session", id: "s1" },
 		{ type: "custom", customType: "self-compact-said", id: "e0", data: { text: "the key is blue-7" } },
 		msg("e1", { role: "user", content: [{ type: "text", text: "the key is blue-7" }] }),
 		msg("e2", { role: "assistant", content: [{ type: "text", text: "ok" }, { type: "toolCall", name: "bash", arguments: { command: "echo blue-7 --file x" } }] }),
 		msg("e3", { role: "toolResult", toolName: "bash", content: [{ type: "text", text: "blue-7" }] }),
-		{ type: "compaction", id: "e4", timestamp: "2026-12-22T10:00:04.000Z", summary: "recap: blue-7" },
+		{ type: "compaction", id: "e4", timestamp: "2026-12-22T10:00:04.000Z", summary: "recap: blue-7", firstKeptEntryId: "e3" },
 		msg("e5", { role: "assistant", content: [{ type: "toolCall", name: "Recall", arguments: { words: "blue-7" } }] }),
 		msg("e6", { role: "toolResult", toolName: "Recall", content: [{ type: "text", text: "blue-7" }] }),
 		{ type: "custom_message", id: "e7", timestamp: "2026-12-22T10:00:07.000Z", content: "job blue-7 ended" },
-	]);
+	]));
 	mkdirSync(join(dir, "s1"));
 	save(join(dir, "s1", "sub.jsonl"), [msg("e8", { role: "assistant", content: [{ type: "text", text: "saw blue-7" }] })]);
 	try {
@@ -129,8 +134,10 @@ test("Recall reads a pi session: folds, recaps, notices, subagents; its own call
 		const r = await recall({ ...at, terms: ["BLUE-7"] });
 		assert.deepEqual(
 			r.hits?.map((h) => `${h.source} ${h.uuid} ${h.kind} ${h.chapter}`),
-			["subagent:sub e8 assistant 0", "main e7 notice 1", "main e4 summary 1", "main e3 result 0", "main e2 tool:bash 0", "main e1 user 0"],
+			["main e1 user 0", "subagent:sub e8 assistant 0", "main e2 tool:bash 0"],
 		);
+		// after the compaction, the recap itself, and e3, which it kept
+		assert.deepEqual(r.visible?.map((h) => h.uuid).sort(), ["e3", "e4", "e7"]);
 		assert.deepEqual((await recall({ ...at, terms: ["--file", "x"] })).hits?.map((h) => h.uuid), ["e2"]);
 		assert.deepEqual((await around({ ...at, uuid: "e3", n: 1 })).turns?.map((t) => t.uuid), ["e2", "e3", "e4"]);
 		assert.deepEqual((await around({ ...at, uuid: "e8", source: "subagent:sub" })).turns?.map((t) => t.uuid), ["e8"]);

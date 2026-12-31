@@ -17,7 +17,7 @@ import {
   SCHEMA,
   TOOL,
 } from "./when-done.ts";
-import { RECALL, RECALL_DESCRIPTION, RECALL_SCHEMA, type RecallInput, recallArgv } from "./recall-tool.ts";
+import { keepAnswers, RECALL, RECALL_DESCRIPTION, RECALL_SCHEMA, type RecallInput, recallArgv } from "./recall-tool.ts";
 
 export { tokens };
 
@@ -77,8 +77,9 @@ export const cutAt = (ms: readonly SessionMessage[], room: number) => {
   return best;
 };
 
-export const told = (asked?: string, prior?: string, ledger?: string) =>
+export const told = (asked?: string, prior?: string, ledger?: string, searches?: string) =>
   (asked ? `${asked}\n\n${FOCUS}` : FOCUS) +
+  (searches ? `\n\n${searches}` : "") +
   (ledger ? `\n\n${ledger}` : "") +
   (prior ? `\n\nThe earlier recap, from the system prompt (not in the messages):\n${prior}` : "");
 
@@ -264,7 +265,7 @@ export const register: Register = (on, options) => {
     // A throw here would skip the hook, and the host then says that no hook answered: every fault is a result.
     if (!off && isRecall(e.tool)) {
       try {
-        const argv = recallArgv(e as unknown as RecallInput, await $.session.id());
+        const argv = recallArgv(e as unknown as RecallInput, await $.session.id(), e.agentId !== undefined);
         if (typeof argv === "string") return { result: argv, isError: true };
         // above recall.mjs's own 90 s budget, which returns what it found
         const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], {
@@ -373,7 +374,8 @@ export const register: Register = (on, options) => {
     const prior = saved ? saved.recap : (await $.state.get(RECAP)).value;
     // No ledger yet: a recap from before it gives its RULES lines as rules.
     const ledger = saved ? saved.ledger : ((await $.state.get(LEDGER)).value ?? seed(prior));
-    const instructions = told(e.instructions, prior, forPrompt(ledger));
+    const searches = keepAnswers(e.messages.flatMap((m) => m.toolUses ?? []).flatMap((u) => (isRecall(u.tool) ? [u.input] : [])));
+    const instructions = told(e.instructions, prior, forPrompt(ledger), searches);
     // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
     if (e.trigger === "precompute") return next({ ...e, instructions });
     const why = causeOf(e.trigger, cause);

@@ -71,9 +71,9 @@
       "strokeWidth": 1,
       "text": "Self-compact:     Main diagram     Gates, ledger, Recall     Tables          Before: Engine     Next: LLM gateway",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 2082668348,
+      "versionNonce": 1280327315,
       "verticalAlign": "top"
     },
     {
@@ -108,9 +108,9 @@
       "strokeWidth": 1,
       "text": "self-compact: tables",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1303948672,
+      "versionNonce": 689679582,
       "verticalAlign": "top"
     },
     {
@@ -145,9 +145,9 @@
       "strokeWidth": 1,
       "text": "To look things up. The pictures are on the other pages.",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1336869628,
+      "versionNonce": 859424172,
       "verticalAlign": "top"
     },
     {
@@ -182,9 +182,9 @@
       "strokeWidth": 1,
       "text": "States",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 602232387,
+      "versionNonce": 848798801,
       "verticalAlign": "top"
     },
     {
@@ -219,9 +219,9 @@
       "strokeWidth": 1,
       "text": "from",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1429683314,
+      "versionNonce": 749074778,
       "verticalAlign": "top"
     },
     {
@@ -256,9 +256,9 @@
       "strokeWidth": 1,
       "text": "to",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1542103898,
+      "versionNonce": 163853103,
       "verticalAlign": "top"
     },
     {
@@ -293,9 +293,9 @@
       "strokeWidth": 1,
       "text": "when",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 2135184611,
+      "versionNonce": 1035040305,
       "verticalAlign": "top"
     },
     {
@@ -336,9 +336,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 2082327985
+      "versionNonce": 1397322958
     },
     {
       "id": "t8",
@@ -372,9 +372,9 @@
       "strokeWidth": 1,
       "text": "a wish to fold",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1658658243,
+      "versionNonce": 37493721,
       "verticalAlign": "top"
     },
     {
@@ -409,9 +409,9 @@
       "strokeWidth": 1,
       "text": "pending",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 542151549,
+      "versionNonce": 1412377098,
       "verticalAlign": "top"
     },
     {
@@ -446,9 +446,9 @@
       "strokeWidth": 1,
       "text": "the tool said yes",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 987965680,
+      "versionNonce": 316206985,
       "verticalAlign": "top"
     },
     {
@@ -483,9 +483,9 @@
       "strokeWidth": 1,
       "text": "pending",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 283602452,
+      "versionNonce": 1009900789,
       "verticalAlign": "top"
     },
     {
@@ -520,9 +520,9 @@
       "strokeWidth": 1,
       "text": "folds",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 300833143,
+      "versionNonce": 892186935,
       "verticalAlign": "top"
     },
     {
@@ -557,9 +557,9 @@
       "strokeWidth": 1,
       "text": "the same turn ends with an answer",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 968980081,
+      "versionNonce": 158892032,
       "verticalAlign": "top"
     },
     {
@@ -594,9 +594,9 @@
       "strokeWidth": 1,
       "text": "pending",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 907344188,
+      "versionNonce": 2053645452,
       "verticalAlign": "top"
     },
     {
@@ -631,9 +631,9 @@
       "strokeWidth": 1,
       "text": "gone",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 337026757,
+      "versionNonce": 321699264,
       "verticalAlign": "top"
     },
     {
@@ -668,9 +668,9 @@
       "strokeWidth": 1,
       "text": "the turn failed or was stopped, or a new prompt came",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 542717193,
+      "versionNonce": 923487164,
       "verticalAlign": "top"
     },
     {
@@ -705,9 +705,9 @@
       "strokeWidth": 1,
       "text": "an entry",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 2005354119,
+      "versionNonce": 845665068,
       "verticalAlign": "top"
     },
     {
@@ -742,9 +742,9 @@
       "strokeWidth": 1,
       "text": "open",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1679379047,
+      "versionNonce": 2005072869,
       "verticalAlign": "top"
     },
     {
@@ -779,9 +779,9 @@
       "strokeWidth": 1,
       "text": "its quote is in the user's words",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1377240195,
+      "versionNonce": 1864632917,
       "verticalAlign": "top"
     },
     {
@@ -816,9 +816,9 @@
       "strokeWidth": 1,
       "text": "open",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 886741765,
+      "versionNonce": 50045748,
       "verticalAlign": "top"
     },
     {
@@ -853,9 +853,9 @@
       "strokeWidth": 1,
       "text": "closed",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 681216924,
+      "versionNonce": 259454661,
       "verticalAlign": "top"
     },
     {
@@ -890,9 +890,9 @@
       "strokeWidth": 1,
       "text": "a line with its id. A rule, a decision: the user's words too",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1483680392,
+      "versionNonce": 733689676,
       "verticalAlign": "top"
     },
     {
@@ -927,9 +927,9 @@
       "strokeWidth": 1,
       "text": "open",
       "textAlign": "left",
-      "updated": 1798745039954,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1170960746,
+      "versionNonce": 474399089,
       "verticalAlign": "top"
     },
     {
@@ -964,9 +964,9 @@
       "strokeWidth": 1,
       "text": "dropped",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 542478203,
+      "versionNonce": 662336033,
       "verticalAlign": "top"
     },
     {
@@ -1001,9 +1001,9 @@
       "strokeWidth": 1,
       "text": "over the cap. Never a rule",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 10140362,
+      "versionNonce": 807820310,
       "verticalAlign": "top"
     },
     {
@@ -1038,9 +1038,9 @@
       "strokeWidth": 1,
       "text": "from",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 261974878,
+      "versionNonce": 579110507,
       "verticalAlign": "top"
     },
     {
@@ -1075,9 +1075,9 @@
       "strokeWidth": 1,
       "text": "to",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745420,
       "version": 1,
-      "versionNonce": 1857464003,
+      "versionNonce": 2015828949,
       "verticalAlign": "top"
     },
     {
@@ -1112,9 +1112,9 @@
       "strokeWidth": 1,
       "text": "when",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1507873649,
+      "versionNonce": 901776606,
       "verticalAlign": "top"
     },
     {
@@ -1155,9 +1155,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 570915114
+      "versionNonce": 837736696
     },
     {
       "id": "t30",
@@ -1191,9 +1191,9 @@
       "strokeWidth": 1,
       "text": "a fold's DONE lines",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 489703885,
+      "versionNonce": 1006657392,
       "verticalAlign": "top"
     },
     {
@@ -1228,9 +1228,9 @@
       "strokeWidth": 1,
       "text": "this fold",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1084609023,
+      "versionNonce": 1668740829,
       "verticalAlign": "top"
     },
     {
@@ -1265,9 +1265,9 @@
       "strokeWidth": 1,
       "text": "the model just wrote them",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1304622624,
+      "versionNonce": 468127113,
       "verticalAlign": "top"
     },
     {
@@ -1302,9 +1302,9 @@
       "strokeWidth": 1,
       "text": "this fold",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 463846957,
+      "versionNonce": 2034670595,
       "verticalAlign": "top"
     },
     {
@@ -1339,9 +1339,9 @@
       "strokeWidth": 1,
       "text": "earlier fold",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1811137915,
+      "versionNonce": 237654745,
       "verticalAlign": "top"
     },
     {
@@ -1376,9 +1376,9 @@
       "strokeWidth": 1,
       "text": "the next fold copies them",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1923119877,
+      "versionNonce": 103370210,
       "verticalAlign": "top"
     },
     {
@@ -1413,9 +1413,9 @@
       "strokeWidth": 1,
       "text": "earlier fold",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 716968295,
+      "versionNonce": 1893840625,
       "verticalAlign": "top"
     },
     {
@@ -1450,9 +1450,9 @@
       "strokeWidth": 1,
       "text": "only a file",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1302660651,
+      "versionNonce": 1835006263,
       "verticalAlign": "top"
     },
     {
@@ -1487,9 +1487,9 @@
       "strokeWidth": 1,
       "text": "more than 8 of them, or 6,000 tokens",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1980486434,
+      "versionNonce": 389761557,
       "verticalAlign": "top"
     },
     {
@@ -1524,9 +1524,9 @@
       "strokeWidth": 1,
       "text": "a notice after closed work",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1077179895,
+      "versionNonce": 1099059319,
       "verticalAlign": "top"
     },
     {
@@ -1561,9 +1561,9 @@
       "strokeWidth": 1,
       "text": "held",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1052389137,
+      "versionNonce": 1003759066,
       "verticalAlign": "top"
     },
     {
@@ -1598,9 +1598,9 @@
       "strokeWidth": 1,
       "text": "Claude Code says: a background command passed.\nIt would wake the model for nothing",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1932117019,
+      "versionNonce": 805389460,
       "verticalAlign": "top"
     },
     {
@@ -1635,9 +1635,9 @@
       "strokeWidth": 1,
       "text": "held",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 832492024,
+      "versionNonce": 2054995683,
       "verticalAlign": "top"
     },
     {
@@ -1672,9 +1672,9 @@
       "strokeWidth": 1,
       "text": "told",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1530904115,
+      "versionNonce": 1440074559,
       "verticalAlign": "top"
     },
     {
@@ -1709,9 +1709,9 @@
       "strokeWidth": 1,
       "text": "with the next prompt, or a notice that wakes the model",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 846313649,
+      "versionNonce": 1005048360,
       "verticalAlign": "top"
     },
     {
@@ -1746,9 +1746,9 @@
       "strokeWidth": 1,
       "text": "Settings",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 230909897,
+      "versionNonce": 1713270800,
       "verticalAlign": "top"
     },
     {
@@ -1783,9 +1783,9 @@
       "strokeWidth": 1,
       "text": "The right side is fixed in the code.",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 695849773,
+      "versionNonce": 271260571,
       "verticalAlign": "top"
     },
     {
@@ -1820,9 +1820,9 @@
       "strokeWidth": 1,
       "text": "name",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 136205913,
+      "versionNonce": 99508199,
       "verticalAlign": "top"
     },
     {
@@ -1857,9 +1857,9 @@
       "strokeWidth": 1,
       "text": "default",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 920038703,
+      "versionNonce": 1203821220,
       "verticalAlign": "top"
     },
     {
@@ -1894,9 +1894,9 @@
       "strokeWidth": 1,
       "text": "what it does",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 504503873,
+      "versionNonce": 1301493023,
       "verticalAlign": "top"
     },
     {
@@ -1937,9 +1937,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1935393975
+      "versionNonce": 397674811
     },
     {
       "id": "t51",
@@ -1973,9 +1973,9 @@
       "strokeWidth": 1,
       "text": "hardGateTokens",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 622894736,
+      "versionNonce": 170826137,
       "verticalAlign": "top"
     },
     {
@@ -2010,9 +2010,9 @@
       "strokeWidth": 1,
       "text": "215k, here 220k",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1682585444,
+      "versionNonce": 1265646698,
       "verticalAlign": "top"
     },
     {
@@ -2047,9 +2047,9 @@
       "strokeWidth": 1,
       "text": "Past this a turn end folds. 0: never",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1393888548,
+      "versionNonce": 1480177202,
       "verticalAlign": "top"
     },
     {
@@ -2084,9 +2084,9 @@
       "strokeWidth": 1,
       "text": "floorTokens",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1681931430,
+      "versionNonce": 1111796898,
       "verticalAlign": "top"
     },
     {
@@ -2121,9 +2121,9 @@
       "strokeWidth": 1,
       "text": "75k",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1575475413,
+      "versionNonce": 1283944877,
       "verticalAlign": "top"
     },
     {
@@ -2158,9 +2158,9 @@
       "strokeWidth": 1,
       "text": "Under this the tool says no",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1211834851,
+      "versionNonce": 593044059,
       "verticalAlign": "top"
     },
     {
@@ -2195,9 +2195,9 @@
       "strokeWidth": 1,
       "text": "remindAfter",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1945538252,
+      "versionNonce": 2093406758,
       "verticalAlign": "top"
     },
     {
@@ -2232,9 +2232,9 @@
       "strokeWidth": 1,
       "text": "git push",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1037054476,
+      "versionNonce": 407888271,
       "verticalAlign": "top"
     },
     {
@@ -2269,9 +2269,9 @@
       "strokeWidth": 1,
       "text": "After it, one line asks: is the work closed?",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1703647063,
+      "versionNonce": 1669785358,
       "verticalAlign": "top"
     },
     {
@@ -2306,9 +2306,9 @@
       "strokeWidth": 1,
       "text": "summaryModel",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1260096550,
+      "versionNonce": 1846304811,
       "verticalAlign": "top"
     },
     {
@@ -2343,9 +2343,9 @@
       "strokeWidth": 1,
       "text": "the chat's own",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 2064416427,
+      "versionNonce": 1105249944,
       "verticalAlign": "top"
     },
     {
@@ -2380,9 +2380,9 @@
       "strokeWidth": 1,
       "text": "pi: the model that writes the recap",
       "textAlign": "left",
-      "updated": 1798745039955,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1669731495,
+      "versionNonce": 1508851948,
       "verticalAlign": "top"
     },
     {
@@ -2417,9 +2417,9 @@
       "strokeWidth": 1,
       "text": "ladder",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 485342216,
+      "versionNonce": 1689611769,
       "verticalAlign": "top"
     },
     {
@@ -2454,9 +2454,9 @@
       "strokeWidth": 1,
       "text": "on",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 564765629,
+      "versionNonce": 134889578,
       "verticalAlign": "top"
     },
     {
@@ -2491,9 +2491,9 @@
       "strokeWidth": 1,
       "text": "Keep earlier folds and files. Else only the last recap",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 300219481,
+      "versionNonce": 1837945858,
       "verticalAlign": "top"
     },
     {
@@ -2528,9 +2528,9 @@
       "strokeWidth": 1,
       "text": "partsDir",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 641925164,
+      "versionNonce": 1624517642,
       "verticalAlign": "top"
     },
     {
@@ -2565,9 +2565,9 @@
       "strokeWidth": 1,
       "text": "home folder",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1392826057,
+      "versionNonce": 966447465,
       "verticalAlign": "top"
     },
     {
@@ -2602,9 +2602,9 @@
       "strokeWidth": 1,
       "text": "pi: where part files go. Else COMPACT_PARTS_DIR",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 996586652,
+      "versionNonce": 1485650947,
       "verticalAlign": "top"
     },
     {
@@ -2639,9 +2639,9 @@
       "strokeWidth": 1,
       "text": "fixed",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 507483116,
+      "versionNonce": 761038232,
       "verticalAlign": "top"
     },
     {
@@ -2676,9 +2676,9 @@
       "strokeWidth": 1,
       "text": "now",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 802401301,
+      "versionNonce": 1402861644,
       "verticalAlign": "top"
     },
     {
@@ -2713,9 +2713,9 @@
       "strokeWidth": 1,
       "text": "",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1610207196,
+      "versionNonce": 243414752,
       "verticalAlign": "top"
     },
     {
@@ -2756,9 +2756,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 519913949
+      "versionNonce": 277373339
     },
     {
       "id": "t73",
@@ -2792,9 +2792,9 @@
       "strokeWidth": 1,
       "text": "the gate, of the window",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745421,
       "version": 1,
-      "versionNonce": 1950807402,
+      "versionNonce": 331685659,
       "verticalAlign": "top"
     },
     {
@@ -2829,9 +2829,9 @@
       "strokeWidth": 1,
       "text": "90%",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1153663836,
+      "versionNonce": 1363948196,
       "verticalAlign": "top"
     },
     {
@@ -2866,9 +2866,9 @@
       "strokeWidth": 1,
       "text": "So a small model has a gate too",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 724475447,
+      "versionNonce": 94509966,
       "verticalAlign": "top"
     },
     {
@@ -2903,9 +2903,9 @@
       "strokeWidth": 1,
       "text": "the ledger",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1150438998,
+      "versionNonce": 911691205,
       "verticalAlign": "top"
     },
     {
@@ -2940,9 +2940,9 @@
       "strokeWidth": 1,
       "text": "3,000 tokens",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1269838152,
+      "versionNonce": 1331089657,
       "verticalAlign": "top"
     },
     {
@@ -2977,9 +2977,9 @@
       "strokeWidth": 1,
       "text": "Half of it is for asks and decisions",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1613540318,
+      "versionNonce": 689627552,
       "verticalAlign": "top"
     },
     {
@@ -3014,9 +3014,9 @@
       "strokeWidth": 1,
       "text": "earlier folds",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 4916530,
+      "versionNonce": 1161305158,
       "verticalAlign": "top"
     },
     {
@@ -3051,9 +3051,9 @@
       "strokeWidth": 1,
       "text": "8, 6,000 tokens",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 571926155,
+      "versionNonce": 468963311,
       "verticalAlign": "top"
     },
     {
@@ -3088,9 +3088,9 @@
       "strokeWidth": 1,
       "text": "Then the older half goes",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 2012247723,
+      "versionNonce": 289762719,
       "verticalAlign": "top"
     },
     {
@@ -3125,9 +3125,9 @@
       "strokeWidth": 1,
       "text": "what stays, and the summary",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 175590079,
+      "versionNonce": 488911919,
       "verticalAlign": "top"
     },
     {
@@ -3162,9 +3162,9 @@
       "strokeWidth": 1,
       "text": "8,000 tokens",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 851577502,
+      "versionNonce": 1547934368,
       "verticalAlign": "top"
     },
     {
@@ -3199,9 +3199,9 @@
       "strokeWidth": 1,
       "text": "Claude Code. What stays: a tenth of the chat",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1096595699,
+      "versionNonce": 466764213,
       "verticalAlign": "top"
     },
     {
@@ -3236,9 +3236,9 @@
       "strokeWidth": 1,
       "text": "a recap call in pi",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 187079921,
+      "versionNonce": 153808029,
       "verticalAlign": "top"
     },
     {
@@ -3273,9 +3273,9 @@
       "strokeWidth": 1,
       "text": "5 min",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1428975166,
+      "versionNonce": 1557116828,
       "verticalAlign": "top"
     },
     {
@@ -3310,9 +3310,9 @@
       "strokeWidth": 1,
       "text": "Then pi writes its own summary",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 222470054,
+      "versionNonce": 169212351,
       "verticalAlign": "top"
     },
     {
@@ -3347,9 +3347,9 @@
       "strokeWidth": 1,
       "text": "Recall",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1226074146,
+      "versionNonce": 615084772,
       "verticalAlign": "top"
     },
     {
@@ -3357,7 +3357,7 @@
       "type": "text",
       "x": 1820,
       "y": 838,
-      "width": 146,
+      "width": 134,
       "height": 25,
       "angle": 0,
       "autoResize": true,
@@ -3375,18 +3375,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "90 s, 20 hits",
+      "originalText": "90 s, 8 hits",
       "roughness": 1,
       "roundness": null,
       "seed": 1306036402,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "90 s, 20 hits",
+      "text": "90 s, 8 hits",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1247182876,
+      "versionNonce": 1937346235,
       "verticalAlign": "top"
     },
     {
@@ -3421,9 +3421,9 @@
       "strokeWidth": 1,
       "text": "of 600 letters each. More with \"limit\"",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1900190436,
+      "versionNonce": 489220501,
       "verticalAlign": "top"
     },
     {
@@ -3458,9 +3458,9 @@
       "strokeWidth": 1,
       "text": "a token",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 205080942,
+      "versionNonce": 3031516,
       "verticalAlign": "top"
     },
     {
@@ -3495,9 +3495,9 @@
       "strokeWidth": 1,
       "text": "3.5 letters",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1360499800,
+      "versionNonce": 1586533255,
       "verticalAlign": "top"
     },
     {
@@ -3532,9 +3532,9 @@
       "strokeWidth": 1,
       "text": "Our guess. The gate uses the real count",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1133493053,
+      "versionNonce": 1180340017,
       "verticalAlign": "top"
     },
     {
@@ -3569,9 +3569,9 @@
       "strokeWidth": 1,
       "text": "Code, and tools",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1659383520,
+      "versionNonce": 1920947925,
       "verticalAlign": "top"
     },
     {
@@ -3606,9 +3606,9 @@
       "strokeWidth": 1,
       "text": "file",
       "textAlign": "left",
-      "updated": 1798745039956,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 133807437,
+      "versionNonce": 1836853170,
       "verticalAlign": "top"
     },
     {
@@ -3643,9 +3643,9 @@
       "strokeWidth": 1,
       "text": "what it holds",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1289670483,
+      "versionNonce": 439158538,
       "verticalAlign": "top"
     },
     {
@@ -3686,9 +3686,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 278847415
+      "versionNonce": 104539106
     },
     {
       "id": "t98",
@@ -3722,9 +3722,9 @@
       "strokeWidth": 1,
       "text": "hooks/when-done.ts",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1928213341,
+      "versionNonce": 284800793,
       "verticalAlign": "top"
     },
     {
@@ -3759,9 +3759,9 @@
       "strokeWidth": 1,
       "text": "The gates, the tool's text, what starts after a fold",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 905334191,
+      "versionNonce": 1623706604,
       "verticalAlign": "top"
     },
     {
@@ -3796,9 +3796,9 @@
       "strokeWidth": 1,
       "text": "hooks/ledger.ts",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 974427642,
+      "versionNonce": 729860279,
       "verticalAlign": "top"
     },
     {
@@ -3833,9 +3833,9 @@
       "strokeWidth": 1,
       "text": "The ledger: read changes, check, apply, show",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 780287810,
+      "versionNonce": 1648909138,
       "verticalAlign": "top"
     },
     {
@@ -3870,9 +3870,9 @@
       "strokeWidth": 1,
       "text": "hooks/ladder.ts",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 690524539,
+      "versionNonce": 933481468,
       "verticalAlign": "top"
     },
     {
@@ -3907,9 +3907,9 @@
       "strokeWidth": 1,
       "text": "The recap, the earlier folds, their cap",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 47634186,
+      "versionNonce": 1011881939,
       "verticalAlign": "top"
     },
     {
@@ -3917,7 +3917,7 @@
       "type": "text",
       "x": 0,
       "y": 1180,
-      "width": 179,
+      "width": 291,
       "height": 25,
       "angle": 0,
       "autoResize": true,
@@ -3935,18 +3935,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "hooks/recall.mjs",
+      "originalText": "hooks/recall.mjs, soft.mjs",
       "roughness": 1,
       "roundness": null,
       "seed": 1133667152,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "hooks/recall.mjs",
+      "text": "hooks/recall.mjs, soft.mjs",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 1757905286,
+      "versionNonce": 20610069,
       "verticalAlign": "top"
     },
     {
@@ -3954,7 +3954,7 @@
       "type": "text",
       "x": 430,
       "y": 1180,
-      "width": 325,
+      "width": 470,
       "height": 25,
       "angle": 0,
       "autoResize": true,
@@ -3972,18 +3972,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "The search, also from a shell",
+      "originalText": "The search, also from a shell. The ranking",
       "roughness": 1,
       "roundness": null,
       "seed": 1940668663,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "The search, also from a shell",
+      "text": "The search, also from a shell. The ranking",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 235232456,
+      "versionNonce": 324914780,
       "verticalAlign": "top"
     },
     {
@@ -4018,9 +4018,9 @@
       "strokeWidth": 1,
       "text": "hooks/register.tsx",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 109175744,
+      "versionNonce": 1738449899,
       "verticalAlign": "top"
     },
     {
@@ -4055,9 +4055,9 @@
       "strokeWidth": 1,
       "text": "Claude Code: every hook",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 643188573,
+      "versionNonce": 180892668,
       "verticalAlign": "top"
     },
     {
@@ -4092,9 +4092,9 @@
       "strokeWidth": 1,
       "text": "pi/main.ts, pi/fold.ts",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745422,
       "version": 1,
-      "versionNonce": 978629173,
+      "versionNonce": 507630566,
       "verticalAlign": "top"
     },
     {
@@ -4129,9 +4129,9 @@
       "strokeWidth": 1,
       "text": "pi: every hook, and its prompt",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 198463023,
+      "versionNonce": 404535065,
       "verticalAlign": "top"
     },
     {
@@ -4166,9 +4166,9 @@
       "strokeWidth": 1,
       "text": "pi/index.ts",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 2074683540,
+      "versionNonce": 1714097344,
       "verticalAlign": "top"
     },
     {
@@ -4203,9 +4203,9 @@
       "strokeWidth": 1,
       "text": "Loads new code at the next turn, with no restart",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1104667747,
+      "versionNonce": 95659511,
       "verticalAlign": "top"
     },
     {
@@ -4240,9 +4240,9 @@
       "strokeWidth": 1,
       "text": "tool",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1232203238,
+      "versionNonce": 82278606,
       "verticalAlign": "top"
     },
     {
@@ -4277,9 +4277,9 @@
       "strokeWidth": 1,
       "text": "what it does",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1434986426,
+      "versionNonce": 480737083,
       "verticalAlign": "top"
     },
     {
@@ -4320,9 +4320,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1709104114
+      "versionNonce": 172757796
     },
     {
       "id": "t115",
@@ -4356,9 +4356,9 @@
       "strokeWidth": 1,
       "text": "CompactWhenDone(why, keep, next)",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 744821816,
+      "versionNonce": 1963628250,
       "verticalAlign": "top"
     },
     {
@@ -4393,9 +4393,9 @@
       "strokeWidth": 1,
       "text": "Fold at the end of this turn",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1577287983,
+      "versionNonce": 1916534690,
       "verticalAlign": "top"
     },
     {
@@ -4430,9 +4430,9 @@
       "strokeWidth": 1,
       "text": "Recall(words)",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 967445143,
+      "versionNonce": 649738819,
       "verticalAlign": "top"
     },
     {
@@ -4440,7 +4440,7 @@
       "type": "text",
       "x": 1840,
       "y": 1112,
-      "width": 493,
+      "width": 549,
       "height": 25,
       "angle": 0,
       "autoResize": true,
@@ -4458,18 +4458,18 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "Each text, call or result with all the words",
+      "originalText": "The texts, calls and results closest to the words",
       "roughness": 1,
       "roundness": null,
       "seed": 521162013,
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "Each text, call or result with all the words",
+      "text": "The texts, calls and results closest to the words",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 2146192688,
+      "versionNonce": 869425102,
       "verticalAlign": "top"
     },
     {
@@ -4504,9 +4504,9 @@
       "strokeWidth": 1,
       "text": "Recall(around: id)",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1486501949,
+      "versionNonce": 831170889,
       "verticalAlign": "top"
     },
     {
@@ -4541,9 +4541,9 @@
       "strokeWidth": 1,
       "text": "One turn in full, and 2 on each side",
       "textAlign": "left",
-      "updated": 1798745039957,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 171229274,
+      "versionNonce": 661405002,
       "verticalAlign": "top"
     },
     {
@@ -4578,9 +4578,9 @@
       "strokeWidth": 1,
       "text": "folds.jsonl",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 989945811,
+      "versionNonce": 287025679,
       "verticalAlign": "top"
     },
     {
@@ -4615,9 +4615,9 @@
       "strokeWidth": 1,
       "text": "A line for each fold: when, why, how large, which file",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1951384458,
+      "versionNonce": 604821540,
       "verticalAlign": "top"
     },
     {
@@ -4652,9 +4652,9 @@
       "strokeWidth": 1,
       "text": "node pi/live.mjs",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1106555165,
+      "versionNonce": 1088583915,
       "verticalAlign": "top"
     },
     {
@@ -4689,9 +4689,9 @@
       "strokeWidth": 1,
       "text": "8 checks in a real pi. About 20 small calls",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1956972162,
+      "versionNonce": 1033163698,
       "verticalAlign": "top"
     },
     {
@@ -4726,9 +4726,9 @@
       "strokeWidth": 1,
       "text": "When something fails",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 230163313,
+      "versionNonce": 982074767,
       "verticalAlign": "top"
     },
     {
@@ -4763,9 +4763,9 @@
       "strokeWidth": 1,
       "text": "what",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1931593236,
+      "versionNonce": 286098220,
       "verticalAlign": "top"
     },
     {
@@ -4800,9 +4800,9 @@
       "strokeWidth": 1,
       "text": "then",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 778632865,
+      "versionNonce": 1825651854,
       "verticalAlign": "top"
     },
     {
@@ -4843,9 +4843,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 340161682
+      "versionNonce": 1545988675
     },
     {
       "id": "t129",
@@ -4879,9 +4879,9 @@
       "strokeWidth": 1,
       "text": "The summary call, Claude Code",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1500567494,
+      "versionNonce": 1033748250,
       "verticalAlign": "top"
     },
     {
@@ -4916,9 +4916,9 @@
       "strokeWidth": 1,
       "text": "No fold. Past the gate, the next turn end tries again",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1574406945,
+      "versionNonce": 1290299994,
       "verticalAlign": "top"
     },
     {
@@ -4953,9 +4953,9 @@
       "strokeWidth": 1,
       "text": "The summary call, pi",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 475982129,
+      "versionNonce": 584746151,
       "verticalAlign": "top"
     },
     {
@@ -4990,9 +4990,9 @@
       "strokeWidth": 1,
       "text": "pi writes its own, with no ledger in it. Our next fold takes\nthe ledger from our last one, so it is back",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 2125820542,
+      "versionNonce": 433886447,
       "verticalAlign": "top"
     },
     {
@@ -5027,9 +5027,9 @@
       "strokeWidth": 1,
       "text": "A summary with no ledger lines",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1984547369,
+      "versionNonce": 201263201,
       "verticalAlign": "top"
     },
     {
@@ -5064,9 +5064,9 @@
       "strokeWidth": 1,
       "text": "Every entry stays",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 2125306092,
+      "versionNonce": 775822200,
       "verticalAlign": "top"
     },
     {
@@ -5101,9 +5101,9 @@
       "strokeWidth": 1,
       "text": "The part file",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 884525944,
+      "versionNonce": 394016101,
       "verticalAlign": "top"
     },
     {
@@ -5138,9 +5138,9 @@
       "strokeWidth": 1,
       "text": "The fold goes on, and says \"not saved\"",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1105089047,
+      "versionNonce": 981262342,
       "verticalAlign": "top"
     },
     {
@@ -5175,9 +5175,9 @@
       "strokeWidth": 1,
       "text": "what",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 425239512,
+      "versionNonce": 1889043131,
       "verticalAlign": "top"
     },
     {
@@ -5212,9 +5212,9 @@
       "strokeWidth": 1,
       "text": "then",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 839544789,
+      "versionNonce": 360149183,
       "verticalAlign": "top"
     },
     {
@@ -5255,9 +5255,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 922537019
+      "versionNonce": 1567810929
     },
     {
       "id": "t140",
@@ -5291,9 +5291,9 @@
       "strokeWidth": 1,
       "text": "The state cannot be read",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 2018400761,
+      "versionNonce": 1949026680,
       "verticalAlign": "top"
     },
     {
@@ -5328,9 +5328,9 @@
       "strokeWidth": 1,
       "text": "We step aside, and save nothing over it",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1181873425,
+      "versionNonce": 1854714511,
       "verticalAlign": "top"
     },
     {
@@ -5365,9 +5365,9 @@
       "strokeWidth": 1,
       "text": "The host changes its format",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 817752861,
+      "versionNonce": 1511464321,
       "verticalAlign": "top"
     },
     {
@@ -5402,9 +5402,9 @@
       "strokeWidth": 1,
       "text": "We step aside. The old recap stays in the prompt",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 697564905,
+      "versionNonce": 1882727049,
       "verticalAlign": "top"
     },
     {
@@ -5439,9 +5439,9 @@
       "strokeWidth": 1,
       "text": "New code does not load, pi",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1397266679,
+      "versionNonce": 97866335,
       "verticalAlign": "top"
     },
     {
@@ -5476,9 +5476,9 @@
       "strokeWidth": 1,
       "text": "The old code goes on, and a warning shows",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1616130101,
+      "versionNonce": 748513202,
       "verticalAlign": "top"
     },
     {
@@ -5513,9 +5513,9 @@
       "strokeWidth": 1,
       "text": "Recall throws",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 748531519,
+      "versionNonce": 1358432499,
       "verticalAlign": "top"
     },
     {
@@ -5550,9 +5550,9 @@
       "strokeWidth": 1,
       "text": "An error text. The chat goes on",
       "textAlign": "left",
-      "updated": 1798745039958,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 766116034,
+      "versionNonce": 862932382,
       "verticalAlign": "top"
     },
     {
@@ -5587,9 +5587,9 @@
       "strokeWidth": 1,
       "text": "More choices",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745423,
       "version": 1,
-      "versionNonce": 1925084135,
+      "versionNonce": 165774036,
       "verticalAlign": "top"
     },
     {
@@ -5626,9 +5626,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1154210615
+      "versionNonce": 786385704
     },
     {
       "id": "t150",
@@ -5672,9 +5672,9 @@
       "strokeWidth": 1,
       "text": "Where does the recap live in Claude Code? (my view)",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 387632450,
+      "versionNonce": 530589297,
       "verticalAlign": "top"
     },
     {
@@ -5709,9 +5709,9 @@
       "strokeWidth": 1,
       "text": "PICKED   in plugin state, shown as the last part of the\n         system prompt\n+        it is no message, so the next fold cannot\n         summarize it\n-        we must paste it into the instructions of each\n         fold\nINSTEAD  a message at the top, as before: it was folded\n         with the rest\nSWITCH   the host can keep data with a fold, as pi does",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1380489475,
+      "versionNonce": 8252514,
       "verticalAlign": "top"
     },
     {
@@ -5748,9 +5748,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 848782063
+      "versionNonce": 1384546970
     },
     {
       "id": "t153",
@@ -5794,9 +5794,9 @@
       "strokeWidth": 1,
       "text": "Who makes the summary call? (my view)",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 848696996,
+      "versionNonce": 2012155210,
       "verticalAlign": "top"
     },
     {
@@ -5831,9 +5831,9 @@
       "strokeWidth": 1,
       "text": "PICKED   Claude Code: the host. pi: we do\n+        no second call in the one, a cheap model possible\n         in the other\n-        the prompt is there twice. We strip the words that\n         Claude Code puts around it\nINSTEAD  our own call in both: a second call in Claude Code\nSWITCH   an update leaves such words in a recap",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 895471210,
+      "versionNonce": 638021382,
       "verticalAlign": "top"
     },
     {
@@ -5870,9 +5870,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 55921673
+      "versionNonce": 23384993
     },
     {
       "id": "t156",
@@ -5916,9 +5916,9 @@
       "strokeWidth": 1,
       "text": "A fold failed. Does \"next\" still start? (my view)",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 128705635,
+      "versionNonce": 1753553823,
       "verticalAlign": "top"
     },
     {
@@ -5953,9 +5953,9 @@
       "strokeWidth": 1,
       "text": "PICKED   yes, and the prompt says that it failed. Not when\n         the user stopped it\n+        the user asked for that work, and nothing else\n         would wake the model\n-        that work starts in a chat that is still full\nINSTEAD  wait for the user: a night can pass\nSWITCH   the same fold fails again and again",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1171593602,
+      "versionNonce": 2006026044,
       "verticalAlign": "top"
     },
     {
@@ -5992,9 +5992,9 @@
       "strokeColor": "#6741d9",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 367878831
+      "versionNonce": 1444954514
     },
     {
       "id": "t159",
@@ -6038,9 +6038,9 @@
       "strokeWidth": 1,
       "text": "How does Recall read in Claude Code?",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 534593439,
+      "versionNonce": 1395470309,
       "verticalAlign": "top"
     },
     {
@@ -6075,9 +6075,9 @@
       "strokeWidth": 1,
       "text": "PICKED   a small node process that streams the file\n+        a plugin may read 4 MB at a time. This reads it\n         all\n-        it needs node, and a process for each search\nINSTEAD  reads in pieces through the plugin: slow\nSWITCH   the host can stream a file",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1734919898,
+      "versionNonce": 1014537074,
       "verticalAlign": "top"
     },
     {
@@ -6112,9 +6112,9 @@
       "strokeWidth": 1,
       "text": "Weak today",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1902267923,
+      "versionNonce": 138613454,
       "verticalAlign": "top"
     },
     {
@@ -6149,9 +6149,9 @@
       "strokeWidth": 1,
       "text": "What I would work on next.",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1877740531,
+      "versionNonce": 526294870,
       "verticalAlign": "top"
     },
     {
@@ -6186,9 +6186,9 @@
       "strokeWidth": 1,
       "text": "what",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1937041371,
+      "versionNonce": 1342237838,
       "verticalAlign": "top"
     },
     {
@@ -6223,9 +6223,9 @@
       "strokeWidth": 1,
       "text": "why it matters",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1839580642,
+      "versionNonce": 2013665134,
       "verticalAlign": "top"
     },
     {
@@ -6266,9 +6266,9 @@
       "strokeColor": "#212B36",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1426410903
+      "versionNonce": 1455913981
     },
     {
       "id": "t166",
@@ -6302,9 +6302,9 @@
       "strokeWidth": 1,
       "text": "6 folds in 10 come from the host, in the middle of work",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1091917555,
+      "versionNonce": 595352091,
       "verticalAlign": "top"
     },
     {
@@ -6339,9 +6339,9 @@
       "strokeWidth": 1,
       "text": "A run that goes on for hours ends no turn, so our gate never looks. Past the gate, one line on a tool result could say:\nfinish this step, then call the tool with \"next\". Then the model picks the place",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1535190687,
+      "versionNonce": 1178118503,
       "verticalAlign": "top"
     },
     {
@@ -6376,9 +6376,9 @@
       "strokeWidth": 1,
       "text": "A new rule that is not listed is lost",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1774575846,
+      "versionNonce": 846509230,
       "verticalAlign": "top"
     },
     {
@@ -6413,9 +6413,9 @@
       "strokeWidth": 1,
       "text": "The check looks only at what the model wrote. What I typed is 5,000 tokens in a chat of 50 folds, so the short\nprompts could stay whole beside the ledger. This is the next thing to build",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 903665935,
+      "versionNonce": 685444793,
       "verticalAlign": "top"
     },
     {
@@ -6450,9 +6450,9 @@
       "strokeWidth": 1,
       "text": "The kind of an entry is a guess",
       "textAlign": "left",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 2037288266,
+      "versionNonce": 495810574,
       "verticalAlign": "top"
     },
     {
@@ -6487,9 +6487,9 @@
       "strokeWidth": 1,
       "text": "An ask that is filed as a rule stays for ever. Nothing compares the two",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 954638312,
+      "versionNonce": 1357784011,
       "verticalAlign": "top"
     },
     {
@@ -6524,9 +6524,9 @@
       "strokeWidth": 1,
       "text": "A wrong quote can close a rule",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 599026884,
+      "versionNonce": 501178785,
       "verticalAlign": "top"
     },
     {
@@ -6561,9 +6561,9 @@
       "strokeWidth": 1,
       "text": "Code asks for words of the user, not for the right ones. It could ask for words that are newer than the rule",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 450282243,
+      "versionNonce": 480503459,
       "verticalAlign": "top"
     },
     {
@@ -6598,9 +6598,9 @@
       "strokeWidth": 1,
       "text": "Two prompts for one job",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 867128341,
+      "versionNonce": 461826869,
       "verticalAlign": "top"
     },
     {
@@ -6635,9 +6635,9 @@
       "strokeWidth": 1,
       "text": "The text for Claude Code and the one for pi are apart, and only people keep them equal",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 434944609,
+      "versionNonce": 265837841,
       "verticalAlign": "top"
     },
     {
@@ -6672,9 +6672,9 @@
       "strokeWidth": 1,
       "text": "Part files stay for ever",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 308799088,
+      "versionNonce": 454568478,
       "verticalAlign": "top"
     },
     {
@@ -6709,9 +6709,9 @@
       "strokeWidth": 1,
       "text": "485 MB in 11 days. The transcript has the same text. A file older than a month could go",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 2084115951,
+      "versionNonce": 851109708,
       "verticalAlign": "top"
     },
     {
@@ -6746,9 +6746,9 @@
       "strokeWidth": 1,
       "text": "Words of the host, known by heart",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 20495582,
+      "versionNonce": 1951713979,
       "verticalAlign": "top"
     },
     {
@@ -6783,335 +6783,9 @@
       "strokeWidth": 1,
       "text": "What counts as typed in Claude Code is a list of openings. A new kind of notice would pass as the user's words",
       "textAlign": "left",
-      "updated": 1798745039960,
+      "updated": 1798755745424,
       "version": 1,
-      "versionNonce": 1788327983,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t180",
-      "type": "text",
-      "x": 0,
-      "y": 2554,
-      "width": 125,
-      "height": 40,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 32,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1u",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "Answers",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 1739566506,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "Answers",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 458112737,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t181",
-      "type": "text",
-      "x": 0,
-      "y": 2634,
-      "width": 282,
-      "height": 30,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 24,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1v",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "Gates, ledger, Recall",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 1394769889,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "Gates, ledger, Recall",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 811618435,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t182",
-      "type": "text",
-      "x": 0,
-      "y": 2680,
-      "width": 347,
-      "height": 25,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "customData": {
-        "look": {
-          "bold": [
-            [
-              0,
-              31
-            ]
-          ]
-        }
-      },
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 20,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1w",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "1. The chat is ten times larger",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 871360464,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "1. The chat is ten times larger",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 1343319798,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t183",
-      "type": "text",
-      "x": 0,
-      "y": 2711,
-      "width": 897,
-      "height": 112,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 18,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1x",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads subagents\nlast, so those are missed first. When the chat file alone is that large, its newest turns\nare missed too, for it reads from the start. It says so. I would read from the end. A\nfold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only\nrules have none.",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 1478716543,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads subagents\nlast, so those are missed first. When the chat file alone is that large, its newest turns\nare missed too, for it reads from the start. It says so. I would read from the end. A\nfold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only\nrules have none.",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 1178349132,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t184",
-      "type": "text",
-      "x": 0,
-      "y": 2847,
-      "width": 426,
-      "height": 25,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "customData": {
-        "look": {
-          "bold": [
-            [
-              0,
-              38
-            ]
-          ]
-        }
-      },
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 20,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1y",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "2. The model is down, the chat is full",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 1473269494,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "2. The model is down, the chat is full",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 413873181,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t185",
-      "type": "text",
-      "x": 0,
-      "y": 2878,
-      "width": 867,
-      "height": 68,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 18,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b1z",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they\nwere. In pi its own summary is tried, by default on the same model, so that fails too.\nThe user must wait until the model is back, or pick another one.",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 804048351,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they\nwere. In pi its own summary is tried, by default on the same model, so that fails too.\nThe user must wait until the model is back, or pick another one.",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 1331710755,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t186",
-      "type": "text",
-      "x": 0,
-      "y": 2970,
-      "width": 470,
-      "height": 25,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "customData": {
-        "look": {
-          "bold": [
-            [
-              0,
-              42
-            ]
-          ]
-        }
-      },
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 20,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b20",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "3. Why not let the model write the ledger?",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 1625356716,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "3. Why not let the model write the ledger?",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 1547046423,
-      "verticalAlign": "top"
-    },
-    {
-      "id": "t187",
-      "type": "text",
-      "x": 0,
-      "y": 3001,
-      "width": 887,
-      "height": 68,
-      "angle": 0,
-      "autoResize": true,
-      "backgroundColor": "transparent",
-      "boundElements": null,
-      "containerId": null,
-      "fillStyle": "solid",
-      "fontFamily": 8,
-      "fontSize": 18,
-      "frameId": null,
-      "groupIds": [],
-      "index": "b21",
-      "isDeleted": false,
-      "lineHeight": 1.25,
-      "link": null,
-      "locked": false,
-      "opacity": 100,
-      "originalText": "It did, before. Each fold had to copy the whole list, and one day a model wrote \"all\nrules in the earlier recap still stand\" in place of the rules. A change that is not sent\nnow means \"as before\".",
-      "roughness": 1,
-      "roundness": null,
-      "seed": 532152347,
-      "strokeColor": "#212B36",
-      "strokeStyle": "solid",
-      "strokeWidth": 1,
-      "text": "It did, before. Each fold had to copy the whole list, and one day a model wrote \"all\nrules in the earlier recap still stand\" in place of the rules. A change that is not sent\nnow means \"as before\".",
-      "textAlign": "left",
-      "updated": 1798745039960,
-      "version": 1,
-      "versionNonce": 1100385189,
+      "versionNonce": 896052616,
       "verticalAlign": "top"
     },
     {
@@ -7131,7 +6805,7 @@
       "fontSize": 16,
       "frameId": null,
       "groupIds": [],
-      "index": "b22",
+      "index": "b1u",
       "isDeleted": false,
       "lineHeight": 1.25,
       "link": null,
@@ -7146,7 +6820,7 @@
       "strokeWidth": 1,
       "text": "A",
       "textAlign": "center",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
       "versionNonce": 2037084779,
       "verticalAlign": "middle"
@@ -7168,7 +6842,7 @@
       "fontSize": 16,
       "frameId": null,
       "groupIds": [],
-      "index": "b23",
+      "index": "b1v",
       "isDeleted": false,
       "lineHeight": 1.25,
       "link": null,
@@ -7183,7 +6857,7 @@
       "strokeWidth": 1,
       "text": "B",
       "textAlign": "center",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
       "versionNonce": 1818859662,
       "verticalAlign": "middle"
@@ -7205,7 +6879,7 @@
       "fontSize": 16,
       "frameId": null,
       "groupIds": [],
-      "index": "b24",
+      "index": "b1w",
       "isDeleted": false,
       "lineHeight": 1.25,
       "link": null,
@@ -7220,7 +6894,7 @@
       "strokeWidth": 1,
       "text": "C",
       "textAlign": "center",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
       "versionNonce": 1340327498,
       "verticalAlign": "middle"
@@ -7242,7 +6916,7 @@
       "fontSize": 16,
       "frameId": null,
       "groupIds": [],
-      "index": "b25",
+      "index": "b1x",
       "isDeleted": false,
       "lineHeight": 1.25,
       "link": null,
@@ -7257,7 +6931,7 @@
       "strokeWidth": 1,
       "text": "D",
       "textAlign": "center",
-      "updated": 1798745039959,
+      "updated": 1798755745424,
       "version": 1,
       "versionNonce": 2027282412,
       "verticalAlign": "middle"

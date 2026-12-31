@@ -8,7 +8,7 @@ import { convertToLlm, serializeConversation, SettingsManager } from "@earendil-
 import { Type } from "typebox";
 import { CONTINUE, DESCRIPTION, decide, instructionsFor, k, limits, REMIND, remindRule, stopped, TOOL } from "../hooks/when-done.ts";
 import { around, recall } from "../hooks/recall.mjs";
-import { RECALL, RECALL_DESCRIPTION } from "../hooks/recall-tool.ts";
+import { keepAnswers, RECALL, RECALL_DESCRIPTION } from "../hooks/recall-tool.ts";
 import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, recallText, shapeFold } from "./fold.ts";
 
 type Settings = {
@@ -149,18 +149,18 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	// Runs in process: a pi session file is small, and index.ts deletes a swapped version's files after load.
+	// Runs in process, and lets pi draw between pieces: a pi session file is small, and index.ts deletes a swapped version's files after load.
 	pi.registerTool({
 		name: RECALL,
 		label: "Recall",
 		description: RECALL_DESCRIPTION,
-		promptSnippet: "Search this session's whole transcript, folded parts included",
+		promptSnippet: "Search this session's older text, folded parts included",
 		parameters: Type.Object({
-			words: Type.Optional(Type.String({ description: "What to find: words that must all match, or a pattern with regex." })),
+			words: Type.Optional(Type.String({ description: "What to find: a few rare words, or a pattern with regex." })),
 			regex: Type.Optional(Type.Boolean({ description: "Read words as one regular expression." })),
 			around: Type.Optional(Type.String({ description: "A hit's uuid: show that turn in full instead of searching." })),
 			source: Type.Optional(Type.String({ description: "With around: the hit's source, when it is subagent:<id>." })),
-			limit: Type.Optional(Type.Number({ description: "Most hits to show (20)." })),
+			limit: Type.Optional(Type.Number({ description: "Most hits to show (8)." })),
 		}),
 		async execute(_id, params, _signal, _onUpdate, ctx) {
 			const file = ctx.sessionManager.getSessionFile();
@@ -250,6 +250,7 @@ export default function (pi: ExtensionAPI) {
 			last: prep.previousSummary,
 			why,
 			asked: e.customInstructions,
+			searches: keepAnswers(folded.flatMap((m) => (m.role === "assistant" ? m.content : [])).flatMap((c) => (c.type === "toolCall" && c.name === RECALL ? [c.arguments] : []))),
 		});
 		let output = "";
 		let usage: unknown;
