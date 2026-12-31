@@ -195,6 +195,7 @@ export async function recall({ home, session, file, terms, regex = false, limit 
   const tr = join(t.dir, 'tool-results')
   if (results && existsSync(tr))
     for (const f of readdirSync(tr)) {
+      if (late()) { missed.push('some tool-result files'); break }
       const p = join(tr, f)
       let text, at
       try { text = readFileSync(p); at = statSync(p).mtime.toISOString() } catch { continue }

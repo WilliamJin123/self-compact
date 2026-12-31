@@ -1,6 +1,7 @@
 // The user ledger: the user's own words that still matter, carried by code from fold to fold.
 // The summarizer only writes changes (add a quote, close an id); code checks each quote against
-// the user's messages and keeps the rest, so a lazy fold can drop nothing.
+// the user's messages and keeps the rest, so a lazy fold can drop no entry. A rule or decision
+// closes only with the user's own words, too.
 // Pure: no engine calls.
 
 import type { Entry, Kind, Ledger } from "../types";
@@ -9,6 +10,7 @@ export type { Kind, Ledger };
 
 export const EMPTY: Ledger = { next: 1, entries: [] };
 // Over this many tokens the oldest decisions drop, then the oldest asks; rules never drop by age.
+// Half of it is for asks and decisions alone, so many rules cannot push out the open work.
 export const MAX_LEDGER_TOKENS = 3_000;
 const MIN_QUOTE = 4;
 
@@ -50,9 +52,18 @@ export const ops = (summary: string): { ops: Op[]; rest: string } => {
   return { ops: out, rest };
 };
 
-const size = (l: Ledger) => Math.ceil(l.entries.reduce((n, e) => n + e.quote.length + 12, 0) / 3.5);
+const size = (es: readonly Entry[]) => Math.ceil(es.reduce((n, e) => n + e.quote.length + 12, 0) / 3.5);
 
-// Apply the summarizer's changes. An add counts only when its words are in a message the user typed.
+// Does this reason quote words the user typed, other than the entry's own? The summarizer often ends a quote with its own stop.
+const quotesUser = (why: string, entry: Entry, said: readonly string[]) => {
+  const w = norm(why);
+  return [/"(.+)"/.exec(w)?.[1], ...[...w.matchAll(/"([^"]+)"/g)].map((m) => m[1])]
+    .map((q) => (q ?? "").replace(/[\s.,;:!?…]+$/, ""))
+    .some((q) => q.length >= MIN_QUOTE && !entry.quote.includes(q) && said.some((t) => t.includes(q)));
+};
+
+// Apply the summarizer's changes. An add counts only when its words are in a message the user typed,
+// and a rule or decision closes only when the reason quotes such words.
 // notes: lines for this fold's DONE (closed entries, quotes left out, entries over the cap).
 export const apply = (
   ledger: Ledger,
@@ -68,8 +79,13 @@ export const apply = (
   for (const op of changes) {
     if ("close" in op) {
       const i = entries.findIndex((e) => e.id === op.close);
-      if (i < 0) continue;
-      const [e] = entries.splice(i, 1) as [Entry];
+      const e = entries[i];
+      if (!e) continue;
+      if (e.kind !== "ask" && !quotesUser(op.why, e, said)) {
+        notes.push(`- ledger: kept [${e.id}] ${e.kind}: the reason to close it quotes no words of the user`);
+        continue;
+      }
+      entries.splice(i, 1);
       notes.push(`- closed [${e.id}] ${e.kind} "${e.quote}": ${op.why}`);
       continue;
     }
@@ -82,8 +98,9 @@ export const apply = (
   }
   if (unfound) notes.push(`- ledger: ${unfound} quote(s) not found in the user's messages, left out`);
   const out: Ledger = { next, entries };
+  const over = () => size(out.entries) > max && size(out.entries.filter((e) => e.kind !== "rule")) > max / 2;
   for (const kind of ["decision", "ask"] as const)
-    while (size(out) > max) {
+    while (over()) {
       const i = out.entries.findIndex((e) => e.kind === kind);
       if (i < 0) break;
       const [e] = out.entries.splice(i, 1) as [Entry];
@@ -111,9 +128,22 @@ export const forPrompt = (l: Ledger) =>
     ? `The user ledger now. Code carries it to the next recap; never copy it, write only changes:\n${l.entries.map((e) => `[${e.id}] ${e.kind}: "${e.quote}"`).join("\n")}`
     : "The user ledger is empty.";
 
-// A recap from before the ledger: its RULES lines become rules, so no rule is lost in the move.
+// No ledger in state: take it from the recap. A recap shows it whole, with ids; one from before the ledger
+// has RULES lines, which become rules. So nothing is lost in the move, or when the state cannot be read.
 export const seed = (prior?: string): Ledger => {
   if (!prior) return { ...EMPTY, entries: [] };
+  if (/^USER LEDGER\b/m.test(prior)) {
+    const entries: Entry[] = [];
+    let kind: Kind | undefined;
+    for (const line of prior.slice(prior.search(/^USER LEDGER\b/m)).split("\n").slice(1)) {
+      const title = KINDS.find((t) => line === `${TITLE[t]}:`);
+      const e = /^- \[(U\d+)\] "(.*)"$/.exec(line);
+      if (title) kind = title;
+      else if (e && kind) entries.push({ id: e[1] as string, kind, quote: e[2] as string });
+      else break;
+    }
+    return { next: Math.max(0, ...entries.map((e) => Number(e.id.slice(1)))) + 1, entries };
+  }
   const r = /^[#*\s\d.]*RULES\b[:*\s]*$/im.exec(prior);
   if (!r) return { ...EMPTY, entries: [] };
   const after = prior.slice(r.index + r[0].length);

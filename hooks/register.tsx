@@ -9,6 +9,7 @@ import {
   decide,
   fold,
   instructionsFor,
+  isContinue,
   k,
   limits,
   REMIND,
@@ -28,7 +29,7 @@ const TAIL = 0.1;
 const PARTS = ".claude/compact-parts";
 
 // What every compaction adds to the summarizer's instructions. A word cap holds better than a token cap.
-// Index, not story: the full text stays on disk. The headings are exact: the next fold cuts DONE and KEYS out by them.
+// Index, not story: the full text stays on disk. The headings are exact: the next fold cuts DONE out by them.
 const FOCUS = `This overrides the section list above. Write a recap, not a story. The full text of the session stays on disk, in files the recap names. Use as few words as you can, at most 500. Write three parts in this order, each under its heading alone on a line:
 LEDGER:
 Changes to the user ledger, one per line. The ledger holds the user's own words that still matter; code carries it from fold to fold, so never copy its entries. Use only these forms:
@@ -50,6 +51,15 @@ const TAILED = `The newest messages may follow this summary word for word. Still
 // A clean cut starts at a prompt the user typed: a user message with text and no tool results. A recap is not a prompt.
 const isPrompt = (m: SessionMessage) =>
   m.role === "user" && !m.toolResults?.length && (m.text ?? "").trim() !== "" && !isMade(m);
+
+// What the user typed in a prompt: less what the engine and this plugin put there in the same shape
+// (our own `next`, a notice, another session's message, a skill, a command's output). '' when nothing is left.
+export const typedIn = (text: string) => {
+  const t = text
+    .replace(/<(system-reminder|task-notification|local-command-stdout|local-command-stderr|local-command-caveat)>[\s\S]*?<\/\1>/g, "")
+    .trim();
+  return isContinue(t) || /^(Another Claude session sent |Base directory for this skill: |\[Request interrupted by user)/.test(t) ? "" : t;
+};
 
 // The earliest index whose tail fits in `room` tokens and starts at a prompt; ms.length when none fits.
 export const cutAt = (ms: readonly SessionMessage[], room: number) => {
@@ -363,7 +373,7 @@ export const register: Register = (on, options) => {
     if (done.skip !== undefined || !done.messages) return done;
     // The new recap goes out once the fold starts the prefix over; a resume or fork brings it back.
     // The summarizer's ledger changes, checked against what the user typed; the rest carries over.
-    const said = e.messages.filter(isPrompt).map((m) => m.text ?? "");
+    const said = e.messages.filter(isPrompt).map((m) => typedIn(m.text ?? ""));
     let kept: Ledger = ledger;
     const edit = (summary: string) => {
       const o = ops(summary);

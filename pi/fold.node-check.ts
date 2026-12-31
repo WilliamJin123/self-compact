@@ -44,13 +44,16 @@ test("a later fold carries the ledger, closes by id, and shows earlier DONE line
 	assert.match(two.text, /\[Earlier folds, oldest first\]\n\[Fold\]\nDONE:\n- a1b2c3d retry on 429/);
 	assert.equal(two.state.parts.length, 2);
 	const three = shapeFold({
-		output: "LEDGER:\n- U1: the user said use npm now\nNOW:\nx\nDONE:\n- c3\nEND",
+		output: 'LEDGER:\n- U1: the user said "use npm now"\nNOW:\nx\nDONE:\n- c3\nEND',
 		prior: two.state,
-		said: [],
+		said: ["use npm now"],
 		by: "done",
 	});
 	assert.doesNotMatch(three.text, /\[U1\] "use pnpm/);
-	assert.match(three.text, /closed \[U1\] rule "use pnpm, never npm": the user said use npm now/);
+	assert.match(three.text, /closed \[U1\] rule "use pnpm, never npm": the user said "use npm now"/);
+	// the note stays in the recaps after it
+	const four = shapeFold({ output: "NOW:\nx\nDONE:\n- d4\nEND", prior: three.state, said: [], by: "done" });
+	assert.match(four.text, /\[Fold\]\nDONE:\n- c3\n- closed \[U1\] rule/);
 });
 
 test("a lazy summary without a LEDGER drops nothing", () => {

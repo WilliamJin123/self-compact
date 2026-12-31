@@ -1,5 +1,5 @@
 import { expect, test } from "claude-code/testing";
-import { CONTINUE, DESCRIPTION, decide, instructionsFor, limits, TOOL } from "../hooks/when-done.ts";
+import { CONTINUE, DESCRIPTION, decide, instructionsFor, limits, stopped, TOOL } from "../hooks/when-done.ts";
 
 test("the gate holds under a small window; the floor never passes the gate", () => {
   expect(limits(300_000, 150_000, 1_000_000)).toEqual({ gate: 300_000, floor: 150_000 });
@@ -38,7 +38,7 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
 // The kit's bottom: a fixed context fill, a tool name, compactions and status lines recorded.
 // A stand-in for a call on $ answers { value }; a raised event answers its own result.
 // biome-ignore lint/suspicious/noExplicitAny: the kit's on, loosely
-const engine = (on: any, fill: { tokens: number }) => {
+const engine = (on: any, fill: { tokens: number; fold?: "ok" | string }) => {
   const folds: (string | undefined)[] = [];
   const status: (string | undefined)[] = [];
   const sent: string[] = [];
@@ -55,6 +55,8 @@ const engine = (on: any, fill: { tokens: number }) => {
   }));
   on("session.compact", (_$: unknown, e: { instructions?: string }) => {
     folds.push(e.instructions);
+    if (fill.fold === "ok") return { messages: [{ role: "user", text: "s", toolUses: [], handle: "S1" }] };
+    if (fill.fold) throw new Error(fill.fold);
     return { skip: "kit" };
   });
   on("ui.status", (_$: unknown, e: { text?: string }) => {
@@ -232,7 +234,7 @@ test(
   "with next, one turn follows the fold; the gate and a call without next start none",
   { options: { hardGateTokens: 300_000, floorTokens: 150_000 } },
   async ($, on) => {
-    const fill = { tokens: 200_000 };
+    const fill = { tokens: 200_000, fold: "ok" };
     const { folds, sent } = engine(on, fill);
     await $.session.start({ cwd: "/w", surface: null } as never);
     await $.turn.start({ text: "compact then reel 2", turnId: "t1" } as never);
@@ -257,6 +259,24 @@ test(
     expect(sent).toHaveLength(1);
   },
 );
+
+test("a fold that fails or is skipped still starts the next turn, and says so; one the user stopped is told apart", async ($, on) => {
+  const fill: { tokens: number; fold?: string } = { tokens: 200_000 };
+  const { sent } = engine(on, fill);
+  await $.session.start({ cwd: "/w", surface: null } as never);
+  const go = async (t: string, fold?: string) => {
+    fill.fold = fold;
+    await $.turn.start({ text: "x", turnId: t } as never);
+    await $.tool.run({ tool: NAME, tool_use_id: t, why: "half", next: "reel 2" } as never);
+    await $.turn.complete(end(t));
+    await tick();
+  };
+  await go("t1");
+  await go("t2", "overloaded");
+  expect(sent).toEqual([CONTINUE("reel 2", true), CONTINUE("reel 2", true)]);
+  // the kit hides a thrown error's text, so its reading is checked alone
+  expect(["Request was aborted.", "Compaction cancelled", "overloaded"].map((m) => stopped(new Error(m)))).toEqual([true, true, false]);
+});
 
 test("under the floor, next says go on now", { options: { floorTokens: 150_000 } }, async ($, on) => {
   engine(on, { tokens: 60_000 });

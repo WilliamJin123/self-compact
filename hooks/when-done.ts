@@ -81,8 +81,13 @@ export const decide = (o: {
 export const k = (n: number) => `${Math.round(n / 1000)}k`;
 
 // The one turn a fold starts: only from the model's own `next`, never from the gate or an idle signal.
-export const CONTINUE = (next: string) =>
-  `The fold is done. Go on with the work the user asked for after it: ${next}`;
+// A fold that failed still starts it: the user asked for that work, and nothing else would wake the model.
+export const CONTINUE = (next: string, failed = false) =>
+  `${failed ? "The fold failed, and the context is as it was." : "The fold is done."} Go on with the work the user asked for after it: ${next}`;
+// Our own prompt, in the shape of one the user typed.
+export const isContinue = (text: string) => /^The fold (is done|failed, and the context is as it was)\. Go on with the work /.test(text);
+// The user stopped the fold (Escape): then nothing goes on by itself.
+export const stopped = (err: unknown) => /abort|cancel/i.test(String((err as Error)?.message ?? err));
 
 // Detached: a fold runs a model call; the turn.complete chain does not wait on it.
 // With `next`, one prompt follows once the fold settles (it waits for idle); a new turn folds again only by a new call.
@@ -90,9 +95,15 @@ export function fold($: Parameters<Hook<"turn.complete">>[0], instructions: stri
   $.session
     .compact({ instructions })
     .then(
-      (r) => $.ui.status(r.skip === undefined ? undefined : `compact skipped: ${r.skip}`),
-      (err) => $.ui.status(`compact failed: ${String(err).slice(0, 120)}`),
+      (r) => {
+        $.ui.status(r.skip === undefined ? undefined : `compact skipped: ${r.skip}`);
+        return r.skip === undefined ? "done" : "failed";
+      },
+      (err) => {
+        $.ui.status(`compact failed: ${String(err).slice(0, 120)}`);
+        return stopped(err) ? "stopped" : "failed";
+      },
     )
-    .then(() => (next ? $.prompt.submit({ text: CONTINUE(next) }) : undefined))
+    .then((end) => (next && end !== "stopped" ? $.prompt.submit({ text: CONTINUE(next, end === "failed") }) : undefined))
     .catch((err) => $.ui.status(`continue failed: ${String(err).slice(0, 120)}`));
 }

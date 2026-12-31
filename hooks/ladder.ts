@@ -163,7 +163,7 @@ export const cap = (parts: readonly Part[], maxParts = MAX_PARTS, maxTokens = MA
   return out;
 };
 
-// The one message a fold leaves: rules, now and done first, then the earlier folds.
+// The one text a fold leaves (a system prompt section in Claude Code, the summary in pi): ledger, now and done, then the earlier folds.
 export const recap = (
   summary: string,
   parts: readonly Part[],

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { convertToLlm, serializeConversation, SettingsManager } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { CONTINUE, DESCRIPTION, decide, instructionsFor, k, limits, REMIND, remindRule, TOOL } from "../hooks/when-done.ts";
+import { CONTINUE, DESCRIPTION, decide, instructionsFor, k, limits, REMIND, remindRule, stopped, TOOL } from "../hooks/when-done.ts";
 import { around, recall } from "../hooks/recall.mjs";
 import { RECALL, RECALL_DESCRIPTION } from "../hooks/recall-tool.ts";
 import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, recallText, shapeFold } from "./fold.ts";
@@ -23,6 +23,8 @@ type Settings = {
 };
 const SAID = "self-compact-said";
 const STATUS = "self-compact";
+// The recap call stops here, and pi's own summary runs. In use 95% end within 36 s.
+const RECAP_MS = 5 * 60_000;
 
 type Entry = { type: string; customType?: string; data?: unknown; details?: unknown; message?: { role?: string; stopReason?: string } };
 
@@ -204,19 +206,23 @@ export default function (pi: ExtensionAPI) {
 		});
 		if (!d) return idle(ctx);
 		own = { by: d.by === "gate" ? "gate" : d.next ? "done+next" : "done", why: d.instructions };
+		const goOn = (failed: boolean) => {
+			if (d.next)
+				pi.sendMessage(
+					{ customType: "self-compact-next", content: CONTINUE(d.next, failed), display: true },
+					{ triggerTurn: true, deliverAs: "followUp" },
+				);
+		};
 		ctx.ui.setStatus(STATUS, "compacting");
 		ctx.compact({
 			onComplete: () => {
 				idle(ctx);
-				if (d.next)
-					pi.sendMessage(
-						{ customType: "self-compact-next", content: CONTINUE(d.next), display: true },
-						{ triggerTurn: true, deliverAs: "followUp" },
-					);
+				goOn(false);
 			},
 			onError: (err) => {
 				own = undefined;
 				ctx.ui.setStatus(STATUS, `compact failed: ${String(err?.message ?? err).slice(0, 120)}`);
+				if (!stopped(err)) goOn(true);
 			},
 		});
 	});
@@ -249,7 +255,7 @@ export default function (pi: ExtensionAPI) {
 			const r = await ctx.modelRegistry.complete(
 				model,
 				{ messages: [{ role: "user", content: [{ type: "text", text: prompt }], timestamp: Date.now() }] },
-				{ maxTokens: 8192, signal: e.signal, cacheRetention: "none", sessionId: ctx.sessionManager.getSessionId() },
+				{ maxTokens: 8192, signal: AbortSignal.any([e.signal, AbortSignal.timeout(RECAP_MS)]), cacheRetention: "none", sessionId: ctx.sessionManager.getSessionId() },
 			);
 			usage = r.usage;
 			if (r.stopReason === "error" || r.stopReason === "aborted") throw new Error(r.errorMessage ?? r.stopReason);

@@ -74,7 +74,8 @@ export const shapeFold = (o: {
 	const summary = [render(a.ledger), changes.rest, ...a.notes].filter(Boolean).join("\n");
 	const shown = cap(earlier);
 	const text = recap(summary, shown, o.file, o.folder).text ?? "";
-	const own: Part = { file: o.file ?? "not saved", done: done(changes.rest) };
+	// The notes are in its DONE, as in Claude Code: what was closed, and why, stays in later recaps.
+	const own: Part = { file: o.file ?? "not saved", done: done([changes.rest, ...a.notes].filter(Boolean).join("\n")) };
 	// A capped part leaves the state: its file stays in the folder, its DONE never comes back.
 	const parts = [...shown.filter((p) => p.done), own];
 	const state: FoldState = { selfCompact: 1, ledger: a.ledger, parts, by: o.by };
