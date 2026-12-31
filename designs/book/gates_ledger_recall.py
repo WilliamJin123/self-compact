@@ -35,10 +35,10 @@ t1 = table(1130, B + 26, [470, 540], [
  ('pi', 'what came in at the prompt, saved raw'),
  ('Claude Code', 'a user message since the last fold, less these:'),
  ('a tool result, a skill, a notice', 'no'),
- ('a message of another session', 'no'),
+ ('from another session, or a queue', 'no'),
  ('our own "go on with ..." prompt', 'no. It holds words of the model')], ('text', 'does it count?'))
 text(1130, t1 + 24, 'Holes that this page found', 24)
-text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.', 18)
+text(1130, t1 + 66, 'Until 0.94.0 any "- U7: ..." closed a rule. Our own "go on" prompt\ncounted as typed, so the model could make a rule. And rules over\nthe cap pushed out every open ask. In use nobody was hurt: 14 of 15\nclosed rules and decisions did quote the user.\nUntil 0.95.0 a prompt that waited in line in pi did not clear the wish.\nA fold in pi did not see what was open at the fold before. And after\nclosed work, a command that passed could leave the model waiting.\nUntil 0.95.1 a message that peers brings counted as typed by the user.', 18)
 yb = choice('B', 2260, B - 20, 'What does code check, and what is trust?', 'that the user said the words. Not what they mean', 'a made-up rule cannot get in, and none closes without words of the user', 'any words of the user close a rule: "fix the test" would do. A wrong kind passes', ['a second model reads the first one: twice the cost, the same mistakes', 'the user confirms each rule: a question at each fold'], 'a rule is missing twice in a month', True)
 
 # 3. the recap

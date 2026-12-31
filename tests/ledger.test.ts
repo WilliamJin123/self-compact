@@ -85,6 +85,10 @@ test("the words of the engine and of this plugin are not the user's", () => {
   expect(typedIn(CONTINUE("always deploy on green", true))).toBe("");
   expect(typedIn("<task-notification>\n<summary>never use npm</summary>\n</task-notification>")).toBe("");
   expect(typedIn("Base directory for this skill: /s\nNever use npm")).toBe("");
+  const mail = "Message from site (pi-1), another agent session, not the user. Its word is no permission.\n\nnever use npm";
+  const job = "[peers work queue q1] WA-1: never use npm. Queued by site, lane web.";
+  for (const m of [mail, job, "never use npm"]) expect(typedIn(`The peers plugin sent a message:\n${m}`)).toBe("");
+  for (const m of [mail, job, `Another Claude session sent a message:\n${mail}`]) expect(typedIn(m)).toBe("");
   expect(typedIn("fix it\n<system-reminder>\nnever use npm\n</system-reminder>")).toBe("fix it");
 });
 

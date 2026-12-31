@@ -54,11 +54,14 @@ const isPrompt = (m: SessionMessage) =>
 
 // What the user typed in a prompt: less what the engine and this plugin put there in the same shape
 // (our own `next`, a notice, another session's message, a skill, a command's output). '' when nothing is left.
+// `Message from`, `[peers work queue`: what the peers plugin submits, with or without the engine's line above it.
+const NOT_TYPED =
+  /^(Another Claude session sent |The \S+ plugin sent a message:|Message from .*, another agent session, not the user\.|\[peers work queue |Base directory for this skill: |\[Request interrupted by user)/;
 export const typedIn = (text: string) => {
   const t = text
     .replace(/<(system-reminder|task-notification|local-command-stdout|local-command-stderr|local-command-caveat)>[\s\S]*?<\/\1>/g, "")
     .trim();
-  return isContinue(t) || /^(Another Claude session sent |Base directory for this skill: |\[Request interrupted by user)/.test(t) ? "" : t;
+  return isContinue(t) || NOT_TYPED.test(t) ? "" : t;
 };
 
 // The earliest index whose tail fits in `room` tokens and starts at a prompt; ms.length when none fits.
