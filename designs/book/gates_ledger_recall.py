@@ -4,7 +4,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path.home() / '.agents/skills/excalidraw-skill/scripts'))
-from board import arrow, box, choice, done, dot, entity, gate, head, mark, patterns, shape, table, text, top
+from board import arrow, box, choice, done, dot, edges, entity, gate, head, mark, patterns, shape, table, text, top
 
 here = 'Architecture/Self-compact/Gates, ledger, Recall'
 top(here, 'self-compact: gates, ledger, Recall', '$name=5 is a setting, with its value now. A plain number is fixed. A black dot is a pattern, listed at the end.')

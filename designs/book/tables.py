@@ -4,7 +4,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path.home() / '.agents/skills/excalidraw-skill/scripts'))
-from board import answers, choices, done, head, table, top
+from board import choices, done, head, table, top
 
 here = 'Architecture/Self-compact/Tables'
 top(here, 'self-compact: tables', 'To look things up. The pictures are on the other pages.')
@@ -83,7 +83,7 @@ a = choices(Y + 70, [
 
 Y = a
 head(Y, 'Weak today', 'What I would work on next.')
-a = table(0, Y + 100, [650, 1500], [
+table(0, Y + 100, [650, 1500], [
  ('6 folds in 10 come from the host, in the middle of work', 'A run that goes on for hours ends no turn, so our gate never looks. Past the gate, one line on a tool result could say:\nfinish this step, then call the tool with "next". Then the model picks the place'),
  ('A new rule that is not listed is lost', 'The check looks only at what the model wrote. What I typed is 5,000 tokens in a chat of 50 folds, so the short\nprompts could stay whole beside the ledger. This is the next thing to build'),
  ('The kind of an entry is a guess', 'An ask that is filed as a rule stays for ever. Nothing compares the two'),
@@ -92,9 +92,4 @@ a = table(0, Y + 100, [650, 1500], [
  ('Part files stay for ever', '485 MB in 11 days. The transcript has the same text. A file older than a month could go'),
  ('Words of the host, known by heart', 'What counts as typed in Claude Code is a list of openings. A new kind of notice would pass as the user\'s words')], ('what', 'why it matters'))
 
-answers(a + 60,
- ('Gates, ledger, Recall', [
-  ('The chat is ten times larger', 'Recall. It reads everything, so past about 25 GB it stops at 90 s. It reads subagents last, so those are missed first. When the chat file alone is that large, its newest turns are missed too, for it reads from the start. It says so. I would read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
-  ('The model is down, the chat is full', 'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user must wait until the model is back, or pick another one.'),
-  ('Why not let the model write the ledger?', 'It did, before. Each fold had to copy the whole list, and one day a model wrote "all rules in the earlier recap still stand" in place of the rules. A change that is not sent now means "as before".')]))
 done()
