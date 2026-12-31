@@ -82,7 +82,10 @@ export const told = (asked?: string, prior?: string, ledger?: string) =>
   (ledger ? `\n\n${ledger}` : "") +
   (prior ? `\n\nThe earlier recap, from the system prompt (not in the messages):\n${prior}` : "");
 
-// The recap: one string, kept with the transcript (a resume or fork brings it back), read by prompt.compose.
+// The recap (one string, read by prompt.compose) and the ledger, saved in one write so neither lands without
+// the other. Kept with the transcript: a resume or fork brings them back.
+const FOLD = { plugin: "self-compact", key: "fold" } as const;
+// The two keys of a chat saved before FOLD: read while FOLD is missing, never written.
 const RECAP = { plugin: "self-compact", key: "recap" } as const;
 const LEDGER = { plugin: "self-compact", key: "ledger" } as const;
 export const SECTION = "self-compact:recap";
@@ -353,7 +356,10 @@ export const register: Register = (on, options) => {
   on("prompt.compose", async ($, e, next) => {
     const r = await next(e);
     if (off || e.traits.includes("teammate")) return r;
-    const { value } = await $.state.get(RECAP).catch(() => ({ value: undefined }));
+    const value = await $.state
+      .get(FOLD)
+      .then(async (f) => f.value?.recap ?? (await $.state.get(RECAP)).value)
+      .catch(() => undefined);
     if (!value) return r;
     const sections = r.sections.filter((x) => x.id !== SECTION);
     return { sections: [...sections, { id: SECTION, text: value, scope: "session" as const }] };
@@ -363,9 +369,10 @@ export const register: Register = (on, options) => {
     if (off) return next(e);
     if (e.agentId || !e.messages?.length) return next({ ...e, instructions: told(e.instructions) });
     // A read that fails throws: the engine folds alone, and no empty ledger is saved over the good one.
-    const prior = (await $.state.get(RECAP)).value;
+    const saved = (await $.state.get(FOLD)).value;
+    const prior = saved ? saved.recap : (await $.state.get(RECAP)).value;
     // No ledger yet: a recap from before it gives its RULES lines as rules.
-    const ledger = (await $.state.get(LEDGER)).value ?? seed(prior);
+    const ledger = saved ? saved.ledger : ((await $.state.get(LEDGER)).value ?? seed(prior));
     const instructions = told(e.instructions, prior, forPrompt(ledger));
     // Precompute: its result is reused later, when the newest messages have moved on, so the tail is added only then.
     if (e.trigger === "precompute") return next({ ...e, instructions });
@@ -385,8 +392,7 @@ export const register: Register = (on, options) => {
     };
     const keep = async (s: ReturnType<typeof shape>) => {
       if (!s) return done;
-      await $.state.set(LEDGER, kept, { lasts: "transcript" });
-      await $.state.set(RECAP, s.recap, { lasts: "transcript" });
+      await $.state.set(FOLD, { recap: s.recap, ledger: kept }, { lasts: "transcript" });
       await $.ui.invalidate("prompt.section");
       return { ...done, messages: s.messages };
     };

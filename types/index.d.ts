@@ -7,6 +7,7 @@ export type Ledger = { next: number; entries: Entry[] };
 
 declare module "claude-code" {
   interface PluginState {
-    "self-compact": { recap: Recap; ledger: Ledger };
+    // recap, ledger: the two keys of a chat saved before fold, only read.
+    "self-compact": { fold: { recap: Recap; ledger: Ledger }; recap: Recap; ledger: Ledger };
   }
 }

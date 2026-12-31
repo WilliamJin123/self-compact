@@ -50,7 +50,7 @@ DONE:
 - `USER LEDGER`: what you said that still holds, word for word. An ask stays until it is done, a rule until you reverse it, a decision until you make another.
 - `NOW`: the open task and its next step.
 - `DONE`: the work of this fold, with commits and paths, and the file that holds its full text.
-- Earlier folds keep their `DONE` lines word for word. No summary is summarized again.
+- Old `DONE` lines are copied word for word, never summarized again. `NOW` is written anew at each fold, and a summary that the host wrote itself is read once by the next fold.
 
 The recap sits at the end of the system prompt, not in a message, so it survives a resume or a fork. The newest messages stay word for word, from a prompt you typed on: at most 8k tokens and a tenth of the conversation.
 

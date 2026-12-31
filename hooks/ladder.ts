@@ -158,7 +158,8 @@ export const split = <T extends Msg>(
   return { parts: [...parts, { file, done: done(text) }], after: ms.slice(j + 1) };
 };
 
-// Over the cap: the oldest half loses its lines. No summary is summarized again.
+// Over the cap: the oldest half loses its lines. Old DONE lines are copied, never summarized again.
+// NOW is written anew at each fold, and a summary that the host wrote itself is read once by the next fold.
 export const cap = (parts: readonly Part[], maxParts = MAX_PARTS, maxTokens = MAX_PART_TOKENS) => {
   const out = parts.map((p) => ({ ...p }));
   const full = () => out.filter((p) => p.done);

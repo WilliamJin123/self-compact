@@ -78,3 +78,46 @@ test("state that cannot be read: the engine folds alone, and nothing is saved ov
   expect(r.messages.map((m) => m.handle)).toEqual(["S1"]);
   expect(saved).toEqual([]);
 });
+
+test("the recap and the ledger are saved in one write; a chat that holds the two old keys goes on", async ($, on) => {
+  const rule = { id: "U1", kind: "rule", quote: "use pnpm, never npm" };
+  // As a live chat left it: the recap and the ledger under a key each.
+  const state: Record<string, unknown> = {
+    recap: "[Recap of this session before this point]\nDONE:\n- old work",
+    ledger: { next: 2, entries: [rule] },
+  };
+  const saved: string[] = [];
+  const told: (string | undefined)[] = [];
+  on("state.get", (_$: unknown, e: unknown) => ({ value: { value: state[(e as { key: string }).key] } }) as never);
+  on("state.set", (_$: unknown, e: unknown) => {
+    const { key, value } = e as { key: string; value: unknown };
+    saved.push(key);
+    state[key] = value;
+    return { value: undefined } as never;
+  });
+  on("session.compact", (_$: unknown, e: { instructions?: string }) => {
+    told.push(e.instructions);
+    return { messages: [msg("user", SUMMARY, "S1")] };
+  });
+  on("prompt.compose", () => ({ sections: [] }));
+  on("ui.invalidate", () => ({ value: undefined }));
+  on("session.id", () => ({ value: "sess" }));
+  on("fs.write", () => ({ value: undefined }));
+  const section = async () => (await $.prompt.compose(compose([]))).sections.at(-1)?.text;
+  const input = [msg("user", "a".repeat(35_000), "h0"), msg("assistant", "ok", "h1")];
+
+  expect(await section()).toMatch(/- old work/);
+  await $.session.compact({ trigger: "manual", messages: input } as never);
+  expect(told[0]).toMatch(/\[U1\] rule: "use pnpm, never npm"[\s\S]*- old work/);
+  expect(saved).toEqual(["fold"]);
+  expect(state.fold).toMatchObject({ ledger: { entries: [rule] } });
+  expect(await section()).toMatch(/\[U1\] "use pnpm, never npm"[\s\S]*work on X/);
+
+  // Once saved under the one key, the old keys are no longer read.
+  state.recap = "STALE RECAP";
+  state.ledger = { next: 2, entries: [{ ...rule, quote: "STALE RULE" }] };
+  expect(await section()).not.toMatch(/STALE/);
+  await $.session.compact({ trigger: "manual", messages: input } as never);
+  expect(told[1]).toMatch(/- did Y/);
+  expect(told[1]).not.toMatch(/STALE/);
+});
