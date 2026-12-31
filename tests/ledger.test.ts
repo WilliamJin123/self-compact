@@ -1,6 +1,8 @@
 import type { SessionCompacted } from "claude-code";
 import { expect, test } from "claude-code/testing";
 import { apply, EMPTY, forPrompt, ops, render, seed } from "../hooks/ledger.ts";
+import { typedIn } from "../hooks/register.tsx";
+import { CONTINUE } from "../hooks/when-done.ts";
 
 const SUMMARY = `LEDGER:
 + rule: "use pnpm, never npm"
@@ -62,6 +64,47 @@ test("a fold with no changes keeps every entry; a close drops one and names why"
   );
 });
 
+test("a rule or decision closes only with the user's own words; an ask closes with any reason", () => {
+  const one = apply(EMPTY, ops(SUMMARY).ops, SAID).ledger;
+  const close = (id: string, why: string, said: string[]) =>
+    apply(one, [{ close: id, why }], said).ledger.entries.map((e) => e.id);
+  expect(close("U1", "no longer needed", ["use npm now"])).toEqual(["U1", "U2", "U3"]);
+  expect(close("U1", 'the user said "use yarn"', ["use npm now"])).toEqual(["U1", "U2", "U3"]);
+  // the rule's own words do not reverse it
+  expect(close("U1", 'reversed: "never npm"', SAID)).toEqual(["U1", "U2", "U3"]);
+  expect(close("U1", "reversed by “use npm now.”", ["ok  use npm\nnow"])).toEqual(["U2", "U3"]);
+  expect(close("U3", 'the user: "say "no" to it", so', ['say "no" to it'])).toEqual(["U1", "U2"]);
+  expect(close("U2", "done in 9f8e7d6", [])).toEqual(["U1", "U3"]);
+  expect(apply(one, [{ close: "U1", why: "old" }], []).notes).toEqual([
+    "- ledger: kept [U1] rule: the reason to close it quotes no words of the user",
+  ]);
+});
+
+test("the words of the engine and of this plugin are not the user's", () => {
+  expect(typedIn(CONTINUE("always deploy on green"))).toBe("");
+  expect(typedIn(CONTINUE("always deploy on green", true))).toBe("");
+  expect(typedIn("<task-notification>\n<summary>never use npm</summary>\n</task-notification>")).toBe("");
+  expect(typedIn("Base directory for this skill: /s\nNever use npm")).toBe("");
+  expect(typedIn("fix it\n<system-reminder>\nnever use npm\n</system-reminder>")).toBe("fix it");
+});
+
+test("many rules do not push out the open work: half the cap is for asks and decisions", () => {
+  const long = (w: string) => `${w} ${"x".repeat(300)}`;
+  const said = ["r1", "r2", "r3"].map(long).concat("add a clear command", "go with the list");
+  const a = apply(
+    EMPTY,
+    [
+      { add: "ask", quote: "add a clear command" },
+      { add: "decision", quote: "go with the list" },
+      ...["r1", "r2", "r3"].map((w) => ({ add: "rule" as const, quote: long(w) })),
+    ],
+    said,
+    200,
+  );
+  expect(a.ledger.entries).toHaveLength(5);
+  expect(a.notes).toEqual([]);
+});
+
 test("over the cap the oldest decisions drop first, then asks; rules never drop", () => {
   const long = (w: string) => `${w} ${"x".repeat(300)}`;
   const said = ["r1", "r2", "d1", "d2", "a1"].map(long);
@@ -70,7 +113,7 @@ test("over the cap the oldest decisions drop first, then asks; rules never drop"
     EMPTY,
     [add("rule", "r1"), add("decision", "d1"), add("ask", "a1"), add("decision", "d2"), add("rule", "r2")],
     said,
-    200,
+    150,
   );
   expect(a.ledger.entries.map((e) => e.quote.slice(0, 2))).toEqual(["r1", "r2"]);
   expect(a.notes.map((n) => n.slice(0, 40))).toEqual([
@@ -106,6 +149,13 @@ test("a recap from before the ledger moves its RULES over as rules", () => {
       { id: "U2", kind: "rule", quote: "use pnpm" },
     ],
   });
+  // no ledger in state, but a recap that shows one: the same ledger, ids and kinds kept
+  const l = apply(EMPTY, ops(SUMMARY).ops, SAID).ledger;
+  expect(seed(`[Recap of this session x]\n${render(l)}\nNOW:\nx\nDONE:\n- [U9] "a"`).entries.map((e) => `${e.id} ${e.kind}`)).toEqual([
+    "U2 ask",
+    "U1 rule",
+    "U3 decision",
+  ]);
   expect(seed(undefined)).toEqual(EMPTY);
   expect(seed("[Recap]\nNOW:\nx")).toEqual(EMPTY);
 });

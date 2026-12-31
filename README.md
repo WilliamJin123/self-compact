@@ -40,7 +40,7 @@ NOW:
 - Fixing the flaky login test. Next: run it 3 times under load.
 DONE:
 - a1b2c3d: retry on 429 in the API client (src/api.ts)
-[This fold: ~/.claude/compact-parts/<session>/2026-12-08T14-02-11.md]
+[This fold: ~/.claude/compact-parts/<session>/2026-12-08T14-02-11-123Z.md]
 [Earlier folds, oldest first]
 [Fold]
 DONE:
@@ -52,15 +52,15 @@ DONE:
 - `DONE`: the work of this fold, with commits and paths, and the file that holds its full text.
 - Earlier folds keep their `DONE` lines word for word. No summary is summarized again.
 
-The recap sits at the end of the system prompt, not in a message, so it survives a resume or a fork. The newest messages after it stay word for word, as far as an 8k budget allows.
+The recap sits at the end of the system prompt, not in a message, so it survives a resume or a fork. The newest messages stay word for word, from a prompt you typed on: at most 8k tokens and a tenth of the conversation.
 
 ## When it folds
 
-- **CompactWhenDone.** A tool the model calls when a task is closed: checked, committed, reported. The fold runs as the turn ends. Under the floor (75k tokens) it refuses. Nothing wakes the model after a fold, so when you ask for more work after it ("compact, then do X"), the model passes it as `next`. The plugin then starts one turn with it once the fold ends. Folds from the hard gate never start a turn.
+- **CompactWhenDone.** A tool the model calls when a task is closed: checked, committed, reported. The fold runs as the turn ends. Under the floor (75k tokens) it refuses. Nothing wakes the model after a fold, so when you ask for more work after it ("compact, then do X"), the model passes it as `next`. The plugin then starts one turn with it once the fold ends, also when the fold failed, but not when you stopped it. Folds from the hard gate never start a turn.
 - **Reminder.** A successful `git push` over the floor gets one line on its result: call CompactWhenDone if this closed the work. The model decides.
-- **Hard gate.** A turn that ends at 215k tokens or more folds. Never mid-turn, never after an aborted turn. On a 200k context window, set it lower (for example 180000).
+- **Hard gate.** A turn that ends at 215k tokens or more folds. Never mid-turn, never after an aborted turn. The gate is never over 90% of the model's window: on a 200k window it is 180k.
 - **Built-in autocompact** stays as the mid-turn backstop. Set it above the gate, for example `"autoCompactWindow": 273000` in settings (fires near 240k).
-- **The cause is recorded.** The stub names what started the fold (CompactWhenDone, with or without a next turn, the hard gate, Claude Code's autocompact, `/compact`). Each fold also adds one line to `folds.jsonl` in the session's parts folder: time, cause, tokens, part file.
+- **The cause is recorded.** The stub names what started the fold (CompactWhenDone, with or without a next turn, the hard gate, Claude Code's autocompact, `/compact`). Each main-session fold also adds one line to `folds.jsonl` in the session's parts folder: time, cause, tokens, part file.
 - **A turn after a fold** comes from one of three things: `next`, a mid-turn autocompact that resumes its turn, or a notification from work still running at the fold (a background command, a subagent, a Monitor).
 - **No empty wake after closed work.** After a CompactWhenDone fold with no `next`, a notice that asks nothing starts no turn: a background command that passed (exit code 0), or a task a restart stopped. You see it as a dropped line; the model gets it with your next prompt. A failure, a subagent's report and a Monitor event still wake it. After a gate fold every notice wakes it, because work may be open.
 
@@ -74,16 +74,16 @@ Here the summarizer never copies the ledger. It sends only changes:
 LEDGER:
 + rule: "use pnpm, never npm"
 + ask: "Later I want an export to CSV command"
-- U2: the user said "Drop the 20 line limit"
+- U2: the user reversed it: "Drop the 20 line limit"
 ```
 
-Code applies them and carries every other entry forward. An added quote must appear in a message you typed, so a system reminder, a tool result or the model's own words cannot become a rule. A closed entry leaves the ledger with a line in that fold's DONE. Over 3k tokens the oldest decisions drop first, then the oldest asks; rules never drop by age.
+Code applies them and carries every other entry forward. An added quote must appear in a message you typed, so a system reminder, a tool result or the model's own words cannot become a rule. A rule or a decision closes only when the reason quotes your words, too; an ask closes with any reason. A closed entry leaves the ledger with a line in that fold's DONE. Over 3k tokens the oldest decisions drop first, then the oldest asks; rules never drop, and asks and decisions always have half of the 3k. Code cannot see a new rule that the summarizer does not list.
 
 A session from before the ledger moves its recap's rules into the ledger at its next fold.
 
 ## How it works
 
-It is a few hundred lines of hooks, with no model calls of its own:
+It is a few hundred lines of hooks. In Claude Code it makes no model call of its own (in pi it makes one for each fold):
 
 - `session.compact` adds the recap format and the ledger to the summarizer's instructions, then reshapes its output: the recap, the earlier folds and the verbatim tail.
 - `prompt.compose` puts the recap at the end of the system prompt, after the cache boundary.
@@ -99,12 +99,12 @@ The `Recall` tool searches the session's whole transcript, compacted parts inclu
 The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi's own hooks. Add the package to pi's settings:
 
 ```json
-{ "packages": ["npm:@william_jin/self-compact"] }
+{ "packages": ["git:github.com/WilliamJin123/self-compact"] }
 ```
 
 - CompactWhenDone, the hard gate, the push reminder and the user ledger work as above. The gate fires when pi settles (`agent_settled`).
 - The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
-- Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold.
+- Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold. When the recap call fails, gives nothing or takes over 5 minutes, pi's own summary runs, and the ledger comes back at the next fold.
 - `Recall` searches the pi session file and its subagents' sessions, with the same input and output. It runs in pi's own process. A session that is not saved has nothing to search.
 - Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
 - Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`). Read from disk at each use: a change takes effect without `/reload`.
@@ -123,8 +123,8 @@ The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi
 
 | Variable | Default | Does |
 |---|---|---|
-| `COMPACT_LADDER` | on | `off` keeps only this fold's recap: no earlier folds, no files, no file notes. |
-| `COMPACT_PARTS_DIR` | `~/.claude/compact-parts` | Where the folded text goes. One folder per session, one file per fold. |
+| `COMPACT_LADDER` | on | Claude Code only (pi: the setting `ladder`). `off` keeps only this fold's recap: no earlier folds, no files, no file notes. |
+| `COMPACT_PARTS_DIR` | `~/.claude/compact-parts` (pi: `~/.pi/agent/compact-parts`) | Where the folded text goes. One folder per session, one file per fold. |
 
 A file that cannot be written never stops a compaction; the recap then names no file.
 

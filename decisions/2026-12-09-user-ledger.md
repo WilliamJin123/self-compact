@@ -16,6 +16,13 @@ The recap kept a RULES list that the summarizer rewrote at each fold. One lazy f
 
 B. Each kind ends its own way: an ask when the work is done, a rule when the user reverses it, a decision when a later one replaces it. Paraphrase and lazy folds are no longer ways to lose an entry. The cost is a strict change format: a change list that does not parse means no changes, so nothing is lost.
 
+## Changed 2026-12-31 (0.94.0)
+
+- A rule or a decision closes only when the reason quotes the user's words. Before, code closed any id the summarizer named. In 184 real folds in pi, 14 of 15 such closes already did, so the check costs nothing.
+- Asks and decisions keep half of the cap for themselves. Before, rules over 3k tokens pushed out every open ask. The largest real ledger so far is 1,459 tokens.
+- On Claude Code, the plugin's own `next` prompt, notices and other sessions' messages no longer count as typed.
+- Still open: a new rule that the summarizer does not list is lost, and nothing notices it.
+
 ## When to switch
 
 If summarizers start to misfile kinds often, move the kind call to code (keywords such as "never", "always", "from now on") and leave the model only the close. If ledgers outgrow the 3k cap in real use, move closed and old entries to the fold files and keep only ids in the recap.
