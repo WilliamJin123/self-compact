@@ -1,15 +1,16 @@
 // self-compact for pi: the same folds as the Claude Code plugin (CompactWhenDone, the hard gate,
 // the push reminder, the user ledger), on pi's own hooks. Settings: `selfCompact` in pi's settings.json.
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { appendFileSync, cpSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { StringEnum } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { convertToLlm, serializeConversation, SettingsManager } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { CONTINUE, DESCRIPTION, decide, instructionsFor, k, limits, REMIND, remindRule, stopped, TOOL } from "../hooks/when-done.ts";
-import { around, recall } from "../hooks/recall.mjs";
-import { keepAnswers, RECALL, RECALL_DESCRIPTION } from "../hooks/recall-tool.ts";
-import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, recallText, shapeFold } from "./fold.ts";
+import { FILL_MS, keepAnswers, RECALL, RECALL_DESCRIPTION, RECALL_INPUT, recallArgv, recallMs, SLOW } from "../hooks/recall-tool.ts";
+import { causeOf, type FoldState, isState, MIDRUN, plain, promptFor, shapeFold } from "./fold.ts";
 
 type Settings = {
 	hardGateTokens?: number;
@@ -58,7 +59,13 @@ const lastFailed = (ctx: ExtensionContext) => {
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }], details: undefined });
 
-export default function (pi: ExtensionAPI) {
+// The package's folder comes from index.ts. One from before 0.97 gives none, and deletes the temporary copy it loads
+// this file from: the files of the search are then kept here. Drop this once no session runs that old.
+const HERE = fileURLToPath(new URL("..", import.meta.url));
+const KEPT = join(homedir(), ".local/share/self-compact/code");
+if (HERE.startsWith(tmpdir())) cpSync(join(HERE, "hooks"), join(KEPT, "hooks"), { recursive: true });
+
+export default function (pi: ExtensionAPI, root: string = HERE.startsWith(tmpdir()) ? KEPT : HERE) {
 	// Read from disk at each use: pi.getSettings() is the copy from the last load. A file that does not parse keeps the last good values.
 	let good: Settings | undefined;
 	const cfg = (ctx: ExtensionContext): Settings => {
@@ -149,33 +156,38 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	// Runs in process, and lets pi draw between pieces: a pi session file is small, and index.ts deletes a swapped version's files after load.
+	// In a node process of its own: a slow pattern or a large chat cannot freeze the screen.
+	const RECALL_JS = join(root, "hooks/recall.mjs");
 	pi.registerTool({
 		name: RECALL,
 		label: "Recall",
 		description: RECALL_DESCRIPTION,
-		promptSnippet: "Search this session's older text, folded parts included",
+		promptSnippet: "Search this chat's older text, folded parts included, or your other chats",
 		parameters: Type.Object({
-			words: Type.Optional(Type.String({ description: "What to find: a few rare words, or a pattern with regex." })),
-			regex: Type.Optional(Type.Boolean({ description: "Read words as one regular expression." })),
-			around: Type.Optional(Type.String({ description: "A hit's uuid: show that turn in full instead of searching." })),
-			source: Type.Optional(Type.String({ description: "With around: the hit's source, when it is subagent:<id>." })),
-			limit: Type.Optional(Type.Number({ description: "Most hits to show (8)." })),
+			words: Type.Optional(Type.String({ description: RECALL_INPUT.words })),
+			chats: Type.Optional(StringEnum(["self", "others"] as const, { description: RECALL_INPUT.chats })),
+			regex: Type.Optional(Type.Boolean({ description: RECALL_INPUT.regex })),
+			around: Type.Optional(Type.String({ description: RECALL_INPUT.around })),
+			source: Type.Optional(Type.String({ description: RECALL_INPUT.source })),
+			limit: Type.Optional(Type.Number({ description: RECALL_INPUT.limit })),
 		}),
-		async execute(_id, params, _signal, _onUpdate, ctx) {
+		async execute(_id, params, signal, _onUpdate, ctx) {
 			const file = ctx.sessionManager.getSessionFile();
 			if (!file) throw new Error("This session is not saved to a file: nothing to search.");
-			const at = { home: homedir(), session: ctx.sessionManager.getSessionId(), file };
-			const uuid = params.around?.trim();
-			const words = params.words?.trim();
-			if (!uuid && !words) throw new Error("Give words to find, or around: a hit's uuid.");
-			const limit = params.limit && params.limit > 0 ? Math.floor(params.limit) : undefined;
-			const out: { error?: string } = uuid
-				? await around({ ...at, uuid, source: params.source?.trim() || undefined })
-				: await recall({ ...at, terms: params.regex ? [words] : (words as string).split(/\s+/), regex: params.regex, limit });
-			if (out.error) throw new Error(out.error);
-			return text(recallText(out, uuid));
+			const argv = recallArgv(params, { session: ctx.sessionManager.getSessionId(), file });
+			if (typeof argv === "string") throw new Error(argv);
+			const r = await pi.exec(process.execPath, [RECALL_JS, ...argv], { signal, timeout: recallMs(params) });
+			if (r.killed) throw new Error(signal?.aborted ? "Recall was stopped." : params.regex ? SLOW : "Recall did not end in time.");
+			if (r.code !== 0) throw new Error(r.stdout || r.stderr || `recall exited ${r.code}`);
+			return text(r.stdout);
 		},
+	});
+	// What other chats said goes into the chat index after a run, in the background.
+	let filled = 0;
+	pi.on("agent_settled", async (_e, ctx) => {
+		if (isSub(ctx) || Date.now() - filled < FILL_MS) return;
+		filled = Date.now();
+		void pi.exec(process.execPath, [RECALL_JS, "--fill-behind"]).catch(() => undefined);
 	});
 
 	pi.on("tool_result", async (e, ctx) => {

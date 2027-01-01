@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { around, recall } from "../hooks/recall.mjs";
+import { around, recall, show } from "../hooks/recall.mjs";
 import { keepAnswers } from "../hooks/recall-tool.ts";
-import { causeOf, isState, plain, promptFor, recallText, shapeFold } from "./fold.ts";
+import { causeOf, isState, plain, promptFor, shapeFold } from "./fold.ts";
 
 const OUT = `LEDGER:
 + rule: "use pnpm, never npm"
@@ -130,15 +130,15 @@ test("Recall reads a pi session: folds, recaps, notices, subagents, what is in v
 	mkdirSync(join(dir, "s1"));
 	save(join(dir, "s1", "sub.jsonl"), [msg("e8", { role: "assistant", content: [{ type: "text", text: "saw blue-7" }] })]);
 	try {
-		const at = { home: "/none", session: "s1", file };
-		const r = await recall({ ...at, terms: ["BLUE-7"] });
+		const at = { home: dir, session: "s1", file };
+		const r = await recall({ ...at, words: "BLUE-7" });
 		assert.deepEqual(
 			r.hits?.map((h) => `${h.source} ${h.uuid} ${h.kind} ${h.chapter}`),
 			["main e1 user 0", "subagent:sub e8 assistant 0", "main e2 tool:bash 0"],
 		);
 		// after the compaction, the recap itself, and e3, which it kept
 		assert.deepEqual(r.visible?.map((h) => h.uuid).sort(), ["e3", "e4", "e7"]);
-		assert.deepEqual((await recall({ ...at, terms: ["--file", "x"] })).hits?.map((h) => h.uuid), ["e2"]);
+		assert.deepEqual((await recall({ ...at, words: "--file x" })).hits?.map((h) => h.uuid), ["e2"]);
 		assert.deepEqual((await around({ ...at, uuid: "e3", n: 1 })).turns?.map((t) => t.uuid), ["e2", "e3", "e4"]);
 		assert.deepEqual((await around({ ...at, uuid: "e8", source: "subagent:sub" })).turns?.map((t) => t.uuid), ["e8"]);
 	} finally {
@@ -148,8 +148,8 @@ test("Recall reads a pi session: folds, recaps, notices, subagents, what is in v
 
 test("Recall's output keeps the turn asked for and cuts its neighbours", () => {
 	const t = (uuid: string) => ({ uuid, blocks: [{ kind: "result", text: "x".repeat(10_000) }] });
-	const out = JSON.parse(recallText({ turns: [t("a"), t("b")] }, "b"));
+	const out = JSON.parse(show({ turns: [t("a"), t("b")] }, "b"));
 	assert.ok(out.turns[0].blocks[0].text.length < 2_100);
 	assert.equal(out.turns[1].blocks[0].text.length, 10_000);
-	assert.ok(recallText({ hits: "y".repeat(90_000) }).length < 50_100);
+	assert.ok(show({ hits: "y".repeat(90_000) }).length < 50_100);
 });

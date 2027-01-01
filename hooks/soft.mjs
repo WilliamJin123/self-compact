@@ -1,19 +1,6 @@
 // Soft search for Recall: the texts closest to some words, best first. Not every word must match, and typos are allowed.
-// BM25 comes from SQLite's FTS5, which Node holds (node:sqlite). The index is made for one search, in a temp file that SQLite removes.
-
-// null: this host has no SQLite with FTS5. The caller then searches for the exact words.
-export const open = () => {
-  const warn = process.emitWarning
-  try {
-    process.emitWarning = () => {} // Node calls node:sqlite experimental on stderr, which is pi's screen
-    const { DatabaseSync } = process.getBuiltinModule('node:sqlite')
-    const db = new DatabaseSync('')
-    db.exec(`pragma journal_mode = off; pragma synchronous = off;
-      create virtual table t using fts5(text, doc unindexed, tokenize = 'porter unicode61');
-      create virtual table v using fts5vocab(t, row); begin`)
-    return db
-  } catch { return null } finally { process.emitWarning = warn }
-}
+// BM25 comes from the word index that chat-index.mjs fills (SQLite's FTS5). This file ranks: it writes nothing.
+import { PER } from './chat-index.mjs'
 
 const WORD = /[\p{L}\p{N}]+/gu
 const NAME = /[\p{L}\p{N}]+(?:[-._/@:=][\p{L}\p{N}]+)+/gu
@@ -58,7 +45,6 @@ const stem = w => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '').replace(/e$/
 // The user's words count most, then the model's; a recap repeats what a message says better.
 const KIND = { user: 1.6, assistant: 1.15, tool: 1, result: 0.9, summary: 0.7, notice: 0.6 }
 const RARE = 3 // a word in fewer pieces than this may be a typo, here or there
-const kindOf = d => d.kind.split(':')[0]
 
 // The part of a text that holds the most of the words.
 const best = (text, words, width) => {
@@ -74,81 +60,80 @@ const best = (text, words, width) => {
   return `${s ? '[…] ' : ''}${text.slice(s, s + width).trim()}${s + width < text.length ? ' […]' : ''}`
 }
 
-// add each text, then search once: { hits, seen, total, spelled }.
-// visible(doc): the session still has that text in view. skip(doc): never shown (the words of the message that asks).
-export const softIndex = db => {
-  const put = db.prepare('insert into t values (?, ?)')
-  const docs = []
-  const typed = new Set() // words of the user's messages: their typos are looked for even when the word itself is common
-  const add = (doc, text) => {
-    if (!text) return
-    if (doc.kind === 'user') for (const w of text.toLowerCase().match(WORD) ?? []) if (w.length > 4 && w.length < 30) typed.add(w)
-    for (const p of pieces(text)) put.run(p, docs.length)
-    docs.push(doc)
-  }
-  const search = (query, { limit, width, visible = () => false, skip = () => false }) => {
-    db.exec('commit')
-    const words = wordsOf(query)
-    const total = db.prepare('select count(*) n from t').get().n
-    if (!words.length || !total) return { hits: [], seen: [], total: 0 }
-    const find = db.prepare('select rowid r from t where t match ?')
-    const rowsOf = match => find.all(match).map(x => x.r)
-    const idf = n => Math.log(1 + (total - n + 0.5) / (n + 0.5))
-    const spelled = {}
-    let vocab
-    const terms = words.map(w => {
-      const q = `"${w}"${w.length > 3 ? '*' : ''}`
-      const rows = new Set(rowsOf(q))
-      const near = []
-      if (w.length > 3 && !/\d/.test(w)) {
-        const max = w.length > 7 ? 2 : 1
-        const close = x => x !== w && x[0] === w[0] && !x.startsWith(w) && Math.min(edits(w, x, max), edits(stem(w), x, 1)) <= max
-        if (rows.size < RARE) {
-          vocab ??= db.prepare('select term from v').all().map(x => x.term)
-          near.push(...vocab.filter(close).slice(0, 12))
-        } else if (w.length > 4) near.push(...[...typed].filter(x => close(x) && rowsOf(`"${x}"`).length < RARE).slice(0, 6))
-        if (near.length) { spelled[w] = near; for (const r of rowsOf(near.map(x => `"${x}"`).join(' OR '))) rows.add(r) }
+// The words of the user's messages long enough to hold a typo: a typo of theirs is looked for even when the word itself is common.
+export const typedWords = text => [...new Set(text.toLowerCase().match(WORD) ?? [])].filter(w => w.length > 4 && w.length < 30)
+
+// { hits, seen, total, spelled }. scope: { all: FTS query for its texts, in: q => the same for a query inside it }.
+// visible(doc): the chat still has that text in view. skip(doc): never shown (the message that asks, a fenced chat).
+export const search = (db, query, scope, { limit, width, visible = () => false, skip = () => false }) => {
+  const words = wordsOf(query)
+  const total = scope.all ? db.prepare('select count(*) n from word where word match ?').get(scope.all).n : db.prepare('select count(*) n from word_docsize').get().n
+  if (!words.length || !total) return { hits: [], seen: [], total: 0 }
+  const find = db.prepare('select rowid r from word where word match ?')
+  const rowsOf = q => find.all(scope.in(q)).map(x => x.r)
+  const idf = n => Math.log(1 + (total - n + 0.5) / (n + 0.5))
+  const starting = (table, col, w) => db.prepare(`select ${col} w from ${table} where ${col} >= ? and ${col} < ?`).all(w[0], String.fromCodePoint(w.codePointAt(0) + 1)).map(x => x.w)
+  const spelled = {}
+  const terms = words.map(w => {
+    const q = `"${w}"${w.length > 3 ? '*' : ''}`
+    const rows = new Set(rowsOf(q))
+    const near = []
+    if (w.length > 3 && !/\d/.test(w)) {
+      const max = w.length > 7 ? 2 : 1
+      const off = x => x === w || x.startsWith(w) ? 9 : Math.min(edits(w, x, max), edits(stem(w), x, 1))
+      const pick = (list, most, ok) => {
+        for (const [x] of list.map(x => [x, off(x)]).filter(x => x[1] <= max).sort((a, b) => a[1] - b[1]).slice(0, 60)) {
+          if (near.length >= most) break
+          const got = rowsOf(`"${x}"`)
+          if (got.length && ok(got.length)) { near.push(x); for (const r of got) rows.add(r) }
+        }
       }
-      return { w, q: [q, ...near.map(x => `"${x}"`)], rows, idf: idf(rows.size) }
-    })
-    // a name such as test-board.json or PORT=3055 also counts as a whole
-    const names = list(query, NAME).map(n => ({ w: n, rows: new Set(rowsOf(`"${n.replace(/[^\p{L}\p{N}]+/gu, ' ')}"*`)) }))
-      .filter(n => n.rows.size).map(n => ({ ...n, idf: idf(n.rows.size) }))
-    const all = [...terms, ...names]
-    const sum = all.reduce((s, t) => s + t.idf, 0)
-    const top = new Map() // each doc's best piece
-    for (const { r, doc, s } of db.prepare('select rowid r, doc, -bm25(t) s from t where t match ? order by bm25(t) limit 3000').all(terms.flatMap(t => t.q).join(' OR '))) {
-      const got = all.filter(t => t.rows.has(r))
-      const part = got.reduce((n, t) => n + t.idf, 0) / sum
-      const score = (s + names.reduce((n, t) => n + (t.rows.has(r) ? t.idf : 0), 0)) * (0.3 + 0.7 * part) * (KIND[kindOf(docs[doc])] ?? 1)
-      if (!(top.get(doc)?.score >= score)) top.set(doc, { doc: docs[doc], r, part, score, missing: terms.filter(t => !t.rows.has(r)).map(t => t.w) })
+      if (rows.size < RARE) pick(starting('vocab', 'term', w), 12, () => true)
+      else if (w.length > 4) pick(starting('typed', 'w', w), 6, n => n < RARE)
+      if (near.length) spelled[w] = near
     }
-    const ranked = [...top.values()].sort((a, b) => b.score - a.score || String(b.doc.at).localeCompare(String(a.doc.at)))
-    // a text with few of the words is noise, and more so beside one that has them all
-    const floor = Math.max(0.34, 0.5 * ranked.reduce((m, x) => Math.max(m, x.part), 0))
-    const good = ranked.filter(x => x.part >= floor && !skip(x.doc))
-    const textOf = db.prepare('select text from t where rowid = ?')
-    const marks = terms.flatMap(t => [stem(t.w), ...(spelled[t.w] ?? [])])
-    const kept = []
-    const fresh = text => { // the same lines come back in later recaps and reads: once is enough
-      const set = new Set(text.toLowerCase().match(WORD) ?? [])
-      // of about the same length, or a short quote would hide in any long text
-      const same = kept.some(k => { let n = 0; for (const w of set) if (k.has(w)) n++; return n > 0.8 * set.size && set.size > 0.5 * k.size })
-      if (!same) kept.push(set)
-      return !same
-    }
-    const take = (from, max, size) => {
-      const out = []
-      for (const x of from) {
-        if (out.length >= max) break
-        const text = textOf.get(x.r).text
-        if (fresh(text)) out.push({ ...x.doc, ...(x.missing.length ? { missing: x.missing } : {}), text: best(text, marks, size) })
-      }
-      return out
-    }
-    const seen = take(good.filter(x => visible(x.doc) && x.part >= 0.6), 3, 160)
-    const older = good.filter(x => !visible(x.doc))
-    return { hits: take(older, limit, width), seen, total: older.length, ...(Object.keys(spelled).length ? { spelled } : {}) }
+    return { w, q: [q, ...near.map(x => `"${x}"`)], rows, idf: idf(rows.size) }
+  })
+  // a name such as test-board.json or PORT=3055 also counts as a whole
+  const names = list(query, NAME).map(n => ({ w: n, rows: new Set(rowsOf(`"${n.replace(/[^\p{L}\p{N}]+/gu, ' ')}"*`)) }))
+    .filter(n => n.rows.size).map(n => ({ ...n, idf: idf(n.rows.size) }))
+  const all = [...terms, ...names]
+  const sum = all.reduce((s, t) => s + t.idf, 0)
+  const docOf = db.prepare('select d.id, d.uuid, d.at, d.chapter, d.kind, d.off, d.file, f.source, f.chat, f.path from doc d join file f on f.id = d.file where d.id = ?')
+  const docs = new Map(), top = new Map() // top: each text's best piece
+  for (const { r, s } of db.prepare('select rowid r, -bm25(word, 1, 0) s from word where word match ? order by s desc limit 3000').all(scope.in(terms.flatMap(t => t.q).join(' OR ')))) {
+    const id = Math.floor(r / PER)
+    if (!docs.has(id)) docs.set(id, docOf.get(id))
+    const doc = docs.get(id)
+    const part = all.reduce((n, t) => n + (t.rows.has(r) ? t.idf : 0), 0) / sum
+    const score = (s + names.reduce((n, t) => n + (t.rows.has(r) ? t.idf : 0), 0)) * (0.3 + 0.7 * part) * (KIND[doc.kind.split(':')[0]] ?? 1)
+    if (!(top.get(id)?.score >= score)) top.set(id, { doc, r, part, score, missing: terms.filter(t => !t.rows.has(r)).map(t => t.w) })
   }
-  return { add, search, close: () => db.close() }
+  const ranked = [...top.values()].sort((a, b) => b.score - a.score || String(b.doc.at).localeCompare(String(a.doc.at)))
+  // a text with few of the words is noise, and more so beside one that has them all
+  const floor = Math.max(0.34, 0.5 * ranked.reduce((m, x) => Math.max(m, x.part), 0))
+  const good = ranked.filter(x => x.part >= floor)
+  const textOf = db.prepare('select text from doc where id = ?')
+  const marks = terms.flatMap(t => [stem(t.w), ...(spelled[t.w] ?? [])])
+  const kept = []
+  const fresh = text => { // the same lines come back in later recaps and reads: once is enough
+    const set = new Set(text.toLowerCase().match(WORD) ?? [])
+    // of about the same length, or a short quote would hide in any long text
+    const same = kept.some(k => { let n = 0; for (const w of set) if (k.has(w)) n++; return n > 0.8 * set.size && set.size > 0.5 * k.size })
+    if (!same) kept.push(set)
+    return !same
+  }
+  const take = (from, max, size) => {
+    const out = []
+    for (const x of from) {
+      if (out.length >= max) break
+      const { text } = textOf.get(x.doc.id)
+      const piece = pieces(text)[x.r % PER] ?? text
+      if (!skip(x.doc) && fresh(piece)) out.push({ doc: x.doc, size: text.length, ...(x.missing.length ? { missing: x.missing } : {}), text: best(piece, marks, size) })
+    }
+    return out
+  }
+  const seen = take(good.filter(x => visible(x.doc) && x.part >= 0.6), 3, 160)
+  const older = good.filter(x => !visible(x.doc))
+  return { hits: take(older, limit, width), seen, total: older.length, ...(Object.keys(spelled).length ? { spelled } : {}) }
 }

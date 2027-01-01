@@ -17,7 +17,7 @@ import {
   SCHEMA,
   TOOL,
 } from "./when-done.ts";
-import { keepAnswers, RECALL, RECALL_DESCRIPTION, RECALL_SCHEMA, type RecallInput, recallArgv } from "./recall-tool.ts";
+import { FILL_MS, keepAnswers, RECALL, RECALL_DESCRIPTION, RECALL_SCHEMA, type RecallInput, recallArgv, recallMs, SLOW } from "./recall-tool.ts";
 
 export { tokens };
 
@@ -200,6 +200,8 @@ let turn = "";
 let pending: { turn: string; instructions: string; next?: string } | undefined;
 // The names above are set at session.start; this one holds with no state.
 const isRecall = (tool: string | undefined) => tool !== undefined && (tool === recallTool || tool === `mcp__self-compact__${RECALL}`);
+// When the chat index was last asked to take in the other chats.
+let filled = 0;
 // The turn that got the reminder: once per turn.
 let reminded = "";
 // Set by a CompactWhenDone fold with no next: the work is closed until a new prompt.
@@ -261,21 +263,20 @@ export const register: Register = (on, options) => {
     return { decision: "allow" as const, reason: "self-compact allows its own tool" };
   });
   on("tool.run", async ($, e, next) => {
-    // Recall: read only, any loop. A child node process streams the transcript (a plugin read caps at 4 MiB).
+    // Recall: read only, any loop, in a node process of its own.
     // A throw here would skip the hook, and the host then says that no hook answered: every fault is a result.
     if (!off && isRecall(e.tool)) {
+      const input = e as unknown as RecallInput;
       try {
-        const argv = recallArgv(e as unknown as RecallInput, await $.session.id(), e.agentId !== undefined);
+        const argv = recallArgv(input, { session: await $.session.id(), unseen: e.agentId !== undefined });
         if (typeof argv === "string") return { result: argv, isError: true };
-        // above recall.mjs's own 90 s budget, which returns what it found
-        const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], {
-          timeoutMs: 120_000,
-        });
+        const r = await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, ...argv], { timeoutMs: recallMs(input) });
         return r.exitCode === 0
           ? { result: r.stdout }
           : { result: r.stdout || r.stderr || `recall exited ${r.exitCode}`, isError: true };
       } catch (err) {
-        return { result: `Recall failed: ${String((err as Error)?.message ?? err).slice(0, 300)}`, isError: true };
+        const why = String((err as Error)?.message ?? err).slice(0, 300);
+        return { result: `Recall failed: ${input.regex && /time/i.test(why) ? SLOW : why}`, isError: true };
       }
     }
     if (off || registered === undefined || e.tool !== registered) return next(e);
@@ -307,6 +308,13 @@ export const register: Register = (on, options) => {
   // The one place a fold starts: a compaction raises no turn.complete, so it cannot start another.
   on("turn.complete", async ($, e, next) => {
     if (off || e.agentId !== undefined) return next(e);
+    // What other chats said goes into the chat index, in a process of its own. Its faults never reach the fold below.
+    void (async () => {
+      const now = await $.clock.now();
+      if (now - filled < FILL_MS) return;
+      filled = now;
+      await $.process.run(["node", `${$.plugin.root}/hooks/recall.mjs`, "--fill-behind"]);
+    })().catch(() => undefined);
     const usage = await $.session.usage().catch(() => undefined);
     const d = decide({
       pending,

@@ -8,7 +8,7 @@ from board import arrow, choices, done, mark, promises, shape, table, text, top
 
 here = 'Architecture/Self-compact/Main diagram'
 T = top(here, 'self-compact: a long agent chat folds, and keeps its user\'s words', 'A chat has a size limit, so old turns become a summary: a fold. This plugin decides when, and what stays. Each part shows only what it promises.',
- ('It must', '1. let the model fold when its work is done\n2. fold between turns past a limit\n3. carry what the user asked, word for word\n4. keep the text that a fold drops\n5. find a detail in the whole chat again'),
+ ('It must', '1. let the model fold when its work is done\n2. fold between turns past a limit\n3. carry what the user asked, word for word\n4. keep the text that a fold drops\n5. find a detail again, in this chat or another'),
  ('It must hold', '- the ledger takes only words the user typed\n- a rule closes only with the user\'s own words\n- a lazy summary cannot lose an entry\n- old DONE lines are copied, never rewritten\n- if we break, the host folds without us'),
  ('Entities', 'Fold       old turns out, one recap in\nLedger     the user\'s asks, rules, decisions\nRecap      the one text that a fold leaves\nPart       what an earlier fold did: its DONE\nPart file  the full text that a fold dropped'),
  ('Load, Dec 20 to 31', '25 chats, 571 folds, 188 in one chat\na fold: 17 s median, 95% within 36 s\nthe largest ledger: 1,459 tokens of 3,000\n485 MB of part files. Nothing deletes them')) + 60
@@ -30,7 +30,7 @@ mark('A', 1760, W + 252)
 arrow('mo', 'fold'); arrow('ga', 'fold'); arrow('he', 'fold'); arrow('ho', 'fold')
 shape('files', 'folder', 1880, W + 240, 'part files', width=180, height=120); arrow('fil', 'files'); text(1850, W + 380, 'A folder for each\nchat, a file for\neach fold.', 18)
 shape('tr', 'notebook', 740, end + 90, 'the transcript'); text(700, end + 245, 'The host writes every\nturn here. A fold does\nnot touch it.', 18)
-r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'the texts and calls closest to them')], w=870, a=170, b=440)
+r = promises('rc', 1130, end + 60, 'Recall', 'a tool of the model', [('se', 'search', 'some words', 'the closest texts, of any chat')], w=870, a=170, b=440)
 arrow('tr', 'rc')
 shape('ai', 'cloud', 2320, W + 80, 'a model'); arrow('sum', 'ai'); text(2280, W + 230, 'Reads the turns that go.\nAsked for 500 words at\nmost. In pi, the median fold:\n71,000 tokens in, 1,900 out.', 18)
 

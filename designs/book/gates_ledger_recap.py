@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# Devboard page "Architecture/Self-compact/Gates, ledger, Recall": when a fold may run, how the user's words are kept, what a recap holds, how a detail is found
-# redraw: ~/.agents/skills/excalidraw-skill/scripts/redraw.sh designs/book/gates_ledger_recall.py "Architecture/Self-compact/Gates, ledger, Recall"
+# Devboard page "Architecture/Self-compact/Gates, ledger, recap": when a fold may run, how the user's words are kept, what a recap holds
+# redraw: ~/.agents/skills/excalidraw-skill/scripts/redraw.sh designs/book/gates_ledger_recap.py "Architecture/Self-compact/Gates, ledger, recap"
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path.home() / '.agents/skills/excalidraw-skill/scripts'))
 from board import arrow, box, choice, done, dot, edges, entity, gate, head, mark, patterns, shape, table, text, top
 
-here = 'Architecture/Self-compact/Gates, ledger, Recall'
-top(here, 'self-compact: gates, ledger, Recall', '$name=5 is a setting, with its value now. A plain number is fixed. A black dot is a pattern, listed at the end.')
+here = 'Architecture/Self-compact/Gates, ledger, recap'
+top(here, 'self-compact: gates, ledger, recap', '$name=5 is a setting, with its value now. A plain number is fixed. A black dot is a pattern, listed at the end.')
 
 # 1. when
 Y = 150
@@ -57,36 +57,21 @@ t2 = table(800, b5 + 90, [440, 640], [
  ('the host changed its format', 'we step aside, and its own fold stands')], ('when', 'what is left'))
 yc = choice('C', 2260, C - 20, 'How are the older folds kept?', 'their DONE lines, frozen. Over the limit the older half goes at once', 'no word ever changes, and each file can be read', 'half of the memory leaves in one step', ['a summary of the summaries: words drift', 'keep them all: 188 folds in one chat'], 'Recall is asked mostly for the part that left', True)
 
-# 4. recall
-Y = max(b4, t2, b6, yc) + 70
-head(Y, '4. Recall: one detail out of gigabytes', 'A recap is an index. An exact command or an error text is in the transcript, and pictures make that file huge.')
-D = Y + 150
-S = [('r1', 'read', '16 MB at a time,\nwhole lines'), ('r2', 'index', 'each text, in pieces, into\na temporary SQLite table'), ('r3', 'spell', 'a rare word also looks\nfor words close to it'), ('r4', 'rank', 'rare words count more,\nand so do my own'), ('r5', 'answer', 'best first, 8 hits. What is\nin view is one short line')]
-for i, (k, t, d) in enumerate(S):
-    x = i * 420; box(k, x, D, t, d, width=335, height=135)
-    if i: arrow(S[i - 1][0], k)
-    if k == 'r2': dot(5, x + 305, D - 24)
-text(0, D + 165, 'It stops after 90 s: it answers with what it has, and it says what it did not read. First the chat from its start, then large results, then subagents, newest first.\nMeasured: 300 MB in 2 to 4 s, 1.5 GB in 9 s. Over 3 GB there is no index: raw bytes, and only a line with all the words is parsed. 12.6 GB took 39 s.', 20); mark('D', -24, D - 24)
-yd = choice('D', 2260, D - 20, 'Keep an index, or make one each time?', 'make it for one search, then drop it', 'nothing to store or to repair', 'each search costs the size of the chat', 'an index kept for each chat: one more thing to keep right', 'a search takes over 10 s in daily use', True)
-
-Y = max(D + 250, yd) + 60
-head(Y, '5. Patterns')
+Y = max(b4, t2, b6, yc) + 60
+head(Y, '4. Patterns')
 P = [('Deferred action', 'The tool makes a note, and a safe moment does the work.\nThe turn id tells an old note from a new one.', 'decide, hooks/when-done.ts'),
  ('Send the change, not the state', 'The unsafe writer sends small changes. The safe one holds\nthe state, so what is not named cannot be lost.', 'apply, hooks/ledger.ts'),
  ('Claim check', 'The recap holds a name, the file holds the text.', 'recap, hooks/ladder.ts'),
- ('Fail open', 'A shape we do not know, or an error of ours: the host\'s\nown fold stands. A full chat is worse than a plain fold.', 'plan, hooks/register.tsx'),
- ('Filter before you parse', 'For a huge chat, a test on raw bytes throws most lines\naway. Only what can match becomes text, and then JSON.', 'exact, hooks/recall.mjs')]
+ ('Fail open', 'A shape we do not know, or an error of ours: the host\'s\nown fold stands. A full chat is worse than a plain fold.', 'plan, hooks/register.tsx')]
 Y = patterns(Y + 80, P) + 20
-head(Y, '6. Edge case breakdown')
+head(Y, '5. Edge case breakdown')
 edges(Y + 80, [
  ('The chat is ten times larger. What breaks first?',
-  'Recall. Past 3 GB it goes back to an exact scan: every word must match, and a typo finds nothing. Later it stops at 90 s: one chat of 6.4 GB took 63 s, one of 12.6 GB took 39 s. It reads subagents last, so those are missed first. When the chat file alone is that large, its newest turns are missed too, for it reads from the start. It says so. I would keep an index on the disk, and read from the end. A fold hardly grows: asks, decisions, earlier folds and what stays all have a limit. Only rules have none.'),
+  'Nothing in a fold: asks, decisions, earlier folds and what stays all have a limit. Only rules have none. With many rules the recap grows, and each turn pays for it. In use, the largest ledger was half of its 3,000 tokens. The part files grow with the chat, and nothing deletes them. How the search holds up is on the page Recall.'),
  ('The model is down when the chat is full. What is lost?',
   'Nothing that is saved. In Claude Code the fold fails, and ledger and recap are as they were. In pi its own summary is tried, by default on the same model, so that fails too. The user must wait until the model is back, or pick another one.'),
  ('Why does the model not simply write the new ledger?',
   'It did, before. Each fold had to copy the whole list, and one day a model wrote "all rules in the earlier recap still stand" in place of the rules. A change that is not sent now means "as before".'),
- ('In pi, the model calls Recall with the pattern "(\\w+\\s?)+$". The chat holds a long word with "!" after it. Does the 90 s limit stop it?',
-  'No. The limit is checked between two reads of the file, and JavaScript cannot stop a pattern in the middle of a text. A text of 28 letters took 3.7 s with this pattern, and each letter more doubles the time. In pi the search runs in pi\'s own process, so the screen and the keys freeze until it ends, or until I kill pi. In Claude Code the search is a separate process, and the host kills it after 120 s.\nFix: Run a pattern search in a worker thread or a child process in pi too, and end it when the time is over.'),
  ('The ledger holds my rule "never push to main". Later I type only "push to main". Does the next fold close the rule?',
   'No. A rule closes only with words of mine that are not part of the rule itself. "push to main" stands inside "never push to main", so code keeps the rule. The model may also add "push to main" as a new rule. Then both stand in the ledger, and they say opposite things. One more word helps: "from now on push to main" does close it, when the model quotes all of it. There is no command to remove an entry.\nFix: Accept a quote that is part of the rule when it is the whole message that I typed, or is in a message newer than the rule.'),
  ('Version 0.96.0 has a bug, so I go back to 0.95.1 in Claude Code. What do my chats remember?',
@@ -100,5 +85,5 @@ edges(Y + 80, [
  ('A fold starts a turn with "next", and that turn asks for a fold with "next" again. Can this run all night and cost money?',
   'Yes. No code counts the rounds, and there is no cap on the cost. The only brake is the floor: under 75k tokens the tool says no, and the model goes on in the same turn. So each round must first fill the chat to 75k again. With floorTokens at 0 this brake is gone. Our own limit of 220k never starts a turn. Only a call of the model with "next" does, and its text allows that only for work that I asked for.'),
  ('I paste an API key into the chat, and then it folds. Where is the key now, and how do I get rid of it?',
-  'In at least two files: the transcript of the host, and the part file of that fold. Both hold it as plain text, for no code hides secrets. Recall reads the transcript, so the model can find it again. The fold is told not to write a key only for answers that it looked up with Recall. Deleting the part file harms no later fold, but the transcript still has the key. The safe way is to cancel the key where it was made.\nFix: Replace texts that look like known kinds of keys before a part file is written, and tell every fold never to write a key.')])
+  'In two files: the transcript of the host, and the part file of that fold. Both hold it as plain text. The index of Recall hides it, when it looks like a key or stands beside a name such as API_KEY. The fold is told not to write a key only for answers that it looked up with Recall. Deleting the part file harms no later fold, but the transcript still has the key. The safe way is to cancel the key where it was made.\nFix: The code that hides keys for the index is there now. Use it for the part file too, and tell every fold never to write a key.')])
 done()

@@ -33,14 +33,20 @@ a = table(0, Y + 100, [330, 270, 620], [
  ('remindAfter', 'git push', 'After it, one line asks: is the work closed?'),
  ('summaryModel', 'the chat\'s own', 'pi: the model that writes the recap'),
  ('ladder', 'on', 'Keep earlier folds and files. Else only the last recap'),
- ('partsDir', 'home folder', 'pi: where part files go. Else COMPACT_PARTS_DIR')], ('name', 'default', 'what it does'))
+ ('partsDir', 'home folder', 'pi: where part files go. Else COMPACT_PARTS_DIR'),
+ ('Recall: others', 'true', 'false: only this chat is searched and indexed'),
+ ('Recall: everyMinutes', '10', 'How often the other chats are taken in'),
+ ('Recall: resultDays', '30', 'Then the tool results of an unused chat go'),
+ ('Recall: freeGb', '5', 'With less disk free, other chats wait'),
+ ('Recall: fences', 'none', 'Subjects that stay apart, by name')], ('name', 'default', 'what it does'))
 b = table(1340, Y + 100, [480, 250, 560], [
  ('the gate, of the window', '90%', 'So a small model has a gate too'),
  ('the ledger', '3,000 tokens', 'Half of it is for asks and decisions'),
  ('earlier folds', '8, 6,000 tokens', 'Then the older half goes'),
  ('what stays, and the summary', '8,000 tokens', 'Claude Code. What stays: a tenth of the chat'),
  ('a recap call in pi', '5 min', 'Then pi writes its own summary'),
- ('Recall', '90 s, 8 hits', 'of 600 letters each. More with "limit"'),
+ ('a Recall answer', '8 hits', 'of 600 letters each. More with "limit"'),
+ ('time for a Recall', '120 s, 60 s', 'words, and a pattern. Then the host stops it'),
  ('a token', '3.5 letters', 'Our guess. The gate uses the real count')], ('fixed', 'now', ''))
 
 Y = max(a, b) + 60
@@ -50,12 +56,14 @@ a = table(0, Y + 70, [430, 780], [
  ('hooks/ledger.ts', 'The ledger: read changes, check, apply, show'),
  ('hooks/ladder.ts', 'The recap, the earlier folds, their cap'),
  ('hooks/recall.mjs, soft.mjs', 'The search, also from a shell. The ranking'),
+ ('hooks/chats.mjs, chat-index.mjs', 'Reads the chat files. The index, and who may write it'),
+ ('hooks/mask.mjs', 'Hides keys before the text goes in'),
  ('hooks/register.tsx', 'Claude Code: every hook'),
  ('pi/main.ts, pi/fold.ts', 'pi: every hook, and its prompt'),
  ('pi/index.ts', 'Loads new code at the next turn, with no restart')], ('file', 'what it holds'))
 b = table(1340, Y + 70, [500, 780], [
  ('CompactWhenDone(why, keep, next)', 'Fold at the end of this turn'),
- ('Recall(words)', 'The texts, calls and results closest to the words'),
+ ('Recall(words, chats)', 'The closest texts, calls and results: of this chat, or of\nthe others with chats: "others"'),
  ('Recall(around: id)', 'One turn in full, and 2 on each side'),
  ('folds.jsonl', 'A line for each fold: when, why, how large, which file'),
  ('node pi/live.mjs', '8 checks in a real pi. About 20 small calls')], ('tool', 'what it does'))
@@ -71,7 +79,7 @@ b = table(1340, Y + 70, [430, 850], [
  ('The state cannot be read', 'We step aside, and save nothing over it'),
  ('The host changes its format', 'We step aside. The old recap stays in the prompt'),
  ('New code does not load, pi', 'The old code goes on, and a warning shows'),
- ('Recall throws', 'An error text. The chat goes on')], ('what', 'then'))
+ ('Recall fails, or hangs', 'An error text. The chat goes on. More on its own page')], ('what', 'then'))
 
 Y = max(a, b) + 60
 head(Y, 'More choices')
@@ -79,7 +87,7 @@ a = choices(Y + 70, [
  ('Where does the recap live in Claude Code?', 'in plugin state, shown as the last part of the system prompt', 'it is no message, so the next fold cannot summarize it', 'we must paste it into the instructions of each fold', 'a message at the top, as before: it was folded with the rest', 'the host can keep data with a fold, as pi does', True),
  ('Who makes the summary call?', 'Claude Code: the host. pi: we do', 'no second call in the one, a cheap model possible in the other', 'the prompt is there twice. We strip the words that Claude Code puts around it', 'our own call in both: a second call in Claude Code', 'an update leaves such words in a recap', True),
  ('A fold failed. Does "next" still start?', 'yes, and the prompt says that it failed. Not when the user stopped it', 'the user asked for that work, and nothing else would wake the model', 'that work starts in a chat that is still full', 'wait for the user: a night can pass', 'the same fold fails again and again', True),
- ('How does Recall read in Claude Code?', 'a small node process that streams the file', 'a plugin may read 4 MB at a time. This reads it all', 'it needs node, and a process for each search', 'reads in pieces through the plugin: slow', 'the host can stream a file')])
+ ('Where does Recall run?', 'in a small node process of its own, on both hosts', 'a slow pattern cannot freeze the screen, and the host can stop it', 'it needs node, and 0.05 s to start', ['in the process of pi, as until 0.96: one bad pattern froze it', 'in the plugin of Claude Code: it reads 4 MB at a time, and has no SQLite'], 'the host gives a plugin a thread of its own')])
 
 Y = a
 head(Y, 'Weak today', 'What I would work on next.')

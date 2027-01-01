@@ -34,7 +34,7 @@ export default function (pi: ExtensionAPI) {
 			return off;
 		};
 		try {
-			version({ ...pi, on } as ExtensionAPI);
+			version({ ...pi, on } as ExtensionAPI, ROOT);
 		} catch (err) {
 			for (const off of mine) off();
 			throw err;

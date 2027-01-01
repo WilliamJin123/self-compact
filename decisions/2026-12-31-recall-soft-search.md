@@ -9,6 +9,8 @@ extends: [2026-12-20-recall-tool]
 covers: [hooks/soft.mjs, hooks/recall.mjs, hooks/recall-tool.ts, pi/main.ts, hooks/register.tsx]
 sources: ["owner 12-31: can we make it soft search, and smartly exclude recent messages"]
 ---
+On 2027-01-01 the index became a kept one, over every chat: `2027-01-01-recall-every-chat.md`. The ranking below still holds.
+
 ## Problem
 
 Measured on pi sessions, 12-21 to 12-31. Recall was 1.3% of the tool calls, so it was not overused, but many searches were wasted:

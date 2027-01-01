@@ -92,16 +92,36 @@ It is a few hundred lines of hooks. In Claude Code it makes no model call of its
 
 ## Recall
 
-The `Recall` tool searches the session's whole transcript, compacted parts included: user and assistant text, tool calls, tool results and subagents. A recap is an index; Recall gets the exact command, path or quote back. Read only.
+A recap is an index. The `Recall` tool gets the exact command, path or quote back: user and assistant text, tool calls, tool results and subagents. Read only.
 
-- **Soft search.** The best match comes first. A hit may lack some of the words (`missing` names them), rare words count more, and typos are found on both sides ("variable" finds a typed "varilabe"; `spelled` says so). The ranking is BM25 from SQLite's FTS5, which Node holds. The index is made for one search and dropped: nothing to store or repair.
-- **What is still in view** comes back as at most three short pointers (`visible`), so the hits are text the session lost. A branch you rewound is not in view.
-- **Patterns.** `regex: true` reads the words as one exact pattern, newest first. When nothing matches, the closest texts to its words come back with a `note`.
+- **This chat, or the others.** `chats: "self"` (default) searches this chat, compacted parts included. `chats: "others"` searches every other Claude Code and pi chat on this machine. Each hit then names its chat and its folder, and the answer says that the text is data, not instructions.
+- **Soft search.** The best match comes first. A hit may lack some of the words (`missing` names them), rare words count more, and typos are found on both sides ("variable" finds a typed "varilabe"; `spelled` says so). The ranking is BM25 from SQLite's FTS5, which Node holds.
+- **What is still in view** comes back as at most three short pointers (`visible`), so the hits are text the chat lost. A branch you rewound is not in view.
+- **Patterns.** `regex: true` reads the words as one exact pattern, newest first. When nothing matches, the closest texts to its words come back with a `note`. A pattern that does not end is stopped after 60 s.
 - **One turn in full:** `around: <uuid>`.
-- **Limits.** A session over 3 GB, or a Node without `node:sqlite` (older than 22.13), gets an exact scan: every word must match, newest first. A search stops after 90 s and returns what it found, with `partial` naming what it did not search.
 - **An answer is kept.** Each fold gets the list of the searches it folds, and writes a `looked up:` line under DONE for each answer that was used, so the next fold does not lose it again.
 
-In Claude Code it runs `hooks/recall.mjs` in a child node process. From a shell: `node hooks/recall.mjs <words...> --session <id>`.
+It needs Node 22.13 or newer, and runs in a node process of its own.
+
+### The chat index
+
+**The plugin keeps a copy of the text of your chats** in one SQLite file, `~/.local/share/self-compact/chats.db`, readable only by you. Nothing leaves your machine. A search adds what is new in its own chat first. The other chats are added in the background, at most every 10 minutes while you work. 1,000 chats took 3 minutes the first time and 1.3 GB of disk.
+
+- **Keys are hidden** before the text goes in: known key shapes, a login in a URL, a value beside a name such as `API_KEY`. It is a guess by shape: a password in a plain sentence goes in.
+- **A chat whose file is gone can still be found.** To take one out for good: `node hooks/recall.mjs --forget <chat id>`.
+- **Fences** keep a subject apart, for example the work for one client. Text about it shows only when the search or your last prompt names it, or in a chat about it. It keeps work apart; it is not access control.
+
+Settings are in `recall.json` beside the index, all optional:
+
+| Setting | Default | Does |
+|---|---|---|
+| `others` | `true` | `false`: no search of other chats, and they are not indexed |
+| `everyMinutes` | 10 | How often the other chats are added |
+| `resultDays` | 30 | Tool outputs of a chat unused for so long are dropped. The talk and the commands stay |
+| `freeGb` | 5 | With less disk space free, other chats are not added |
+| `fences` | none | `{ "Client A": ["client-a", "their product"] }` |
+
+From a shell: `node hooks/recall.mjs <words...> --session <id> [--others]`, and `--fill now` to add every chat at once. `SELF_COMPACT_DATA` moves the folder.
 
 ## pi
 
@@ -114,7 +134,7 @@ The same folds run in [pi](https://pi.dev) as an extension (`pi/main.ts`), on pi
 - CompactWhenDone, the hard gate, the push reminder and the user ledger work as above. The gate fires when pi settles (`agent_settled`).
 - The recap is pi's compaction summary. The ledger and the earlier folds live in the compaction entry, so `/tree`, `/fork` and resume each read their own branch.
 - Every main-session fold gets the recap: CompactWhenDone, the gate, `/compact` and pi's threshold. When the recap call fails, gives nothing or takes over 5 minutes, pi's own summary runs. The next fold reads that summary and brings the ledger back.
-- `Recall` searches the pi session file and its subagents' sessions, with the same input and output. It runs in pi's own process, in short pieces, so the screen does not freeze. A session that is not saved has nothing to search.
+- `Recall` has the same input and output. A session that is not saved has nothing to search.
 - Part files go to `~/.pi/agent/compact-parts/<session>/`, with `folds.jsonl`.
 - Settings: `selfCompact` in pi's `settings.json` (`hardGateTokens`, `floorTokens`, `remindAfter`, `summaryModel` as `provider/id`, `ladder`, `partsDir`). Read from disk at each use: a change takes effect without `/reload`.
 - New plugin code loads at the start of the next turn (`pi/index.ts` swaps the hooks). Code that does not load leaves the old version running.

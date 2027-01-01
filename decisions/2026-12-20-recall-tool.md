@@ -2,7 +2,7 @@
 
 Date: 2026-12-20. Moved here from peers (`peers recall`, card 2026-11-10 there).
 
-Extended on 2026-12-31: words now get a soft search, `2026-12-31-recall-soft-search.md`. How the transcript is streamed is as below.
+Extended on 2026-12-31 (soft search) and on 2027-01-01 (a kept index of every chat, `2027-01-01-recall-every-chat.md`). On pi it now runs in a process of its own too. What is below is how it began.
 
 ## Problem
 
